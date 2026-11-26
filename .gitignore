@@ -14,4 +14,6 @@ h3_adaptation_bundle/
 artifacts/
 benchmarks/reference-matrix-*.json
 benchmarks/reference-comparisons/
+benchmarks/final-r9-reference/
+h3-optimized-*.log
 *.tar.gz
