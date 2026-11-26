@@ -36,7 +36,7 @@ export CXX="$SONGSHAN_GCC_ROOT/bin/g++"
 export PYTHONNOUSERSITE=1
 export INFINI_ROOT="$SONGSHAN_ROOT/.infini"
 export PATH="$SONGSHAN_ROOT/.local/bin:$INFINI_ROOT/bin:$PATH"
-export LD_LIBRARY_PATH="$INFINI_ROOT/lib:${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$INFINI_ROOT/lib:$SONGSHAN_ROOT/.local/lib:${LD_LIBRARY_PATH:-}"
 # Torch bundles renamed libnl libraries; RCCL/verbs also request their system
 # SONAMEs. Keep both requests on the same physical libraries to avoid duplicate
 # registration lists and a crash in rtnl_tc_unregister at normal process exit.

@@ -1,0 +1,11 @@
+{
+  "name": "msgpack-c",
+  "version": "3.3.0",
+  "build": "hf40c2ba_5",
+  "source_url": "https://conda.anaconda.org/conda-forge/linux-64/msgpack-c-3.3.0-hf40c2ba_5.conda",
+  "source_package_sha256": "6e0da0f277ea5d3720994a37620bf85aed0960de4d70bc6d5ccc23bcf3cf9dbc",
+  "payload": "downloads/native/msgpack-c-3.3.0/libmsgpackc.so.2.0.0",
+  "sha256": "6ef9c7fa3c770096ba036eb44a159eb2346c6edd3cda0a4b439bf1b8e2ac7109",
+  "soname": "libmsgpackc.so.2",
+  "license": "BSL-1.0"
+}
