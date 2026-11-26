@@ -11,7 +11,7 @@
 - 完整组合八卡配对：各策略完整预热后 A/B/A/B，请求中位数 **636.303 → 504.144 秒**，耗时降低 **20.77%**。本轮头 RMS 保持原版，见 `benchmarks/complete-paired-full-generation-20261127.json`。
 - r7 在新目录无源码覆盖离线重建，实际优化 CLI 连续完成公开/768²/公开三个请求，见 `benchmarks/offline-integrated-rebuild-20261126.json`。
 - 窄头 RMS 四卡完整增量配对：888.426 → 855.615 秒，耗时降低 3.693%；本地参考 SSIM 96.82723% → 96.55044%，见 `benchmarks/narrow-rms-full-generation-20261127.json`。不将其乘到八卡速度比上。
-- 加入窄头 RMS 的 r8 干净 CPU 重建通过，实际 CLI 三次生成及八卡六次配对由作业 1240398 独立验收；完成前不宣称新的完整速度比。
+- 加入窄头 RMS 的 r8 干净 CPU 重建及实际 CLI 三次生成通过，公开规格预热后请求 488.841 秒；见 `benchmarks/offline-final-entry-validation-20261127.json`。同作业 1240398 的新进程八卡六次配对仍在执行，完成前不宣称新的完整速度比。
 
 质量对照采用本地独立完整 KV 的 PyTorch MATH 查询分块输出，只用于质量；不使用它的慢速耗时作为性能 Baseline。
 本地 SSIM 不代表赛方验收。详细方法、已完成结果和限制见 `docs/技术报告.md`。
@@ -50,6 +50,18 @@ python scripts/h3_optimized.py batch \
 批量文件可用 JSON 数组或 JSONL；相对图像路径相对用例文件，输出路径相对 `--output-dir`，每个请求必须使用不同输出路径。
 `--help` 和 `--check-inputs` 不加载权重或设备。输出目录保留视频、配置、分阶段计时和失败记录。
 50 个 sigma 节点对应参考实现的 49 次主干预测；帧数按上游 `17*n+5` 规则对齐，并记录请求和实际帧数。
+
+登录节点可通过普通推理作业入口提交相同参数，例如从主工作区调用已经重建的环境：
+
+```bash
+sbatch \
+  --export=ALL,H3_PROJECT_ROOT=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission \
+  /public/home/zhanghengyu2/songshan/scripts/run_optimized.sbatch batch \
+  --model-path=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/models/MiniMax-H3 \
+  --cases=samples/session_regression/cases.json --output-dir=outputs/my_batch
+```
+
+日志写入提交目录的 `h3-optimized-<job_id>.log`；实际输出写入重建工程下指定目录。
 
 完整优化入口默认选择注意力、融合调制、九齿辅助数学、流式完整 VAE 和窄头 RMS。
 可用 `--normalization-policy=restored` 只恢复原始头 RMS；普通 `scripts/h3_infer.py` 的默认策略均为恢复版，用于明确的对照实验。
