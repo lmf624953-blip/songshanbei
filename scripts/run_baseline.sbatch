@@ -9,7 +9,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/baseline-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
@@ -20,7 +20,11 @@ hostname > "$run_metadata/hostname.txt"
 lscpu > "$run_metadata/lscpu.txt"
 rocm-smi --showproductname --showmeminfo vram > "$run_metadata/devices.txt"
 python -m pip freeze > "$run_metadata/python-packages.txt"
-git rev-parse HEAD > "$run_metadata/project-commit.txt"
+if [[ -e .git ]]; then
+    git rev-parse HEAD > "$run_metadata/project-commit.txt"
+else
+    python -c 'import json; print(json.load(open("env/release.json"))["commit"])' > "$run_metadata/project-commit.txt"
+fi
 python - <<'PY'
 import json, os, sys, torch
 from pathlib import Path

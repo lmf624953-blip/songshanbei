@@ -5,7 +5,7 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$project_root/env/machine.local.sh"
 cd "$project_root"
 mkdir -p logs artifacts
-python_base="$SONGSHAN_STORAGE/runtime/python311/bin/python"
+python_base="${SONGSHAN_PYTHON_BASE:-$SONGSHAN_STORAGE/runtime/python311/bin/python}"
 if [[ ! -x "$python_base" ]]; then
     echo "Create the project Python 3.11.17 base environment first" >&2
     exit 1
