@@ -33,4 +33,4 @@ assert report['devices'] == 8, report
 PY
 python scripts/check_frameworks.py
 python scripts/prepare_public_sample.py --check
-python -u scripts/run_public_fl2va.py
+python -u scripts/run_public_fl2va.py --backend="${H3_BACKEND:-infinilm}"

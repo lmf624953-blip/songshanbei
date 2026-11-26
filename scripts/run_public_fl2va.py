@@ -37,7 +37,10 @@ def main():
         config['height'], config['width'] = resolve_canvas_size(
             *case['image_size'], 32, 768, 768 * 1344)
         storage = Path(os.getenv('SONGSHAN_STORAGE', '/work1/share/sugonhpcapp01/zhanghengyu/songshanbei'))
-        lm = ROOT / 'sources/InfiniLM-build'
+        # Keep the PyTorch comparison entry on the pristine source pin. Native
+        # lifecycle/VAE fixes are part of the candidate, never edits to baseline.
+        lm = (storage / 'sources/InfiniLM' if args.backend == 'legacy'
+              else ROOT / 'sources/InfiniLM-build')
         if not (lm / 'examples/minimax_h3.py').is_file():
             lm = storage / 'sources/InfiniLM'
         command = [sys.executable, str(lm / 'examples/minimax_h3.py'), 'fl2va',
@@ -56,6 +59,8 @@ def main():
         report.update(command=command, configuration=config,
                       first_frame_sha256=case['first_frame']['sha256'],
                       prompt_sha256=case['prompt_file']['sha256'], model_revision=manifest['revision'])
+        report['entry_path'] = str(lm / 'examples/minimax_h3.py')
+        report['reference_entry_pristine'] = args.backend == 'legacy'
         import torch
         report['phase'] = 'runtime_dependencies'
         # The InfiniLM distribution currently declares no runtime requirements,

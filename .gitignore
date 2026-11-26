@@ -1,5 +1,5 @@
 .venv/
-.cache/
+.cache
 .local/
 .infini/
 .xmake/

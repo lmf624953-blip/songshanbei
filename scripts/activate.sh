@@ -5,7 +5,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     echo '使用 bash 执行只会激活子进程，无法改变当前终端的环境。' >&2
     exit 2
 fi
-SONGSHAN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export SONGSHAN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ -f "$SONGSHAN_ROOT/env/machine.local.sh" ]]; then
     source "$SONGSHAN_ROOT/env/machine.local.sh" || return 1
 fi
