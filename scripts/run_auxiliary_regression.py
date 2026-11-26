@@ -29,6 +29,7 @@ def main():
                   first_frame=str(ROOT/'samples/minimax_h3_public/first_frame.png'),
                   height=768,width=1344,num_frames=124,steps=50,seed=42)
         with H3Session(args.model_path,range(8)) as session:
+            report['runtime_identity']=session.runtime_identity
             report['model_startup_seconds']=session.startup_seconds
             for index,policy in enumerate(('restored','ninetoothed-aux','restored')):
                 request=dict(case,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))

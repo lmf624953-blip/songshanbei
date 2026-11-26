@@ -48,7 +48,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-path', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--candidate', choices=('score-fp32','score-fp32-kpack2'), default='score-fp32-kpack2')
+    parser.add_argument('--candidate', choices=('score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'), default='score-fp32-kpack2')
+    parser.add_argument('--candidate-modulation',choices=('restored','ninetoothed-fused'),default='restored')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report_path = args.output_dir/'paired.json'
@@ -56,7 +57,7 @@ def main():
                    first_frame=str(ROOT/'samples/minimax_h3_public/first_frame.png'),
                    height=768,width=1344,num_frames=124,steps=50,seed=42)
     report = dict(completed=False,requests=[],input=request,node=socket.gethostname(),
-                  timed_scope='resident full request, inputs through synchronized encoded video; excludes weight loading',
+                  timed_scope='synchronous resident request including policy preparation and media validation; excludes weight loading',
                   generated_results_reused=False,reduced_work=False,reference_similarity_passed=False)
     monitor = subprocess.Popen([sys.executable,str(ROOT/'scripts/monitor_devices.py'),
                                 '--output='+str(args.output_dir/'device-samples.jsonl')])
@@ -65,25 +66,42 @@ def main():
         subprocess.run([sys.executable,str(ROOT/'scripts/check_attention_bridge.py'),
                         '--policy='+args.candidate,'--output='+str(preflight)],check=True,cwd=ROOT)
         report['candidate_preflight'] = str(preflight)
-        report['git_commit'] = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        report['candidate_modulation']=args.candidate_modulation
+        if args.candidate_modulation!='restored':
+            subprocess.run([sys.executable,str(ROOT/'scripts/check_modulation_bridge.py'),
+                            '--output='+str(args.output_dir/'modulation-preflight.json')],check=True,cwd=ROOT)
+        if (ROOT/'.git').exists():
+            report['git_commit'] = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        else:
+            report['base_release'] = json.loads((ROOT/'env/release.json').read_text())
+            report['source_overlays'] = {path.name:json.loads(path.read_text()) for path in
+                                        sorted((ROOT/'artifacts').glob('*overlay.json'))}
         report['sources'] = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in (
-            'songshan_h3/attention_policy.py','songshan_h3/attention_variants.py','songshan_h3/attention_kernel.py')}
+            'songshan_h3/attention_policy.py','songshan_h3/attention_variants.py','songshan_h3/attention_kernel.py',
+            'songshan_h3/adaln_kernel.py','songshan_h3/gated_residual.py')}
         # First two are full warmups, then A/B/A/B measures both policies twice.
         plan = [('restored',True),(args.candidate,True),('restored',False),
                 (args.candidate,False),('restored',False),(args.candidate,False)]
         with H3Session(args.model_path,range(8)) as session:
+            report['runtime_identity']=session.runtime_identity
             report['model_startup_seconds'] = session.startup_seconds
             for index,(policy,warmup) in enumerate(plan):
                 case = dict(request,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 print(f'Full request {index}: {policy}, warmup={warmup}',flush=True)
-                result = session.generate(case,attention_policy=policy,trace_attention=warmup)
+                result = session.generate(case,attention_policy=policy,trace_attention=warmup,
+                    modulation_policy=args.candidate_modulation if policy!='restored' else 'restored')
                 result['warmup_excluded'] = warmup
                 report['requests'].append(result)
                 report_path.write_text(json.dumps(report,indent=2)+'\n')
-        medians = {policy:statistics.median(r['generation_and_encode_seconds'] for r in report['requests']
+        medians = {policy:statistics.median(r['wall_seconds'] for r in report['requests']
+                                          if not r['warmup_excluded'] and r['attention_policy']==policy)
+                   for policy in ('restored',args.candidate)}
+        pipeline_medians = {policy:statistics.median(r['generation_and_encode_seconds'] for r in report['requests']
                                           if not r['warmup_excluded'] and r['attention_policy']==policy)
                    for policy in ('restored',args.candidate)}
         report.update(median_request_seconds=medians,
+                      median_generation_and_encode_seconds=pipeline_medians,
+                      generation_and_encode_speedup=pipeline_medians['restored']/pipeline_medians[args.candidate],
                       paired_speedup=medians['restored']/medians[args.candidate],generation_completed=True)
         from compare_outputs import compare
         requests = report['requests']

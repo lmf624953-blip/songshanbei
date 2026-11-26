@@ -1774,6 +1774,267 @@
       "slurm_job_id": "1218994",
       "visible_devices": "3",
       "benchmark_kind": "operator experiment; not end-to-end generation"
+    },
+    "attention-causal-overlap-1218994.json": {
+      "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6330-3532-3366-643432393231, pci_bus_id=119, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "results": [
+        {
+          "workload": "text",
+          "configuration": {
+            "name": "restored_baseline"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 1.9406399726867676,
+          "timing_samples_ms": [
+            1.9518380165100098,
+            1.946079969406128,
+            1.9406399726867676,
+            1.9401600360870361,
+            1.9684799909591675,
+            1.9393600225448608,
+            1.934399962425232
+          ],
+          "sampled_relative_l2_error": 0.0006846406031399965,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": false,
+            "block_m": 64,
+            "block_n": 64,
+            "kpack": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 1.9199999570846558,
+          "timing_samples_ms": [
+            1.9294379949569702,
+            1.921280026435852,
+            1.9188799858093262,
+            1.9199999570846558,
+            1.923359990119934,
+            1.918720006942749,
+            1.9148800373077393
+          ],
+          "sampled_relative_l2_error": 0.0006846406031399965,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": false,
+            "ungroup_single_kv": true,
+            "block_m": 64,
+            "block_n": 64,
+            "kpack": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 0.8352000117301941,
+          "timing_samples_ms": [
+            0.8395180106163025,
+            0.8352000117301941,
+            0.8372799754142761,
+            0.8295999765396118,
+            0.8372799754142761,
+            0.8318399786949158,
+            0.8320000171661377
+          ],
+          "sampled_relative_l2_error": 0.0006846406031399965,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": true,
+            "block_m": 64,
+            "block_n": 64,
+            "kpack": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 0.6459199786186218,
+          "timing_samples_ms": [
+            0.689598023891449,
+            0.6523200273513794,
+            0.6457599997520447,
+            0.6459199786186218,
+            0.6457599997520447,
+            0.6492800116539001,
+            0.6457599997520447
+          ],
+          "sampled_relative_l2_error": 0.0006846406031399965,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": true,
+            "block_m": 64,
+            "block_n": 64,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 0.6299200057983398,
+          "timing_samples_ms": [
+            0.6316779851913452,
+            0.6286399960517883,
+            0.6291199922561646,
+            0.6268799901008606,
+            0.6361600160598755,
+            0.6302400231361389,
+            0.6299200057983398
+          ],
+          "sampled_relative_l2_error": 0.0006849577184766531,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": true,
+            "block_m": 32,
+            "block_n": 64,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 0.7801600098609924,
+          "timing_samples_ms": [
+            0.7854380011558533,
+            0.7916799783706665,
+            0.7784000039100647,
+            0.7960000038146973,
+            0.7377600073814392,
+            0.7684800028800964,
+            0.7801600098609924
+          ],
+          "sampled_relative_l2_error": 0.0006849577184766531,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": true,
+            "block_m": 64,
+            "block_n": 32,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 0.7582399845123291,
+          "timing_samples_ms": [
+            0.7614380121231079,
+            0.7620800137519836,
+            0.7582399845123291,
+            0.7561600208282471,
+            0.7593600153923035,
+            0.7545599937438965,
+            0.7521600127220154
+          ],
+          "sampled_relative_l2_error": 0.0006769923493266106,
+          "sampled_max_abs_error": 0.001953125
+        },
+        {
+          "workload": "text",
+          "configuration": {
+            "bounded_causal": true,
+            "ungroup_single_kv": true,
+            "block_m": 128,
+            "block_n": 64,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            3072,
+            3072,
+            5,
+            1,
+            128,
+            true
+          ],
+          "milliseconds": 1.3808000087738037,
+          "timing_samples_ms": [
+            1.3828779458999634,
+            1.377120018005371,
+            1.3804800510406494,
+            1.3774399757385254,
+            1.3849600553512573,
+            1.3880000114440918,
+            1.3808000087738037
+          ],
+          "sampled_relative_l2_error": 0.0006849577184766531,
+          "sampled_max_abs_error": 0.001953125
+        }
+      ],
+      "suite": "causal",
+      "slurm_job_id": "1218994",
+      "visible_devices": "3",
+      "benchmark_kind": "operator experiment; not end-to-end generation"
     }
   }
 }

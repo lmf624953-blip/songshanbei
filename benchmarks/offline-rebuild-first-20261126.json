@@ -1,0 +1,16 @@
+{
+  "scope": "Independent restored build plus explicit Torch build-header fix; before fusion overlay",
+  "original_package_commit": "f60f539",
+  "cpu_build_passed": true,
+  "model_hashes_passed": true,
+  "preprocessing_passed": true,
+  "one_card_attention_device_passed": true,
+  "full_clean_generation_pending": true,
+  "exact_updated_checkpoint_rebuild_pending": true,
+  "logs": [
+    "logs/offline_rebuild.log",
+    "logs/offline_rebuild_retry2.log",
+    "logs/offline_rebuild_model_verify.log",
+    "logs/offline_rebuild_device_check.log"
+  ]
+}

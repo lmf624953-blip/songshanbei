@@ -22,10 +22,11 @@ def main():
         command.add_argument('--gpus', default='0,1,2,3,4,5,6,7')
         command.add_argument('--report', type=Path)
         command.add_argument('--check-inputs', action='store_true')
-        command.add_argument('--attention-policy',choices=('restored','score-fp32','score-fp32-kpack2'),
+        command.add_argument('--attention-policy',choices=('restored','score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'),
                              default='restored')
         command.add_argument('--auxiliary-math-policy',choices=('restored','ninetoothed-aux'),
                              default='restored')
+        command.add_argument('--modulation-policy',choices=('restored','ninetoothed-fused'),default='restored')
     single = commands.choices['fl2va']
     single.add_argument('--text', required=True)
     single.add_argument('--first-frame')
@@ -76,13 +77,16 @@ def main():
                   generated_results_reused=False, input_requests=cases)
     try:
         with H3Session(args.model_path, gpus) as session:
+            report['runtime_identity']=session.runtime_identity
             report['session_startup_wall_seconds'] = time.perf_counter() - started
             report['model_startup_seconds'] = session.startup_seconds
             report['model_startup_timings_seconds'] = {
                 name:sum(samples) for name,samples in session.startup_timings.values.items()}
             for case in cases:
                 result = session.generate(case,attention_policy=args.attention_policy,
-                                          auxiliary_math_policy=args.auxiliary_math_policy)
+                                          auxiliary_math_policy=args.auxiliary_math_policy,
+                                          modulation_policy=args.modulation_policy,
+                                          trace_attention=args.command=='batch' and not report['requests'])
                 report['requests'].append(result)
                 report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
                 print(json.dumps(result,ensure_ascii=False), flush=True)

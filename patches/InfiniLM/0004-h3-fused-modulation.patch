@@ -1,0 +1,55 @@
+diff --git a/csrc/models/minimax_h3/minimax_h3_transformer.cpp b/csrc/models/minimax_h3/minimax_h3_transformer.cpp
+--- a/csrc/models/minimax_h3/minimax_h3_transformer.cpp
++++ b/csrc/models/minimax_h3/minimax_h3_transformer.cpp
+@@ -9,6 +9,7 @@
+ #include <infinicore/ops/embedding.hpp>
+ #include <infinicore/ops/index_copy.hpp>
+ #include <infinicore/ops/mha.hpp>
++#include <infinicore/ops/h3_modulation.hpp>
+ #include <infinicore/ops/mrope.hpp>
+ #include <infinicore/ops/mul.hpp>
+ #include <infinicore/ops/silu.hpp>
+@@ -18,6 +19,7 @@
+ #include <algorithm>
+ #include <cmath>
+ #include <cstddef>
++#include <cstdlib>
+ #include <stdexcept>
+ #include <string>
+ #include <tuple>
+@@ -326,6 +328,24 @@
+     const std::optional<infinicore::Tensor> &rotary_cos_sin_cache) const {
+     auto modulation = adaln_proj_->forward(temb)->view(
+         {temb->size(0) * H3_MODALITY_COUNT, 6 * hidden_size_});
++    // Optional host dispatch to NineToothed fused modulation operators.
++    // The default path and model parameters are unchanged. Read only between
++    // complete serialized requests; the adapter records this runtime policy.
++    const char *fused_policy = std::getenv("SONGSHAN_H3_FUSED_MODULATION");
++    if (fused_policy != nullptr && std::string(fused_policy) == "1") {
++        auto normalized = infinicore::op::h3_rms_adaln(
++            hidden_states, norm1_->weight(), modulation, adaln_indices,
++            static_cast<float>(norm1_->eps()), 0);
++        auto attention_output = attn_->forward(normalized, rope, position_ids, rotary_cos_sin_cache);
++        auto output = infinicore::op::h3_gated_residual(
++            hidden_states, attention_output, modulation, adaln_indices, 2);
++        normalized = infinicore::op::h3_rms_adaln(
++            output, norm2_->weight(), modulation, adaln_indices,
++            static_cast<float>(norm2_->eps()), 3);
++        auto mlp_output = ff_->forward(normalized);
++        return infinicore::op::h3_gated_residual(
++            output, mlp_output, modulation, adaln_indices, 5);
++    }
+     auto token_modulation = gather_rows(modulation, adaln_indices)->unsqueeze(0);
+     auto shift_msa = token_modulation->narrow({{2, 0, hidden_size_}});
+     auto scale_msa = token_modulation->narrow({{2, hidden_size_, hidden_size_}});
+diff --git a/csrc/pybind11/bindings.cc b/csrc/pybind11/bindings.cc
+--- a/csrc/pybind11/bindings.cc
++++ b/csrc/pybind11/bindings.cc
+@@ -7,6 +7,7 @@
+ 
+ PYBIND11_MODULE(_infinilm, m) {
+     m.doc() = "InfiniLM Python bindings";
++    m.attr("h3_fused_modulation_supported") = true;
+ 
+     infinilm::cache::bind_cache(m);
+     infinilm::engine::bind_hook_registry(m);

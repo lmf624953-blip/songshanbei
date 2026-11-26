@@ -1,0 +1,26 @@
+diff --git a/src/ninetoothed/backends/materializers/triton.py b/src/ninetoothed/backends/materializers/triton.py
+--- a/src/ninetoothed/backends/materializers/triton.py
++++ b/src/ninetoothed/backends/materializers/triton.py
+@@ -46,6 +46,13 @@
+ )
+ 
+ 
++@functools.lru_cache(maxsize=256)
++def _cached_invocation_code(source):
++    # Cache bytecode only. Every launch still creates a fresh namespace with
++    # current arguments, scalar values, metadata, and the original guards.
++    return compile(source, "<ninetoothed-triton-invocation>", "exec")
++
++
+ class TritonMaterializer(Materializer):
+     target = Target.TRITON
+ 
+@@ -350,7 +357,7 @@
+         source = (
+             "def invoke(_args, _kwargs):\n    _function(" + ", ".join(expressions) + ")"
+         )
+-        exec(compile(source, "<ninetoothed-triton-invocation>", "exec"), namespace)
++        exec(_cached_invocation_code(source), namespace)
+ 
+         return namespace["invoke"]
+ 

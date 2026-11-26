@@ -1,0 +1,58 @@
+diff --git a/include/infinicore/ops/h3_modulation.hpp b/include/infinicore/ops/h3_modulation.hpp
+new file mode 100644
+--- /dev/null
++++ b/include/infinicore/ops/h3_modulation.hpp
+@@ -0,0 +1,12 @@
++#pragma once
++#include "common/op.hpp"
++namespace infinicore::op {
++INFINICORE_GRAPH_OP_CLASS(H3RmsAdaLN, Tensor, const Tensor &, const Tensor &,
++                         const Tensor &, const Tensor &, float, int);
++INFINICORE_GRAPH_OP_CLASS(H3GatedResidual, Tensor, const Tensor &, const Tensor &,
++                         const Tensor &, const Tensor &, int);
++Tensor h3_rms_adaln(const Tensor &input, const Tensor &weight, const Tensor &table,
++                   const Tensor &indices, float epsilon, int component);
++Tensor h3_gated_residual(const Tensor &input, const Tensor &update, const Tensor &table,
++                        const Tensor &indices, int component);
++} // namespace infinicore::op
+diff --git a/src/infinicore/ops/h3_modulation/h3_modulation.cc b/src/infinicore/ops/h3_modulation/h3_modulation.cc
+new file mode 100644
+--- /dev/null
++++ b/src/infinicore/ops/h3_modulation/h3_modulation.cc
+@@ -0,0 +1,36 @@
++#include "infinicore/ops/h3_modulation.hpp"
++#include "../../utils.hpp"
++namespace infinicore::op {
++INFINICORE_GRAPH_OP_DISPATCHERS_IMPL(H3RmsAdaLN);
++INFINICORE_GRAPH_OP_DISPATCHERS_IMPL(H3GatedResidual);
++H3RmsAdaLN::H3RmsAdaLN(Tensor out, const Tensor &input, const Tensor &weight,
++                      const Tensor &table, const Tensor &indices, float epsilon, int component) {
++    INFINICORE_ASSERT_TENSORS_SAME_DEVICE(out, input, weight, table, indices);
++    INFINICORE_GRAPH_OP_DISPATCH(out->device().getType(), out, input, weight, table, indices, epsilon, component);
++}
++void H3RmsAdaLN::execute(Tensor out, const Tensor &input, const Tensor &weight,
++                        const Tensor &table, const Tensor &indices, float epsilon, int component) {
++    INFINICORE_GRAPH_OP_RECORD_OR_RUN(H3RmsAdaLN, out, input, weight, table, indices, epsilon, component);
++}
++H3GatedResidual::H3GatedResidual(Tensor out, const Tensor &input, const Tensor &update,
++                                const Tensor &table, const Tensor &indices, int component) {
++    INFINICORE_ASSERT_TENSORS_SAME_DEVICE(out, input, update, table, indices);
++    INFINICORE_GRAPH_OP_DISPATCH(out->device().getType(), out, input, update, table, indices, component);
++}
++void H3GatedResidual::execute(Tensor out, const Tensor &input, const Tensor &update,
++                              const Tensor &table, const Tensor &indices, int component) {
++    INFINICORE_GRAPH_OP_RECORD_OR_RUN(H3GatedResidual, out, input, update, table, indices, component);
++}
++Tensor h3_rms_adaln(const Tensor &input, const Tensor &weight, const Tensor &table,
++                   const Tensor &indices, float epsilon, int component) {
++    auto out = Tensor::empty(input->shape(), input->dtype(), input->device());
++    H3RmsAdaLN::execute(out, input, weight, table, indices, epsilon, component);
++    return out;
++}
++Tensor h3_gated_residual(const Tensor &input, const Tensor &update, const Tensor &table,
++                        const Tensor &indices, int component) {
++    auto out = Tensor::empty(input->shape(), input->dtype(), input->device());
++    H3GatedResidual::execute(out, input, update, table, indices, component);
++    return out;
++}
++} // namespace infinicore::op

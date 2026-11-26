@@ -61,7 +61,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--shape', choices=('main', 'vision', 'text', 'vae', 'all'), default='main')
     parser.add_argument('--repeats', type=int, default=7)
-    parser.add_argument('--suite', choices=('initial', 'expanded', 'compiler', 'specialized'), default='initial')
+    parser.add_argument('--suite', choices=('initial', 'expanded', 'compiler', 'specialized','causal'), default='initial')
     args = parser.parse_args()
     torch.manual_seed(42)
     from triton.runtime import driver
@@ -115,6 +115,15 @@ def main():
             configurations.append(dict(block_m=block_m,block_n=block_n,num_warps=warps,
                                        num_stages=stages,kpack=kpack,score_scaling=True,
                                        specialize_shape=True))
+    if args.suite == 'causal':
+        configurations=[dict(name='restored_baseline')]
+        for bounded,ungroup,block_m,block_n,kpack in (
+                (True,False,64,64,1),(False,True,64,64,1),
+                (True,True,64,64,1),(True,True,64,64,2),
+                (True,True,32,64,2),(True,True,64,32,2),
+                (True,True,128,64,2)):
+            configurations.append(dict(bounded_causal=bounded,ungroup_single_kv=ungroup,
+                                       block_m=block_m,block_n=block_n,kpack=kpack))
     report = dict(device=str(torch.cuda.get_device_properties(0)), results=[],
                   suite=args.suite, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
                   visible_devices=os.environ.get('HIP_VISIBLE_DEVICES'),
@@ -128,6 +137,10 @@ def main():
                     options = {k:v for k,v in configuration.items() if k != 'name'}
                     if options.get('specialize_shape'):
                         options['specialize_shape'] = shape
+                    if options.get('ungroup_single_kv'):
+                        if shape[4]!=1:
+                            raise ValueError('Single-KV ungrouping requires exactly one KV head')
+                        options['query_heads']=shape[3]
                     function = kernel() if configuration.get('name') else make_variant(shape[5], **options)
                     record.update(run_case(function, shape, args.repeats), passed=True)
                     print(label, configuration, record['milliseconds'], 'ms', flush=True)

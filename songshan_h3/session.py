@@ -3,6 +3,7 @@ import argparse
 import gc
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
 import sys
 import threading
@@ -83,21 +84,36 @@ class H3Session:
             paths, 'fl2va', devices, self.startup_timings, legacy=False,
             legacy_text_devices=[], legacy_transformer_devices=[], legacy_memory_fraction=0.82)
         self.startup_seconds = time.perf_counter() - started
+        from infinicore.lib import _infinicore
+        from infinilm.lib import _infinilm
+        import ninetoothed
+        libraries=[Path(_infinicore.__file__).resolve(),Path(_infinilm.__file__).resolve(),
+                   Path(os.environ['INFINI_ROOT'])/'lib/libinfinicore_cpp_api.so']
+        self.runtime_identity=dict(
+            native_library_sha256={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in libraries},
+            fused_modulation_supported=bool(getattr(_infinilm,'h3_fused_modulation_supported',False)),
+            ninetoothed_source=str(Path(ninetoothed.__file__).resolve()),
+            torch_version=self._torch.__version__,cxx11_abi=int(self._torch._C._GLIBCXX_USE_CXX11_ABI))
 
     def generate(self, request, *, validate_media=True, attention_policy='restored',
-                 trace_attention=False, auxiliary_math_policy='restored'):
+                 trace_attention=False, auxiliary_math_policy='restored',modulation_policy='restored'):
         # The native callback uses process-wide dispatch. Serialize across all
         # H3Session instances so a policy cannot change under another request.
         from .attention_policy import configure, policy_lock, start_trace, finish_trace
+        received=time.perf_counter()
         with policy_lock:
+            locked=time.perf_counter()
             configure(attention_policy)
             from .auxiliary_adapters import configure as configure_auxiliary
             configure_auxiliary(auxiliary_math_policy)
+            from .modulation_bridge import configure as configure_modulation
+            configure_modulation(modulation_policy)
             modules=None
             if trace_attention:
                 start_trace()
                 from .module_trace import ModuleTrace
                 modules=ModuleTrace(dict(video_vae=self.pipe.vae,audio_vae=self.pipe.audio_vae))
+            prepared=time.perf_counter()
             try:
                 report = self._generate(request, validate_media=validate_media,
                                         attention_policy=attention_policy)
@@ -109,6 +125,10 @@ class H3Session:
                 report['attention_shape_trace'] = trace
                 report['vae_module_trace'] = modules.report()
             report['auxiliary_math_policy'] = auxiliary_math_policy
+            report['modulation_policy'] = modulation_policy
+            report['queue_seconds'] += locked-received
+            report['policy_prepare_seconds'] = prepared-locked
+            report['wall_seconds'] = time.perf_counter()-received
             return report
 
     def _generate(self, request, *, validate_media, attention_policy):
@@ -120,6 +140,8 @@ class H3Session:
             started_unix = time.time()
             args = request_arguments(self.model_path, self.gpus, request)
             self.entry.validate_args(args)
+            input_hashes={name:hashlib.sha256(Path(getattr(args,name)).read_bytes()).hexdigest()
+                          for name in ('first_frame','last_frame') if getattr(args,name) is not None}
             timings = self.entry.TimingReport(self.gpus)
             _, kwargs, prepared = self.entry.prepare_generation_inputs(args, timings)
             if args.height is None:
@@ -160,9 +182,7 @@ class H3Session:
                           model_weights_resident=True, weights_reused=self._request_count > 0,
                           generated_results_reused=False)
             report['requested_dimensions'] = dict(height=args.height, width=args.width)
-            report['input_image_sha256'] = {
-                name:hashlib.sha256(Path(getattr(args,name)).read_bytes()).hexdigest()
-                for name in ('first_frame','last_frame') if getattr(args,name) is not None}
+            report['input_image_sha256'] = input_hashes
             report['configuration'].update(height=height, width=width, fps=self.entry.FPS,
                                            gpus=list(self.gpus))
             if validate_media:

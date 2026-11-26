@@ -37,7 +37,7 @@ def check_device(device_id):
     for nq, nk, hq, hk, dim, causal, strided in (
             (4, 4, 2, 2, 128, False, False), (67, 73, 4, 2, 128, False, True),
             (65, 65, 2, 2, 128, True, False), (7, 71, 4, 2, 128, True, True),
-            (67, 67, 2, 2, 72, False, False)):
+            (67, 67, 2, 2, 72, False, False), (67, 73, 5, 1, 128, True, True)):
         def allocate(sequence, heads):
             tensor = torch.randn(1, sequence, heads, dim * (2 if strided else 1),
                                  device=device, dtype=torch.bfloat16)
@@ -122,7 +122,7 @@ def check_main_candidate(device_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--devices', default='0,1,2,3,4,5,6,7')
-    parser.add_argument('--policy', choices=('restored','score-fp32','score-fp32-kpack2'), default='restored')
+    parser.add_argument('--policy', choices=('restored','score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'), default='restored')
     parser.add_argument('--output', type=Path, default=ROOT/'artifacts/attention-bridge-device.json')
     args = parser.parse_args()
     report = dict(device_execution_passed=False, inference_passed=False, devices={})

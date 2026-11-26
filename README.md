@@ -98,8 +98,15 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 `--auxiliary-math-policy=ninetoothed-aux` 替换三轴 RoPE 缓存及确定性 Euler 更新；不支持随机重采样调度，不自动回退其他数值实现。
 两类候选须完成完整视频对照后再决定默认策略。
 
+独立构建中还提供 `--attention-policy=score-fp32-kpack2-causal` 以及
+`--modulation-policy=ninetoothed-fused`：前者增加单 KV 头因果注意力的精确可见范围和查询头调度优化；
+后者通过 Core/LM 的新宿主接口运行 NineToothed RMS/AdaLN 和门控残差，避免展开完整逐 token 调制张量。
+融合路径须重建匹配的 Core/LM 与宿主桥接；当前主目录原生库保持恢复版本，直接启用会明确拒绝。
+两者已通过设备数值检查，完整交替生成仍在排队。
+
 `scripts/run_paired_generation.sbatch` 运行两次完整预热和原版/候选交替四次完整请求，分别记录模型加载、稳态请求、配置、画面差异及每 2 秒的驱动层显存采样。
 `scripts/run_auxiliary_regression.sbatch` 独立执行原版/辅助候选/原版三次完整请求，检查质量与状态恢复，不以该回归宣称加速。
+批量入口首个请求记录注意力形状和 VAE 叶模块调用元数据，便于分析实际路径；这不等于完整算子审计。
 
 离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。
 模型权重不重复打包。已补齐厂商 Torch 在构建时需要的系统 `gflags/glog` 头文件与许可，载荷哈希见 `env/native-build-headers.json`。
