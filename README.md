@@ -36,8 +36,9 @@ python scripts/h3_optimized.py batch \
 当前集成回归正在执行，尚不将此入口标记为最终提交验收版；主目录旧原生库须先重建匹配融合接口。
 
 新增可选 `--normalization-policy=ninetoothed-narrow`，通过宿主桥接替换足够大的 BF16 128 维头 RMS，
-支持原始打包 QKV 视图；`restored` 会恢复 Core 原始调度器。普通与优化入口的此项默认仍为 `restored`。
-该入口正在独立设备及完整生成验证中，当前冻结 r7 包不包含这项后续修改。
+支持原始打包 QKV 视图；`restored` 会恢复 Core 原始调度器。普通入口默认 `restored`，主目录新一轮优化候选默认开启该项。
+新入口的单卡数值和恢复检查通过，正在独立完整生成验证中；当前冻结 r7 包不包含这项后续修改。
+新的 `scripts/run_final_candidate.sbatch` 将在干净重建后执行真实 CLI 的三种画布请求，再完成完整预热和 A/B/A/B 性能配对。
 
 ## 路径与恢复
 

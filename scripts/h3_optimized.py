@@ -27,7 +27,8 @@ def main():
         raise SystemExit('Expected fl2va or batch; use --help for the compatible arguments')
     options=['--attention-policy=score-fp32-kpack2-causal',
              '--modulation-policy=ninetoothed-fused','--auxiliary-math-policy=ninetoothed-aux',
-             '--vae-math-policy=ninetoothed-fl2va-vae-streaming']
+             '--vae-math-policy=ninetoothed-fl2va-vae-streaming',
+             '--normalization-policy=ninetoothed-narrow']
     default_report=ROOT/'artifacts'/('optimized-factories-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
                                     +f'-{os.getpid()}.json')
     report=Path(environment.get('H3_KERNEL_FACTORY_REPORT',str(default_report)))

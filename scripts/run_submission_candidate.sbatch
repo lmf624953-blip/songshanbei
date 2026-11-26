@@ -36,6 +36,7 @@ python scripts/check_runtime_metadata_cache.py
 python scripts/check_attention_bridge.py --policy=score-fp32-kpack2-causal \
     --output="$output/attention-preflight.json"
 python scripts/check_modulation_bridge.py --output="$output/modulation-preflight.json"
+python scripts/check_narrow_rms.py --output="$output/normalization-preflight.json"
 model_path="$(python -c 'import json; print(json.load(open("artifacts/model-download.json"))["model_path"])')"
 
 infer_pid=
@@ -65,6 +66,8 @@ output=Path(sys.argv[1])
 report=json.loads((output/'session.json').read_text())
 assert report['completed'] and len(report['requests'])==3
 assert all(r['vae_adapter_calls']['pipeline']['video_decode_streaming']==1 for r in report['requests'])
+assert all(r['normalization_policy']=='ninetoothed-narrow' and r['normalization_calls']['ninetoothed']>0
+           for r in report['requests'])
 summary=dict(completed=True,source_report=str(output/'session.json'),
     clean_release_build_verified=True,official_acceptance=False,
     performance_claim=False,memory=summarize_memory(output/'device-samples.jsonl',report['requests']))

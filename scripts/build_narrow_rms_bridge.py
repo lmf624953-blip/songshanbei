@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the host-only InfiniCore to NineToothed dispatcher extension."""
+import hashlib
 import json
 import importlib.util
 import os
@@ -35,7 +36,9 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 module.install()
 report = dict(command=command, output=str(output), host_extension_built=True,
-              host_import_and_registration_passed=True,
+              host_import_passed=True, original_dispatchers_captured=True,
+              source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+              binary_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
               device_execution_passed=False, inference_passed=False)
 (ROOT / 'artifacts/narrow-rms-bridge-build.json').write_text(json.dumps(report, indent=2) + '\n')
 print('Host extension built; device correctness has not been checked: ' + str(output))

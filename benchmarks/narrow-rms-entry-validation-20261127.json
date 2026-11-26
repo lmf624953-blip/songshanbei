@@ -1,0 +1,124 @@
+{
+  "completed": true,
+  "scope": "Single-device new native entry validation; full integrated inference pending",
+  "job": "1240013",
+  "source_report": "/public/home/zhanghengyu2/songshan/outputs/narrow_rms_entry/1240013/check.json",
+  "device_report": {
+    "completed": true,
+    "full_generation_verified": false,
+    "devices": {
+      "0": [
+        {
+          "shape": [
+            40653,
+            7,
+            128
+          ],
+          "stride": [
+            2688,
+            128,
+            1
+          ],
+          "weight_dtype": "torch.bfloat16",
+          "relative_l2_error": 1.0046303941635415e-05,
+          "experimental_dispatch": true,
+          "restored_policy_bit_exact": true
+        },
+        {
+          "shape": [
+            40653,
+            14,
+            128
+          ],
+          "stride": [
+            5376,
+            128,
+            1
+          ],
+          "weight_dtype": "torch.bfloat16",
+          "relative_l2_error": 1.125081780628534e-05,
+          "experimental_dispatch": true,
+          "restored_policy_bit_exact": true
+        },
+        {
+          "shape": [
+            1193,
+            7,
+            128
+          ],
+          "stride": [
+            896,
+            128,
+            1
+          ],
+          "weight_dtype": "torch.bfloat16",
+          "relative_l2_error": 1.098034658753022e-06,
+          "experimental_dispatch": true,
+          "restored_policy_bit_exact": true
+        },
+        {
+          "shape": [
+            1193,
+            7,
+            128
+          ],
+          "stride": [
+            2688,
+            128,
+            1
+          ],
+          "weight_dtype": "torch.float32",
+          "relative_l2_error": 4.914897999697132e-07,
+          "experimental_dispatch": true,
+          "restored_policy_bit_exact": true
+        },
+        {
+          "shape": [
+            31,
+            7,
+            128
+          ],
+          "stride": [
+            2688,
+            128,
+            1
+          ],
+          "weight_dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0,
+          "experimental_dispatch": false,
+          "restored_policy_bit_exact": true
+        },
+        {
+          "shape": [
+            31,
+            7,
+            64
+          ],
+          "stride": [
+            1344,
+            64,
+            1
+          ],
+          "weight_dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0,
+          "experimental_dispatch": false,
+          "restored_policy_bit_exact": true
+        }
+      ]
+    }
+  },
+  "math_ast_matches_validated_isolated_experiment": {
+    "arrangement": "7be4f13655c944181130f70f94bed67ca24a8cdf68011499f1921f90a2031d4f",
+    "application": "e8977ec04a338e72a4510b45158763f4b6349a51dff3ab89e1bbca5e9edcef2f",
+    "kernel": "aaf5a2ef00d5701a23fb92e3afcefbe06c00ba847f1bb8cd021239a51dcfa259",
+    "launch": "f0cfe8ce166c2da2c36e7005aabb1cb3e25f99c25114ebe4d53d512b3120f549"
+  },
+  "original_dispatchers_restored": true,
+  "defaults_changed": false,
+  "full_generation_verified": false,
+  "source_sha256": {
+    "songshan_h3/narrow_rms.py": "08b8b87ce68d3caded4278feeeb64e076e059548866d1f1ca1f268bfaf32f4bb",
+    "songshan_h3/narrow_rms_bridge.cc": "a5b4d4ab6a8e185fbd7c50f7ae95834b1dcc98c5ed9333c59f3a3bd189fee2f9",
+    "scripts/check_narrow_rms.py": "c533b048681b17537d9bd8e58ee414ce824e7cd26e60fa8db29e3ab3619144b3"
+  }
+}
