@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Compare the released 36-layer video decoder with a NineToothed candidate."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+import traceback
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import torch
+from songshan_h3.diffusers_attention import install_video_attention
+from songshan_h3.operator_trace import OperatorTrace
+from songshan_h3.video_decoder_math import VideoDecoderMath
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model-path',type=Path,required=True)
+    parser.add_argument('--output',type=Path,default=ROOT/'artifacts/video-decoder-math-check.json')
+    args=parser.parse_args()
+    files=('songshan_h3/video_decoder_math.py','songshan_h3/video_decoder_kernels.py','songshan_h3/vae_kernels.py')
+    hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
+    report=dict(passed=False,checks=[],scope='Real mixed precision 36-layer video decoder; small component inputs',
+                full_video_validated=False,performance_claim=False,source_sha256=hashes)
+    try:
+        from diffusers import AutoencoderKLMiniMaxH3
+        torch.manual_seed(149)
+        install_video_attention()
+        started=time.perf_counter()
+        vae=AutoencoderKLMiniMaxH3.from_pretrained(args.model_path/'vae',torch_dtype=torch.bfloat16,
+                                                 local_files_only=True).to('cuda').eval()
+        report['load_seconds']=time.perf_counter()-started
+        report['parameter_dtypes']={name:str(value.dtype) for name,value in vae.decoder.named_parameters()
+                                   if name in ('proj_in.weight','norm_out.weight','proj_out.weight',
+                                               'transformer_blocks.0.norm1.weight','transformer_blocks.0.scale1')}
+        print(json.dumps(dict(parameter_dtypes=report['parameter_dtypes'],load_seconds=report['load_seconds'])),flush=True)
+        with torch.inference_mode():
+            for shape in ((2,24,1,3,5),(1,24,3,4,6)):
+                input=torch.randn(shape,device='cuda',dtype=vae.decoder.proj_in.weight.dtype)
+                original=OperatorTrace()
+                with original:
+                    expected=vae.decoder(input)
+                original_methods={name:module.__dict__.get('forward') for name,module in vae.decoder.named_modules()}
+                candidate=OperatorTrace()
+                started=time.perf_counter()
+                with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta) as adapter,candidate:
+                    actual=vae.decoder(input)
+                torch.cuda.synchronize()
+                error=float(torch.linalg.vector_norm(actual.float()-expected.float()) /
+                            torch.linalg.vector_norm(expected.float()).clamp_min(1e-12))
+                record=dict(shape=shape,output_shape=list(actual.shape),dtype=str(actual.dtype),
+                    relative_l2_error=error,max_abs_error=float((actual.float()-expected.float()).abs().max()),
+                    candidate_including_jit_seconds=time.perf_counter()-started,
+                    candidate_operator_calls=candidate.report()['operator_calls'],adapter_calls=dict(adapter.calls))
+                report['checks'].append(record)
+                print(json.dumps(record),flush=True)
+                assert all(module.__dict__.get('forward') is original_methods[name]
+                           for name,module in vae.decoder.named_modules())
+                assert error<0.01 and bool(torch.isfinite(actual).all())
+                torch.testing.assert_close(actual,expected,rtol=0.06,atol=0.06)
+                prohibited=('aten.linear.','aten.addmm.','aten.matmul.','aten.mm.','aten.rms_norm.',
+                    'aten.layer_norm.','aten.mean.','aten.pow.','aten.rsqrt.','aten.cos.','aten.sin.',
+                    'aten.silu.','aten.add.','aten.mul.','aten.div.','aten.arange.')
+                assert not any(name.startswith(prohibited) for name in record['candidate_operator_calls']),record
+        assert hashes=={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
+        report['passed']=True
+        return 0
+    except Exception:
+        report['error']=traceback.format_exc()
+        print(report['error'],flush=True)
+        return 1
+    finally:
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(json.dumps(report,indent=2)+'\n')
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

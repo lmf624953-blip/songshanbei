@@ -110,8 +110,10 @@ class H3Session:
             configure_auxiliary(auxiliary_math_policy)
             from .modulation_bridge import configure as configure_modulation
             configure_modulation(modulation_policy)
-            if vae_math_policy not in ('restored','ninetoothed-video-encoder'):
+            if vae_math_policy not in ('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae'):
                 raise ValueError(f'Unknown VAE math policy: {vae_math_policy}')
+            if vae_math_policy=='ninetoothed-fl2va-vae' and auxiliary_math_policy!='ninetoothed-aux':
+                raise ValueError('The complete VAE candidate requires auxiliary_math_policy=ninetoothed-aux')
             modules=None
             operations=None
             if trace_attention:
@@ -127,6 +129,9 @@ class H3Session:
                     from .video_encoder_convolutions import VideoEncoderConvolutions
                     vae_adapter=VideoEncoderConvolutions(self.pipe.vae.encoder,self.pipe.vae.quant_conv,
                                                         full_math=True,prune_causal_zeros=True)
+                elif vae_math_policy=='ninetoothed-fl2va-vae':
+                    from .full_vae_math import FullVaeMath
+                    vae_adapter=FullVaeMath(self.pipe)
                 with (operations if operations is not None else nullcontext()):
                     report = self._generate(request, validate_media=validate_media,
                                             attention_policy=attention_policy,
@@ -145,7 +150,8 @@ class H3Session:
             report['modulation_policy'] = modulation_policy
             report['vae_math_policy']=vae_math_policy
             if vae_adapter is not None:
-                report['vae_adapter_calls']=dict(vae_adapter.calls)
+                report['vae_adapter_calls']=(vae_adapter.report() if hasattr(vae_adapter,'report')
+                                             else dict(vae_adapter.calls))
             report['queue_seconds'] += locked-received
             report['policy_prepare_seconds'] = prepared-locked
             report['wall_seconds'] = time.perf_counter()-received

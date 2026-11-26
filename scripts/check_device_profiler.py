@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that the vendor profiler captures device work before H3 profiling."""
 import json
+import inspect
 from pathlib import Path
 import sys
 import time
@@ -38,8 +39,10 @@ class Matmul(torch.nn.Module):
         return input @ input
 
 module=Matmul()
+original_signature=inspect.signature(module.forward)
 profile_path=output/f'wrapper-{time.time_ns()}'
 wrapper=FirstForwardProfile(module,[0],profile_path)
+assert inspect.signature(module.forward)==original_signature
 try:
     first=module(input)
     assert wrapper.captured and wrapper.report['device_events_captured']

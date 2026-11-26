@@ -61,42 +61,48 @@ def linear(input,weight,bias=None):
     return output
 
 
-def norm_arrangement(input,weight,bias,epsilon,layer_norm,has_bias,output,*,block):
+def norm_arrangement(input,weight,bias,epsilon,layer_norm,has_bias,has_weight,output,*,block):
     source=input.tile((1,block))
     result=output.tile((1,block))
     weights=weight[None,:].expand((input.shape[0],-1)).tile((1,block))
     biases=bias[None,:].expand((input.shape[0],-1)).tile((1,block))
     for tensor in (source,result,weights,biases):
         tensor.dtype=tensor.dtype.squeeze(0)
-    return source,weights,biases,epsilon,layer_norm,has_bias,result
+    return source,weights,biases,epsilon,layer_norm,has_bias,has_weight,result
 
 
-def norm_application(input,weight,bias,epsilon,layer_norm,has_bias,output):
+def norm_application(input,weight,bias,epsilon,layer_norm,has_bias,has_weight,output):
     values=input.to(ntl.float32)
     width=input.source.shape[-1]
     if layer_norm:
         mean=ntl.sum(values,0)/width
         values=ntl.where(input.offsets(-1)<width,values-mean,0)
     inverse=ntl.rsqrt(ntl.sum(values*values,0)/width+epsilon)
-    normalized=values*inverse*weight.to(ntl.float32)
+    normalized=values*inverse
+    if has_weight:
+        normalized=normalized*weight.to(ntl.float32)
     if has_bias:
         normalized+=bias.to(ntl.float32)
     output=normalized
 
 
 @cache
-def norm_kernel(width,layer_norm,has_bias):
+def norm_kernel(width,layer_norm,has_bias,has_weight):
     from .compiler_compat import configure_hygon_compiler
     configure_hygon_compiler()
     return nt.make(partial(norm_arrangement,block=1 << (width-1).bit_length()),norm_application,
         (nt.Tensor(shape=(None,width),other=0),nt.Tensor(shape=(width,)),nt.Tensor(shape=(width,)),
          nt.Tensor(0,dtype=nt.float32),nt.Tensor(0,constexpr=True,value=layer_norm),
-         nt.Tensor(0,constexpr=True,value=has_bias),nt.Tensor(shape=(None,width))),
+         nt.Tensor(0,constexpr=True,value=has_bias),nt.Tensor(0,constexpr=True,value=has_weight),
+         nt.Tensor(shape=(None,width))),
         backend='triton',platform='hygon-bw1000',num_warps=4,num_stages=1,max_num_configs=1)
 
 
-def norm_fp32(input,weight,bias=None,epsilon=1e-5,*,layer_norm=False):
+def norm_fp32(input,weight=None,bias=None,epsilon=1e-5,*,layer_norm=False):
     import torch
+    has_weight=weight is not None
+    if weight is None:
+        weight=torch.empty(input.shape[-1],device=input.device,dtype=torch.float32)
     if (input.ndim<2 or input.dtype!=torch.float32 or not input.is_cuda
             or weight.shape!=(input.shape[-1],) or weight.device!=input.device
             or weight.dtype not in (torch.float32,torch.bfloat16,torch.float16)):
@@ -108,6 +114,6 @@ def norm_fp32(input,weight,bias=None,epsilon=1e-5,*,layer_norm=False):
         raise ValueError('VAE normalization bias shape, dtype or device differs')
     output=torch.empty_like(input,memory_format=torch.contiguous_format)
     with torch.cuda.device(input.device):
-        norm_kernel(input.shape[-1],layer_norm,has_bias)(input.reshape(-1,input.shape[-1]),
-            weight,bias,float(epsilon),layer_norm,has_bias,output.view(-1,input.shape[-1]))
+        norm_kernel(input.shape[-1],layer_norm,has_bias,has_weight)(input.reshape(-1,input.shape[-1]),
+            weight,bias,float(epsilon),layer_norm,has_bias,has_weight,output.view(-1,input.shape[-1]))
     return output

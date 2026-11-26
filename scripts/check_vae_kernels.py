@@ -50,6 +50,11 @@ def main():
                             max_abs_error=float((actual-expected).abs().max()))
                 checks.append(record)
                 print(json.dumps(record),flush=True)
+        input=torch.randn(2,67,4,64,device='cuda')
+        actual=norm_fp32(input,None,epsilon=1e-5)
+        expected=F.rms_norm(input,(64,),None,1e-5)
+        torch.testing.assert_close(actual,expected,rtol=3e-5,atol=3e-6)
+        checks.append(dict(operation='rms_norm_no_affine',max_abs_error=float((actual-expected).abs().max())))
     (ROOT/'artifacts/vae-kernels-check.json').write_text(json.dumps(
         dict(passed=True,checks=checks,installed_in_inference=False),indent=2)+'\n')
 

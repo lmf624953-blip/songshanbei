@@ -1,0 +1,1189 @@
+{
+  "scope": "Real VAE weights, actual visual-condition sampling and output blocks at component sizes",
+  "recorded_at": "2026-11-26T15:28:06+0800",
+  "reports": {
+    "vae-kernels-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "outputs": 192,
+          "dtype": "torch.float32",
+          "bias": true,
+          "strided": false,
+          "relative_l2_error": 3.180327468044197e-08,
+          "max_abs_error": 2.384185791015625e-07
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            67,
+            2048
+          ],
+          "outputs": 2048,
+          "dtype": "torch.float32",
+          "bias": true,
+          "strided": true,
+          "relative_l2_error": 5.835420893163246e-07,
+          "max_abs_error": 1.049041748046875e-05
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            17,
+            2048
+          ],
+          "outputs": 3072,
+          "dtype": "torch.float32",
+          "bias": false,
+          "strided": false,
+          "relative_l2_error": 8.544498086848762e-07,
+          "max_abs_error": 7.62939453125e-06
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "outputs": 192,
+          "dtype": "torch.bfloat16",
+          "bias": true,
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            67,
+            2048
+          ],
+          "outputs": 2048,
+          "dtype": "torch.bfloat16",
+          "bias": true,
+          "strided": true,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            17,
+            2048
+          ],
+          "outputs": 3072,
+          "dtype": "torch.bfloat16",
+          "bias": false,
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "outputs": 192,
+          "dtype": "torch.float16",
+          "bias": true,
+          "strided": false,
+          "relative_l2_error": 3.1627422458768706e-08,
+          "max_abs_error": 3.814697265625e-06
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            67,
+            2048
+          ],
+          "outputs": 2048,
+          "dtype": "torch.float16",
+          "bias": true,
+          "strided": true,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "linear",
+          "shape": [
+            2,
+            17,
+            2048
+          ],
+          "outputs": 3072,
+          "dtype": "torch.float16",
+          "bias": false,
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "rms_norm",
+          "width": 64,
+          "weight_dtype": "torch.float32",
+          "strided": true,
+          "max_abs_error": 9.5367431640625e-07
+        },
+        {
+          "operation": "layer_norm",
+          "width": 64,
+          "weight_dtype": "torch.float32",
+          "strided": true,
+          "max_abs_error": 1.430511474609375e-06
+        },
+        {
+          "operation": "rms_norm",
+          "width": 2048,
+          "weight_dtype": "torch.float32",
+          "strided": false,
+          "max_abs_error": 7.62939453125e-06
+        },
+        {
+          "operation": "layer_norm",
+          "width": 2048,
+          "weight_dtype": "torch.float32",
+          "strided": false,
+          "max_abs_error": 6.67572021484375e-06
+        },
+        {
+          "operation": "rms_norm",
+          "width": 64,
+          "weight_dtype": "torch.bfloat16",
+          "strided": false,
+          "max_abs_error": 9.5367431640625e-07
+        },
+        {
+          "operation": "rms_norm_no_affine",
+          "max_abs_error": 7.152557373046875e-07
+        }
+      ],
+      "installed_in_inference": false
+    },
+    "video-decoder-kernels-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "rotary_cache",
+          "geometry": [
+            1,
+            1,
+            3,
+            5,
+            4
+          ],
+          "max_abs_error": 8.940696716308594e-07
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.bfloat16",
+          "strided": true,
+          "shape": [
+            1,
+            20,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.float16",
+          "strided": true,
+          "shape": [
+            1,
+            20,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "rotary_cache",
+          "geometry": [
+            2,
+            3,
+            7,
+            11,
+            4
+          ],
+          "max_abs_error": 8.642673492431641e-07
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.bfloat16",
+          "strided": true,
+          "shape": [
+            2,
+            236,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.float16",
+          "strided": true,
+          "shape": [
+            2,
+            236,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "rotary_cache",
+          "geometry": [
+            1,
+            8,
+            16,
+            16,
+            4
+          ],
+          "max_abs_error": 5.960464477539063e-08
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.bfloat16",
+          "strided": true,
+          "shape": [
+            1,
+            2053,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "apply_rotary",
+          "dtype": "torch.float16",
+          "strided": true,
+          "shape": [
+            1,
+            2053,
+            4,
+            64
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "residual_swiglu_zero",
+          "dtype": "torch.bfloat16",
+          "swiglu_max_abs_error": 0.0,
+          "residual_exact": true,
+          "zero_exact": true
+        },
+        {
+          "operation": "residual_swiglu_zero",
+          "dtype": "torch.float16",
+          "swiglu_max_abs_error": 0.00048828125,
+          "residual_exact": true,
+          "zero_exact": true
+        }
+      ],
+      "installed_in_inference": false
+    },
+    "video-decoder-math-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002064936561509967,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 17.96737596602179,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 291,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 2210,
+            "aten.expand.default": 1,
+            "aten.to.dtype": 290,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 506,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.00211333017796278,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 6.466401255922392,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 291,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 2210,
+            "aten.expand.default": 1,
+            "aten.to.dtype": 290,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 506,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "layer_norm": 1
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "8956cc6ead8bd05657070097a26c716c833b38568b56bca3290e3a58131ddc8c",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5"
+      },
+      "load_seconds": 35.482438639039174,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "video-vae-math-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "encode",
+          "shape": [
+            1,
+            3,
+            1,
+            64,
+            96
+          ],
+          "output_shape": [
+            1,
+            24,
+            1,
+            4,
+            6
+          ],
+          "relative_l2_error": 1.2229319281686912e-06,
+          "max_abs_error": 2.002716064453125e-05,
+          "candidate_including_jit_seconds": 115.86548929195851,
+          "adapter_calls": {
+            "blend": 1,
+            "posterior": 1
+          },
+          "encoder_calls": {
+            "convolution": 68,
+            "pruned_causal_zero_taps": 60,
+            "causal_reflection_padding": 52,
+            "group_norm": 50,
+            "silu": 50,
+            "residual_add": 24,
+            "asymmetric_reflection": 8
+          },
+          "decoder_calls": {},
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.slice.Tensor": 63,
+            "aten.empty.memory_format": 228,
+            "aten.as_strided.default": 1121,
+            "aten.permute.default": 100,
+            "aten.reshape.default": 100,
+            "aten.empty_like.default": 128,
+            "aten.select.int": 200,
+            "aten.cat.default": 2,
+            "aten.chunk.default": 1
+          }
+        },
+        {
+          "operation": "decode",
+          "shape": [
+            1,
+            24,
+            12,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            39,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.0050465697422623634,
+          "max_abs_error": 0.03515625,
+          "candidate_including_jit_seconds": 31.432982458965853,
+          "adapter_calls": {
+            "post_quant_conv": 4,
+            "blend": 3
+          },
+          "encoder_calls": {},
+          "decoder_calls": {
+            "linear": 872,
+            "rotary_cache": 4,
+            "rms_norm": 576,
+            "apply_rotary": 288,
+            "attention": 144,
+            "scaled_residual": 288,
+            "swiglu": 144,
+            "layer_norm": 4
+          },
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1161,
+            "aten.slice.Tensor": 24,
+            "aten.empty.memory_format": 1168,
+            "aten.as_strided.default": 8865,
+            "aten.permute.default": 584,
+            "aten.reshape.default": 1460,
+            "aten.view.default": 1456,
+            "aten.expand.default": 4,
+            "aten.empty_like.default": 2027,
+            "aten.cat.default": 9,
+            "aten.unflatten.int": 432,
+            "aten.flatten.using_ints": 144,
+            "aten.chunk.default": 144,
+            "aten.dropout.default": 144,
+            "aten.contiguous.default": 4
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/video_vae_math.py": "4d039812cd0c834f9f2c417a7638e4965c04988d68cfc9509516c2fe1700d63e",
+        "songshan_h3/video_decoder_math.py": "8956cc6ead8bd05657070097a26c716c833b38568b56bca3290e3a58131ddc8c",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5"
+      },
+      "full_generation_verified": false,
+      "scope": "Real VAE weights; small encode/decode with spatial and temporal overlaps",
+      "performance_claim": false
+    },
+    "audio-kernels-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "conv1d",
+          "shape": [
+            2,
+            8,
+            37
+          ],
+          "filter_shape": [
+            16,
+            8,
+            7
+          ],
+          "stride": 1,
+          "padding": 3,
+          "dilation": 1,
+          "groups": 1,
+          "output_padding": 0,
+          "strided": true,
+          "relative_l2_error": 6.663465512701805e-08,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "operation": "conv_transpose1d",
+          "shape": [
+            2,
+            16,
+            37
+          ],
+          "filter_shape": [
+            16,
+            8,
+            9
+          ],
+          "stride": 5,
+          "padding": 2,
+          "dilation": 1,
+          "groups": 1,
+          "output_padding": 0,
+          "strided": false,
+          "relative_l2_error": 5.0663171435871845e-08,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "operation": "conv1d",
+          "shape": [
+            2,
+            8,
+            39
+          ],
+          "filter_shape": [
+            8,
+            1,
+            12
+          ],
+          "stride": 2,
+          "padding": 5,
+          "dilation": 1,
+          "groups": 8,
+          "output_padding": 0,
+          "strided": false,
+          "relative_l2_error": 6.647885442134793e-08,
+          "max_abs_error": 1.1920928955078125e-07
+        },
+        {
+          "operation": "conv_transpose1d",
+          "shape": [
+            2,
+            8,
+            37
+          ],
+          "filter_shape": [
+            8,
+            1,
+            12
+          ],
+          "stride": 2,
+          "padding": 0,
+          "dilation": 1,
+          "groups": 8,
+          "output_padding": 0,
+          "strided": true,
+          "relative_l2_error": 5.1469353223865255e-08,
+          "max_abs_error": 5.960464477539063e-08
+        },
+        {
+          "operation": "conv1d",
+          "shape": [
+            2,
+            8,
+            31
+          ],
+          "filter_shape": [
+            16,
+            8,
+            7
+          ],
+          "stride": 1,
+          "padding": 9,
+          "dilation": 3,
+          "groups": 1,
+          "output_padding": 0,
+          "strided": false,
+          "relative_l2_error": 9.773860654149757e-08,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "operation": "conv_transpose1d",
+          "shape": [
+            2,
+            8,
+            31
+          ],
+          "filter_shape": [
+            8,
+            16,
+            4
+          ],
+          "stride": 2,
+          "padding": 1,
+          "dilation": 1,
+          "groups": 1,
+          "output_padding": 1,
+          "strided": true,
+          "relative_l2_error": 1.0040184861281887e-07,
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "operation": "weight_norm",
+          "shape": [
+            16,
+            8,
+            7
+          ],
+          "max_abs_error": 5.960464477539063e-08
+        },
+        {
+          "operation": "weight_norm",
+          "shape": [
+            1024,
+            2048,
+            7
+          ],
+          "max_abs_error": 1.4901161193847656e-08
+        },
+        {
+          "operation": "weight_norm",
+          "shape": [
+            512,
+            256,
+            9
+          ],
+          "max_abs_error": 2.9802322387695312e-08
+        },
+        {
+          "operation": "snake_beta",
+          "max_abs_error": 9.5367431640625e-06
+        }
+      ],
+      "installed_in_inference": false,
+      "scope": "FP32 decoder primitives; all numerical implementations generated by NineToothed"
+    },
+    "audio-decoder-math-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            32,
+            2
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            1600
+          ],
+          "relative_l2_error": 1.3785682995148818e-06,
+          "max_abs_error": 8.046627044677734e-07,
+          "candidate_including_jit_seconds": 559.4752690901514,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 3256,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        },
+        {
+          "shape": [
+            2,
+            32,
+            7
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            5600
+          ],
+          "relative_l2_error": 1.8950238427350996e-06,
+          "max_abs_error": 1.9297003746032715e-06,
+          "candidate_including_jit_seconds": 38.67826910992153,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 3256,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/conv3d_kernel.py": "87dede201593c3ce2593b7489555c4cf821baa1756beb15eed92e8103bdb6d07"
+      },
+      "scope": "Real FP32 audio decoder weights; short component inputs",
+      "full_generation_verified": false,
+      "performance_claim": false
+    },
+    "video-vae-boundary-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "blend",
+          "dtype": "torch.bfloat16",
+          "dimension": 2,
+          "a_length": 7,
+          "b_length": 11,
+          "extent": 3,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.bfloat16",
+          "dimension": 3,
+          "a_length": 9,
+          "b_length": 13,
+          "extent": 4,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.bfloat16",
+          "dimension": 4,
+          "a_length": 11,
+          "b_length": 7,
+          "extent": 7,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.bfloat16",
+          "dimension": 4,
+          "a_length": 11,
+          "b_length": 13,
+          "extent": 3,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.float32",
+          "dimension": 2,
+          "a_length": 7,
+          "b_length": 11,
+          "extent": 3,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.float32",
+          "dimension": 3,
+          "a_length": 9,
+          "b_length": 13,
+          "extent": 4,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.float32",
+          "dimension": 4,
+          "a_length": 11,
+          "b_length": 7,
+          "extent": 7,
+          "max_abs_error": 3.5762786865234375e-07
+        },
+        {
+          "operation": "blend",
+          "dtype": "torch.float32",
+          "dimension": 4,
+          "a_length": 11,
+          "b_length": 13,
+          "extent": 3,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "posterior",
+          "mode_exact": true,
+          "all_distribution_fields_checked": true,
+          "sampled_relative_l2_error": 1.0871124800360121e-07
+        }
+      ],
+      "full_generation_verified": false
+    },
+    "pipeline-math-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "affine",
+          "mode": 0,
+          "shape": [
+            2,
+            3,
+            5,
+            7,
+            11
+          ],
+          "max_abs_error": 2.384185791015625e-07
+        },
+        {
+          "operation": "affine",
+          "mode": 1,
+          "shape": [
+            2,
+            3,
+            5,
+            7,
+            11
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "affine",
+          "mode": 2,
+          "shape": [
+            2,
+            3,
+            5,
+            7,
+            11
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "affine",
+          "mode": 3,
+          "shape": [
+            2,
+            3,
+            5,
+            7,
+            11
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "affine",
+          "mode": 0,
+          "shape": [
+            2,
+            32,
+            137
+          ],
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "operation": "affine",
+          "mode": 1,
+          "shape": [
+            2,
+            32,
+            137
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "affine",
+          "mode": 2,
+          "shape": [
+            2,
+            32,
+            137
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "affine",
+          "mode": 3,
+          "shape": [
+            2,
+            32,
+            137
+          ],
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "cast",
+          "source": "torch.float32",
+          "target": "torch.bfloat16",
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "cast",
+          "source": "torch.float32",
+          "target": "torch.float16",
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "cast",
+          "source": "torch.bfloat16",
+          "target": "torch.float32",
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "cast",
+          "source": "torch.float16",
+          "target": "torch.float32",
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "anchor_noise",
+          "timestep": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "anchor_noise",
+          "timestep": 0.5,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "anchor_noise",
+          "timestep": 0.999,
+          "max_abs_error": 0.0
+        },
+        {
+          "operation": "anchor_noise",
+          "timestep": 1.0,
+          "max_abs_error": 0.0
+        }
+      ],
+      "full_generation_verified": false
+    },
+    "full-vae-math-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "visual_condition",
+          "output_shape": [
+            1,
+            24,
+            1,
+            4,
+            6
+          ],
+          "relative_l2_error": 1.1381775948393624e-05,
+          "max_abs_error": 0.0003158450126647949,
+          "candidate_including_jit_seconds": 168.2210662830621,
+          "adapters": {
+            "video": {
+              "posterior": 1
+            },
+            "video_encoder": {
+              "convolution": 34,
+              "pruned_causal_zero_taps": 30,
+              "causal_reflection_padding": 26,
+              "group_norm": 25,
+              "silu": 25,
+              "residual_add": 12,
+              "asymmetric_reflection": 4
+            },
+            "video_decoder": {},
+            "audio": {},
+            "pipeline": {
+              "condition_encode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 58,
+            "aten.empty.memory_format": 118,
+            "aten.view.default": 4,
+            "aten.as_strided.default": 577,
+            "aten.alias.default": 1,
+            "aten.slice.Tensor": 30,
+            "aten.permute.default": 50,
+            "aten.empty_like.default": 66,
+            "aten.select.int": 100,
+            "aten.cat.default": 2,
+            "aten.chunk.default": 1,
+            "aten.randn.generator": 1,
+            "aten.to.dtype_layout": 2
+          }
+        },
+        {
+          "operation": "video_decode",
+          "output_shape": [
+            1,
+            22,
+            3,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.003670819103717804,
+          "max_abs_error": 0.022851556539535522,
+          "candidate_including_jit_seconds": 25.646156972041354,
+          "adapters": {
+            "video": {
+              "post_quant_conv": 1
+            },
+            "video_encoder": {},
+            "video_decoder": {
+              "linear": 218,
+              "rotary_cache": 1,
+              "rms_norm": 144,
+              "apply_rotary": 72,
+              "attention": 36,
+              "scaled_residual": 72,
+              "swiglu": 36,
+              "layer_norm": 1
+            },
+            "audio": {},
+            "pipeline": {
+              "video_decode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 590,
+            "aten.empty.memory_format": 513,
+            "aten.view.default": 585,
+            "aten.as_strided.default": 2660,
+            "aten.alias.default": 2,
+            "aten.permute.default": 147,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 6,
+            "aten.empty_like.default": 506,
+            "aten.cat.default": 4,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1,
+            "aten.select.int": 1,
+            "aten.stack.default": 1
+          }
+        },
+        {
+          "operation": "audio_decode",
+          "output_shape": [
+            1,
+            2,
+            1600
+          ],
+          "relative_l2_error": 8.44552596390713e-06,
+          "max_abs_error": 2.1070241928100586e-05,
+          "candidate_including_jit_seconds": 558.3727222639136,
+          "adapters": {
+            "video": {},
+            "video_encoder": {},
+            "video_decoder": {},
+            "audio": {
+              "conv1d": 129,
+              "weight_norm": 135,
+              "conv_transpose1d": 7,
+              "alias_free_upsample": 127,
+              "snake_beta": 127,
+              "lowpass": 127,
+              "residual_add": 63,
+              "kernel_average": 7,
+              "output_clamp": 1
+            },
+            "pipeline": {
+              "audio_decode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 2,
+            "aten.reshape.default": 138,
+            "aten.empty.memory_format": 660,
+            "aten.view.default": 271,
+            "aten.as_strided.default": 3260,
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127,
+            "aten.permute.default": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/full_vae_math.py": "3b36d8d234f99ab1d16b429168e35ce086a8cf738823d8b00e9d1c9a929d9211",
+        "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+        "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+        "songshan_h3/video_vae_math.py": "0e6c53e9291ac1d52196d9e35e66e26df887db0473dd8fc6f135e3d227cdc421",
+        "songshan_h3/video_decoder_math.py": "870ef058fa3fafca1326fe8d5584c3a6547f651c59fa52bdbdca4cf0eaa7d985",
+        "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199"
+      },
+      "full_generation_verified": false,
+      "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+      "performance_claim": false,
+      "random_inputs": "Unmodified reference generators, seeds and draw order"
+    }
+  },
+  "full_generation_passed": false,
+  "formal_operator_boundary_audit_complete": false,
+  "organizer_similarity_evaluated": false,
+  "random_noise_generation": "Reference host generators, seeds and draw order retained; all posterior sample arithmetic is NineToothed",
+  "source_sha256": {
+    "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+    "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+    "songshan_h3/full_vae_math.py": "3b36d8d234f99ab1d16b429168e35ce086a8cf738823d8b00e9d1c9a929d9211",
+    "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+    "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+    "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+    "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+    "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+    "songshan_h3/video_decoder_math.py": "870ef058fa3fafca1326fe8d5584c3a6547f651c59fa52bdbdca4cf0eaa7d985",
+    "songshan_h3/video_vae_math.py": "0e6c53e9291ac1d52196d9e35e66e26df887db0473dd8fc6f135e3d227cdc421",
+    "songshan_h3/kernel_profile.py": "8e109e80051d1f29c374dead11facb5c5862b48aba0247bf4cea9a0671af0c02"
+  }
+}

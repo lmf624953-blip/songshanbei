@@ -118,5 +118,11 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 交替性能作业默认在两次排除计时的预热中各分析一次完整主干预测，输出驱动层内核事件；
 可用 `H3_PROFILE_KERNELS=0` 关闭。分析器已通过设备自检，计时请求不启用该分析器。
 
+视频 VAE 编解码、块混合、后验采样算术、音频解码和输入/输出仿射新增组合候选：
+`--auxiliary-math-policy=ninetoothed-aux --vae-math-policy=ninetoothed-fl2va-vae`。
+真实权重下的实际条件编码及视频/音频输出模块检查通过，记录见
+`benchmarks/vae-decoder-validation-20261126.json`。输入噪声保留参考实现的宿主随机生成器、种子和抽样顺序。
+组合候选尚未完成完整视频验收；性能调优及剩余执行路径审计继续进行。
+
 离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。
 模型权重不重复打包。已补齐厂商 Torch 在构建时需要的系统 `gflags/glog` 头文件与许可，载荷哈希见 `env/native-build-headers.json`。

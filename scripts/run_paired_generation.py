@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import socket
 import statistics
@@ -51,7 +52,9 @@ def main():
     parser.add_argument('--candidate', choices=('score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'), default='score-fp32-kpack2')
     parser.add_argument('--candidate-modulation',choices=('restored','ninetoothed-fused'),default='restored')
     parser.add_argument('--profile-kernels',action='store_true',
-                        help='Profile one full prediction in each excluded warmup')
+                        default=os.environ.get('H3_PROFILE_KERNELS','1')=='1',
+                        help='Profile one full prediction in each excluded warmup (enabled by default)')
+    parser.add_argument('--no-profile-kernels',dest='profile_kernels',action='store_false')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report_path = args.output_dir/'paired.json'

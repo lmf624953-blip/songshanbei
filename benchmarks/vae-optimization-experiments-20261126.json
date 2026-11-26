@@ -1,0 +1,1320 @@
+{
+  "scope": "Exploratory operator checks on the reference allocation; no full speedup claim",
+  "end_to_end_speedup_verified": false,
+  "experiments": {
+    "video-attention-compact-experiment.json": {
+      "results": [
+        {
+          "configuration": {
+            "name": "restored"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 24.023359298706055,
+          "timing_samples_ms": [
+            24.01119613647461,
+            24.02687644958496,
+            24.003040313720703,
+            24.023359298706055,
+            24.084320068359375,
+            24.041597366333008,
+            23.996797561645508
+          ],
+          "sampled_relative_l2_error": 0.003149990690872073,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.14511999487876892,
+            "timing_samples_ms": [
+              0.15679800510406494,
+              0.14192000031471252,
+              0.14511999487876892
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 20.51055908203125,
+          "timing_samples_ms": [
+            20.535995483398438,
+            20.507518768310547,
+            20.51968002319336,
+            20.51055908203125,
+            20.52079963684082,
+            20.5097599029541,
+            20.5097599029541
+          ],
+          "sampled_relative_l2_error": 0.003149990690872073,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.5756800174713135,
+            "timing_samples_ms": [
+              0.6007980108261108,
+              0.574720025062561,
+              0.5756800174713135
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 20.265756607055664,
+          "timing_samples_ms": [
+            20.265756607055664,
+            20.276317596435547,
+            20.261438369750977,
+            20.26576042175293,
+            20.271839141845703,
+            20.26559829711914,
+            20.26079750061035
+          ],
+          "sampled_relative_l2_error": 0.00314952339977026,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.576479971408844,
+            "timing_samples_ms": [
+              0.5841580033302307,
+              0.576479971408844,
+              0.5720000267028809
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 19.624958038330078,
+          "timing_samples_ms": [
+            19.62751579284668,
+            19.626558303833008,
+            19.624958038330078,
+            19.61280059814453,
+            19.707199096679688,
+            19.602558135986328,
+            19.62447738647461
+          ],
+          "sampled_relative_l2_error": 0.002419853350147605,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.12863999605178833,
+            "timing_samples_ms": [
+              0.1340779960155487,
+              0.12863999605178833,
+              0.12751999497413635
+            ],
+            "sampled_relative_l2_error": 0.002027114387601614,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 128,
+            "block_n": 64
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 18.06511688232422,
+          "timing_samples_ms": [
+            18.06511688232422,
+            18.0679988861084,
+            18.065757751464844,
+            18.052318572998047,
+            18.067197799682617,
+            18.052797317504883,
+            18.05375862121582
+          ],
+          "sampled_relative_l2_error": 0.00314952339977026,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.13504000008106232,
+            "timing_samples_ms": [
+              0.14015799760818481,
+              0.13504000008106232,
+              0.12960000336170197
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 64,
+            "block_n": 128
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 20.925600051879883,
+          "timing_samples_ms": [
+            20.925275802612305,
+            20.924158096313477,
+            20.925119400024414,
+            20.943519592285156,
+            20.940637588500977,
+            20.925600051879883,
+            21.195680618286133
+          ],
+          "sampled_relative_l2_error": 0.0031577697955071926,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.5702400207519531,
+            "timing_samples_ms": [
+              0.5855979919433594,
+              0.5702400207519531,
+              0.569599986076355
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 128,
+            "block_n": 128
+          },
+          "passed": true,
+          "shape": [
+            1,
+            8197,
+            8197,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 29.359996795654297,
+          "timing_samples_ms": [
+            29.25839614868164,
+            29.425275802612305,
+            29.43775749206543,
+            29.385757446289062,
+            29.359996795654297,
+            29.33119773864746,
+            29.327518463134766
+          ],
+          "sampled_relative_l2_error": 0.0031577697955071926,
+          "sampled_max_abs_error": 0.00048828125,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.15647800266742706,
+            "timing_samples_ms": [
+              0.15647800266742706,
+              0.16832000017166138,
+              0.14815999567508698
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        }
+      ],
+      "scope": "Single-card operator experiment overlapping reference generation",
+      "end_to_end_speedup_verified": false
+    },
+    "video-attention-1797-experiment.json": {
+      "results": [
+        {
+          "configuration": {
+            "name": "restored"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.421120047569275,
+          "timing_samples_ms": [
+            1.4313600063323975,
+            1.4230400323867798,
+            1.416640043258667,
+            1.421120047569275,
+            1.4193600416183472,
+            1.4243199825286865,
+            1.4171199798583984
+          ],
+          "sampled_relative_l2_error": 0.0031323714647442102,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.14480000734329224,
+            "timing_samples_ms": [
+              0.15520000457763672,
+              0.1422400027513504,
+              0.14480000734329224
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.2187210321426392,
+          "timing_samples_ms": [
+            1.2193599939346313,
+            1.2244800329208374,
+            1.219040036201477,
+            1.2142399549484253,
+            1.2128000259399414,
+            1.2187210321426392,
+            1.2153600454330444
+          ],
+          "sampled_relative_l2_error": 0.0031323714647442102,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.1260800063610077,
+            "timing_samples_ms": [
+              0.13471999764442444,
+              0.1260800063610077,
+              0.12591999769210815
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.2107210159301758,
+          "timing_samples_ms": [
+            1.216480016708374,
+            1.209920048713684,
+            1.2107210159301758,
+            1.2086399793624878,
+            1.21343994140625,
+            1.2115199565887451,
+            1.2100800275802612
+          ],
+          "sampled_relative_l2_error": 0.003132442943751812,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.13439999520778656,
+            "timing_samples_ms": [
+              0.13439999520778656,
+              0.1385599970817566,
+              0.12639999389648438
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.1727999448776245,
+          "timing_samples_ms": [
+            1.174399971961975,
+            1.1727999448776245,
+            1.1729600429534912,
+            1.171679973602295,
+            1.1720000505447388,
+            1.1734399795532227,
+            1.1727999448776245
+          ],
+          "sampled_relative_l2_error": 0.0023708557710051537,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.133760005235672,
+            "timing_samples_ms": [
+              0.133760005235672,
+              0.1361600011587143,
+              0.127360001206398
+            ],
+            "sampled_relative_l2_error": 0.002027114387601614,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 128,
+            "block_n": 64
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.1152000427246094,
+          "timing_samples_ms": [
+            1.120959997177124,
+            1.1166399717330933,
+            1.1152000427246094,
+            1.1217600107192993,
+            1.1136000156402588,
+            1.1121599674224854,
+            1.1147199869155884
+          ],
+          "sampled_relative_l2_error": 0.003132442943751812,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.1393599957227707,
+            "timing_samples_ms": [
+              0.1393599957227707,
+              0.13504000008106232,
+              0.1401599943637848
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 64,
+            "block_n": 128
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.2684799432754517,
+          "timing_samples_ms": [
+            1.2707200050354004,
+            1.2684799432754517,
+            1.269760012626648,
+            1.2683199644088745,
+            1.2696000337600708,
+            1.2662400007247925,
+            1.267840027809143
+          ],
+          "sampled_relative_l2_error": 0.003133159363642335,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.13232000172138214,
+            "timing_samples_ms": [
+              0.13728000223636627,
+              0.13232000172138214,
+              0.13087999820709229
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        },
+        {
+          "configuration": {
+            "compact_head": true,
+            "kpack": 2,
+            "block_m": 128,
+            "block_n": 128
+          },
+          "passed": true,
+          "shape": [
+            1,
+            1797,
+            1797,
+            32,
+            32,
+            64,
+            false
+          ],
+          "milliseconds": 1.7100800275802612,
+          "timing_samples_ms": [
+            1.7100800275802612,
+            1.7105610370635986,
+            1.7110400199890137,
+            1.7028800249099731,
+            1.7070399522781372,
+            1.7097599506378174,
+            1.7140799760818481
+          ],
+          "sampled_relative_l2_error": 0.003133159363642335,
+          "sampled_max_abs_error": 0.0009765625,
+          "small_full_output_check": {
+            "shape": [
+              2,
+              13,
+              17,
+              4,
+              4,
+              64,
+              false
+            ],
+            "milliseconds": 0.15199999511241913,
+            "timing_samples_ms": [
+              0.15199999511241913,
+              0.15904000401496887,
+              0.147039994597435
+            ],
+            "sampled_relative_l2_error": 0.0025995492469519377,
+            "sampled_max_abs_error": 0.0078125
+          }
+        }
+      ],
+      "scope": "Single-card operator experiment overlapping reference generation",
+      "end_to_end_speedup_verified": false,
+      "sequence_length": 1797,
+      "observed_in_full_run": true
+    },
+    "vae-linear-experiment.json": {
+      "results": [
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            32,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.3352000117301941,
+          "timing_samples_ms": [
+            0.2863999903202057,
+            0.3710399866104126,
+            0.34191998839378357,
+            0.3331199884414673,
+            0.35760000348091125,
+            0.3352000117301941,
+            0.32864001393318176
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.26607999205589294,
+          "timing_samples_ms": [
+            0.20848000049591064,
+            0.2703999876976013,
+            0.26607999205589294,
+            0.274399995803833,
+            0.27775999903678894,
+            0.24767999351024628,
+            0.2505599856376648
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.23472000658512115,
+          "timing_samples_ms": [
+            0.17871800065040588,
+            0.25279998779296875,
+            0.2489600032567978,
+            0.2561599910259247,
+            0.2340800017118454,
+            0.23472000658512115,
+            0.22864000499248505
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.3569599986076355,
+          "timing_samples_ms": [
+            0.30991798639297485,
+            0.3630400002002716,
+            0.38624000549316406,
+            0.3900800049304962,
+            0.35183998942375183,
+            0.3569599986076355,
+            0.35280001163482666
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.25839999318122864,
+          "timing_samples_ms": [
+            0.20287999510765076,
+            0.2759999930858612,
+            0.27184000611305237,
+            0.26927998661994934,
+            0.25839999318122864,
+            0.2571200132369995,
+            0.25360000133514404
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.2646400034427643,
+          "timing_samples_ms": [
+            0.2299180030822754,
+            0.2740800082683563,
+            0.26495999097824097,
+            0.263839989900589,
+            0.2759999930858612,
+            0.2646400034427643,
+            0.2646400034427643
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            64,
+            4,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 0.22224000096321106,
+          "timing_samples_ms": [
+            0.16575799882411957,
+            0.23871999979019165,
+            0.22896000742912292,
+            0.21904000639915466,
+            0.22191999852657318,
+            0.22224000096321106,
+            0.22288000583648682
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 0.21792000532150269,
+          "timing_samples_ms": [
+            0.16079799830913544,
+            0.23744000494480133,
+            0.22944000363349915,
+            0.23104000091552734,
+            0.21792000532150269,
+            0.2147199958562851,
+            0.21279999613761902
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            32,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 6.314879894256592,
+          "timing_samples_ms": [
+            6.314879894256592,
+            6.17903995513916,
+            6.338719844818115,
+            6.227359771728516,
+            6.369279861450195,
+            6.407839775085449,
+            6.192480087280273
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            64,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 3.7961599826812744,
+          "timing_samples_ms": [
+            3.7961599826812744,
+            3.8612799644470215,
+            3.598720073699951,
+            3.8326399326324463,
+            3.7524800300598145,
+            3.8523199558258057,
+            3.7527999877929688
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 2.162719964981079,
+          "timing_samples_ms": [
+            2.1643199920654297,
+            2.135999917984009,
+            2.109760046005249,
+            2.1040000915527344,
+            2.2385599613189697,
+            2.1643199920654297,
+            2.162719964981079
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            128,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 1.5636800527572632,
+          "timing_samples_ms": [
+            1.4761580228805542,
+            1.5636800527572632,
+            1.5831999778747559,
+            1.5692800283432007,
+            1.5598399639129639,
+            1.5478399991989136,
+            1.5748800039291382
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 1.4331200122833252,
+          "timing_samples_ms": [
+            1.3808000087738037,
+            1.4204800128936768,
+            1.4417599439620972,
+            1.4503999948501587,
+            1.4707200527191162,
+            1.4246400594711304,
+            1.4331200122833252
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 1.4747200012207031,
+          "timing_samples_ms": [
+            1.4051179885864258,
+            1.4747200012207031,
+            1.4795199632644653,
+            1.4692800045013428,
+            1.4876799583435059,
+            1.4600000381469727,
+            1.4795199632644653
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            64,
+            4,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 1.9631999731063843,
+          "timing_samples_ms": [
+            1.8854379653930664,
+            1.9635200500488281,
+            1.9631999731063843,
+            1.9540799856185913,
+            1.9636800289154053,
+            1.958400011062622,
+            1.9686399698257446
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 2048,
+          "outputs": 16384,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 1.2908799648284912,
+          "timing_samples_ms": [
+            1.2655980587005615,
+            1.2737599611282349,
+            1.3065600395202637,
+            1.2913600206375122,
+            1.3366400003433228,
+            1.263200044631958,
+            1.2908799648284912
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            32,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 2.5857601165771484,
+          "timing_samples_ms": [
+            2.477760076522827,
+            2.5857601165771484,
+            2.58351993560791,
+            2.590399980545044,
+            2.7017600536346436,
+            2.577280044555664,
+            2.590240001678467
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 1.5588799715042114,
+          "timing_samples_ms": [
+            1.4900779724121094,
+            1.5454399585723877,
+            1.5843199491500854,
+            1.530400037765503,
+            1.5743999481201172,
+            1.600000023841858,
+            1.5588799715042114
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.6889600157737732,
+          "timing_samples_ms": [
+            0.6180779933929443,
+            0.6974400281906128,
+            0.6907200217247009,
+            0.6889600157737732,
+            0.6956800222396851,
+            0.6860799789428711,
+            0.6863999962806702
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            64,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.8399999737739563,
+          "timing_samples_ms": [
+            0.80799800157547,
+            0.8683199882507324,
+            0.8399999737739563,
+            0.8387200236320496,
+            0.8393599987030029,
+            0.8540800213813782,
+            0.8452799916267395
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            4,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.7707200050354004,
+          "timing_samples_ms": [
+            0.6966379880905151,
+            0.7707200050354004,
+            0.7681599855422974,
+            0.7678400278091431,
+            0.772159993648529,
+            0.7782400250434875,
+            0.7724800109863281
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            1
+          ],
+          "passed": true,
+          "milliseconds": 0.8331199884414673,
+          "timing_samples_ms": [
+            0.7593600153923035,
+            0.8060799837112427,
+            0.8343999981880188,
+            0.8427199721336365,
+            0.8395199775695801,
+            0.7996799945831299,
+            0.8331199884414673
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            64,
+            128,
+            64,
+            4,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 0.6151999831199646,
+          "timing_samples_ms": [
+            0.5463979840278625,
+            0.6187199950218201,
+            0.6121600270271301,
+            0.6151999831199646,
+            0.6159999966621399,
+            0.616159975528717,
+            0.6134399771690369
+          ],
+          "relative_l2_error": 0.0
+        },
+        {
+          "inputs": 8192,
+          "outputs": 2048,
+          "rows": 1797,
+          "configuration": [
+            128,
+            128,
+            32,
+            8,
+            2
+          ],
+          "passed": true,
+          "milliseconds": 0.618399977684021,
+          "timing_samples_ms": [
+            0.547357976436615,
+            0.6545600295066833,
+            0.6193600296974182,
+            0.618399977684021,
+            0.6471999883651733,
+            0.6137599945068359,
+            0.6176000237464905
+          ],
+          "relative_l2_error": 0.0
+        }
+      ],
+      "scope": "Operator experiments at observed shapes; overlaps independent reference allocation",
+      "end_to_end_speedup_verified": false
+    },
+    "decoder-fused-norm-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "source_dtype": "torch.float32",
+          "affine": true,
+          "max_abs_error": 0.0,
+          "milliseconds": {
+            "separate": 4.955840110778809,
+            "fused": 4.415840148925781
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "source_dtype": "torch.bfloat16",
+          "affine": false,
+          "max_abs_error": 0.0,
+          "milliseconds": {
+            "separate": 1.0870399475097656,
+            "fused": 0.5195199847221375
+          }
+        },
+        {
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "source_dtype": "torch.bfloat16",
+          "affine": true,
+          "max_abs_error": 0.0,
+          "milliseconds": {
+            "separate": 1.0572799444198608,
+            "fused": 0.4678399860858917
+          }
+        }
+      ],
+      "installed_in_inference": false,
+      "scope": "Synthetic per-operator fusion on observed decoder shapes, concurrent with independent reference job"
+    }
+  }
+}

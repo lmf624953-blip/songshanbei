@@ -1,8 +1,8 @@
 """Optional device-kernel trace of one complete transformer prediction."""
 from collections import defaultdict
+from functools import wraps
 import json
 from pathlib import Path
-from types import MethodType
 
 
 class FirstForwardProfile:
@@ -14,7 +14,8 @@ class FirstForwardProfile:
         original=module.forward
         self.captured=False
         self.report=None
-        def forward(module,*args,**kwargs):
+        @wraps(original)
+        def forward(*args,**kwargs):
             if self.captured:
                 return original(*args,**kwargs)
             import torch
@@ -44,7 +45,7 @@ class FirstForwardProfile:
             (self.destination/'kernels.json').write_text(json.dumps(self.report,indent=2)+'\n')
             self.captured=True
             return result
-        module.forward=MethodType(forward,module)
+        module.forward=forward
 
     def close(self):
         if self._original_override is None:
