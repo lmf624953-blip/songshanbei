@@ -1,0 +1,439 @@
+{
+  "completed": true,
+  "source_directory": "outputs/jit_reload/1232307",
+  "job": "1232307",
+  "default_runtime_changed": false,
+  "full_generation_speedup_claim": false,
+  "build": {
+    "phase": "build",
+    "completed": true,
+    "checks": [
+      {
+        "kernel": "attention",
+        "preparation_seconds": 2.5673638080479577,
+        "source_sha256": "20f7dd70e53abc7b8eb8b49622cda7c08e1e1e40beb24f124c7a77c57b609cfe",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "adaln",
+        "preparation_seconds": 0.39929612807463855,
+        "source_sha256": "a3b6fbb7724b56292d47bf650a3851733fad364081f7db1fc3497b64a4dc1a40",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "gate",
+        "preparation_seconds": 0.19561816507484764,
+        "source_sha256": "5caba92f5485d9fb16cef81a1bacfb6cbf55d41ed2408d8f0c6cac837697f5ba",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "linear",
+        "preparation_seconds": 0.6993217860581353,
+        "source_sha256": "cc263b7a041fde936851cc153c614f03ae7bc90e6c7ebffd0a6257b4f2b68d93",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "norm",
+        "preparation_seconds": 0.25074169505387545,
+        "source_sha256": "83829c1e988af16e680643ad8c87c14485ade760901a578407cb6024b2e50a65",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "euler",
+        "preparation_seconds": 0.17235847795382142,
+        "source_sha256": "0b96d9c2891f2c175c2e427a8011bf59f45a96acebbccadbf053411242e6f81f",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      }
+    ],
+    "performance_claim": false,
+    "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-jit-reload/src/ninetoothed/__init__.py"
+  },
+  "reload": {
+    "phase": "reload",
+    "completed": true,
+    "checks": [
+      {
+        "kernel": "attention",
+        "preparation_seconds": 0.1643854919821024,
+        "source_sha256": "20f7dd70e53abc7b8eb8b49622cda7c08e1e1e40beb24f124c7a77c57b609cfe",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "adaln",
+        "preparation_seconds": 0.04748889000620693,
+        "source_sha256": "a3b6fbb7724b56292d47bf650a3851733fad364081f7db1fc3497b64a4dc1a40",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "gate",
+        "preparation_seconds": 0.01088335900567472,
+        "source_sha256": "5caba92f5485d9fb16cef81a1bacfb6cbf55d41ed2408d8f0c6cac837697f5ba",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "linear",
+        "preparation_seconds": 0.025286212912760675,
+        "source_sha256": "cc263b7a041fde936851cc153c614f03ae7bc90e6c7ebffd0a6257b4f2b68d93",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "norm",
+        "preparation_seconds": 0.04986432404257357,
+        "source_sha256": "83829c1e988af16e680643ad8c87c14485ade760901a578407cb6024b2e50a65",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      },
+      {
+        "kernel": "euler",
+        "preparation_seconds": 0.014496285934001207,
+        "source_sha256": "0b96d9c2891f2c175c2e427a8011bf59f45a96acebbccadbf053411242e6f81f",
+        "checks": [
+          {
+            "rows": 67,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 129,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          },
+          {
+            "rows": 67,
+            "strided": true,
+            "dtype": "torch.float16",
+            "invalid_bindings_rejected": [
+              "TypeError",
+              "TypeError"
+            ]
+          }
+        ]
+      }
+    ],
+    "performance_claim": false,
+    "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-jit-reload/src/ninetoothed/__init__.py"
+  },
+  "checks": "Six kernel families, three shape/stride/dtype variants each, bit exact across independent processes; 36 invalid bindings rejected in each process and six altered ABI contracts rejected on reload",
+  "upstream_cpu_tests": {
+    "passed": 55,
+    "failed": 1,
+    "failure": "Existing mocked AOT fixture lacks kernel.compiler_options; reproduced unchanged in control runtime before patch 0010",
+    "target_profile_tests_passed": 13
+  },
+  "patch_reproduction_python_files": 94
+}

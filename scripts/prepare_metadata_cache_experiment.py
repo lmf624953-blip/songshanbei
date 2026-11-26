@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--lifetime-only',action='store_true',help='Apply only the dry-run lifetime fix')
     parser.add_argument('--cache-index-parsing',action='store_true')
     parser.add_argument('--compact-metadata-json',action='store_true')
+    parser.add_argument('--reload-jit-artifacts',action='store_true')
     args=parser.parse_args()
     destination=args.destination.resolve()
     if destination.exists():
@@ -28,7 +29,7 @@ def main():
     patches=[patch]
     if args.lifetime_only:
         if (args.standard_parameters or args.stable_tensor_names or args.cache_index_parsing
-                or args.compact_metadata_json):
+                or args.compact_metadata_json or args.reload_jit_artifacts):
             parser.error('--lifetime-only cannot be combined with the other runtime experiments')
         patches=[]
     if args.standard_parameters:
@@ -41,6 +42,8 @@ def main():
         patches.append(ROOT/'experiments/ninetoothed/0008-cache-immutable-index-parsing.patch')
     if args.compact_metadata_json:
         patches.append(ROOT/'experiments/ninetoothed/0009-compact-emitted-metadata-json.patch')
+    if args.reload_jit_artifacts:
+        patches.append(ROOT/'experiments/ninetoothed/0010-reload-ordinary-triton-jit-artifacts.patch')
     shutil.copytree(ROOT/'sources/ninetoothed-build',destination)
     for item in patches:
         subprocess.run(['patch','--batch','--forward','-p1','-i',str(item)],cwd=destination,check=True,stdout=sys.stderr)

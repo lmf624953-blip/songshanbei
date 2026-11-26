@@ -1,0 +1,297 @@
+{
+  "completed": true,
+  "source_report": "outputs/full_vae_streaming_regression/1228705/regression.json",
+  "job": "1228705",
+  "scope": "Full eight-device restored/NT-streaming/restored state and quality regression; candidate includes first-use compilation and operator tracing",
+  "official_acceptance": false,
+  "steady_performance_claim": false,
+  "requests": [
+    {
+      "request_index": 0,
+      "attention_policy": "restored",
+      "auxiliary_math_policy": "restored",
+      "vae_math_policy": "restored",
+      "wall_seconds": 647.2899768799543,
+      "timings_seconds": {
+        "input.files_and_references": 0.10277542099356651,
+        "input.arguments": 8.699111640453339e-05,
+        "compute.condition_encoder": 4.13806491997093,
+        "input.video_vae_encode": 3.2013498414307833,
+        "compute.h3_transformer": 598.9916115179658,
+        "output.video_vae_decode": 32.09297320339829,
+        "output.video_pipeline_decode": 36.57623623032123,
+        "output.audio_vae_decode": 1.7341656666249037,
+        "output.audio_pipeline_decode": 1.7412157477810979,
+        "generation.pipeline_total": 645.266861166805,
+        "output.media_encode": 1.7954354621469975
+      },
+      "video": {
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "local_reference_comparison": {
+        "output": "/public/home/zhanghengyu2/songshan/outputs/full_vae_streaming_regression/1228705/00-restored/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/1b944db7ce0591ccf63b.json",
+        "ssim_match_percent": 96.30887868460796,
+        "warmup_excluded": null,
+        "attention_policy": "restored",
+        "modulation_policy": "restored",
+        "vae_math_policy": "restored",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 647.1818987252191
+      }
+    },
+    {
+      "request_index": 1,
+      "attention_policy": "restored",
+      "auxiliary_math_policy": "ninetoothed-aux",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "wall_seconds": 1497.7435505324975,
+      "timings_seconds": {
+        "input.files_and_references": 0.07032355479896069,
+        "input.arguments": 6.129033863544464e-05,
+        "compute.condition_encoder": 0.5661858320236206,
+        "input.video_vae_encode": 169.68220589961857,
+        "compute.h3_transformer": 597.957776112482,
+        "output.video_pipeline_decode": 120.23579402640462,
+        "output.audio_vae_decode": 598.1030796663836,
+        "output.audio_pipeline_decode": 598.8152975291014,
+        "generation.pipeline_total": 1495.350653996691,
+        "output.media_encode": 1.734986455179751
+      },
+      "video": {
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "local_reference_comparison": {
+        "output": "/public/home/zhanghengyu2/songshan/outputs/full_vae_streaming_regression/1228705/01-ninetoothed-fl2va-vae-streaming/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/d783071acd5b84a8cf72.json",
+        "ssim_match_percent": 96.84275193611148,
+        "warmup_excluded": null,
+        "attention_policy": "restored",
+        "modulation_policy": "restored",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 1497.1772505231202
+      },
+      "operator_trace": {
+        "signatures": 1067,
+        "omitted_signature_calls": 0,
+        "numeric_origins": 31
+      },
+      "dispatch_calls": {
+        "video": {
+          "blend": 366,
+          "posterior": 1,
+          "post_quant_conv": 196
+        },
+        "video_encoder": {
+          "convolution": 952,
+          "pruned_causal_zero_taps": 840,
+          "causal_reflection_padding": 728,
+          "group_norm": 700,
+          "silu": 700,
+          "residual_add": 336,
+          "asymmetric_reflection": 112
+        },
+        "video_decoder": {
+          "linear": 14504,
+          "rotary_cache": 196,
+          "fused_rms_norm": 14112,
+          "packed_qkv": 7056,
+          "fused_norm_rotary": 14112,
+          "attention": 7056,
+          "scaled_residual": 14112,
+          "fused_linear_swiglu": 7056,
+          "fused_layer_norm": 196
+        },
+        "audio": {
+          "conv1d": 129,
+          "weight_norm": 135,
+          "conv_transpose1d": 7,
+          "alias_free_upsample": 127,
+          "snake_beta": 127,
+          "lowpass": 127,
+          "residual_add": 63,
+          "kernel_average": 7,
+          "output_clamp": 1
+        },
+        "pipeline": {
+          "condition_encode_affine": 1,
+          "anchor_scale_noise": 1,
+          "video_decode_streaming": 1,
+          "streamed_video_frames": 124,
+          "video_decode_affine": 1,
+          "audio_decode_affine": 1
+        },
+        "vision_processor": {
+          "vision_resize": 1,
+          "vision_pixel_affine": 1
+        }
+      }
+    },
+    {
+      "request_index": 2,
+      "attention_policy": "restored",
+      "auxiliary_math_policy": "restored",
+      "vae_math_policy": "restored",
+      "wall_seconds": 636.8153140908107,
+      "timings_seconds": {
+        "input.files_and_references": 0.06997936591506004,
+        "input.arguments": 5.907006561756134e-05,
+        "compute.condition_encoder": 0.5121233249083161,
+        "input.video_vae_encode": 1.1575352055951953,
+        "compute.h3_transformer": 596.929303930141,
+        "output.video_vae_decode": 30.99552895501256,
+        "output.video_pipeline_decode": 35.4568780483678,
+        "output.audio_vae_decode": 0.24102221336215734,
+        "output.audio_pipeline_decode": 0.24768962245434523,
+        "generation.pipeline_total": 634.8297125035897,
+        "output.media_encode": 1.799128957092762
+      },
+      "video": {
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "local_reference_comparison": {
+        "output": "/public/home/zhanghengyu2/songshan/outputs/full_vae_streaming_regression/1228705/02-restored/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/dbd56cce96ebaf2899b2.json",
+        "ssim_match_percent": 96.49172568669917,
+        "warmup_excluded": null,
+        "attention_policy": "restored",
+        "modulation_policy": "restored",
+        "vae_math_policy": "restored",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 636.7144966628402
+      }
+    }
+  ],
+  "comparisons": {
+    "restored_repeat": 98.68184027208908,
+    "restored_vs_auxiliary": 98.31723062078662
+  },
+  "device_memory": {
+    "sample_interval_seconds": 2.152612566947937,
+    "transient_peaks_may_be_missed": true,
+    "source": "rocm-smi driver usage; includes native InfiniCore allocations",
+    "requests": [
+      {
+        "request_index": 0,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 42219.0,
+          "card1": 30216.0,
+          "card2": 30216.0,
+          "card3": 30216.0,
+          "card4": 30216.0,
+          "card5": 30216.0,
+          "card6": 30216.0,
+          "card7": 30024.0
+        },
+        "sampled_peak_total_mib": 253539.0,
+        "samples": 301
+      },
+      {
+        "request_index": 1,
+        "attention_policy": "restored",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "restored",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 39010.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 250442.0,
+        "samples": 695
+      },
+      {
+        "request_index": 2,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 43250.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 254682.0,
+        "samples": 295
+      }
+    ]
+  }
+}

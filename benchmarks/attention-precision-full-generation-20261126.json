@@ -1,0 +1,71 @@
+{
+  "completed": true,
+  "source_report": "outputs/attention_quality/1228800/quality.json",
+  "job": "1228800",
+  "scope": "One complete isolated precision-candidate request; restored VAE; includes first-use and execution tracing",
+  "preflight_devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "candidate_source_sha256": "dbaa33df0fab60bcfc4382ca2ffba826371db52dbc7ae4780564f9dea7d9fcd6",
+  "candidate_module_sha256": "a390453689bfd053d6c272f8372ad8374b4ae377a6ac63b3242153bb0e7d51da",
+  "request_seconds": 797.7141123610199,
+  "timings_seconds": {
+    "input.files_and_references": 0.10588500800076872,
+    "input.arguments": 8.483100100420415e-05,
+    "compute.condition_encoder": 3.7246308110188693,
+    "input.video_vae_encode": 3.0936616560211405,
+    "compute.h3_transformer": 738.3276868119137,
+    "output.video_vae_decode": 43.00263866700698,
+    "output.video_pipeline_decode": 47.58648292100406,
+    "output.audio_vae_decode": 1.7513873350108042,
+    "output.audio_pipeline_decode": 1.7585979719879106,
+    "generation.pipeline_total": 795.200152194011,
+    "output.media_encode": 1.7959748190187383
+  },
+  "video": {
+    "width": 1344,
+    "height": 768,
+    "fps": 24.0,
+    "codec": "h264",
+    "frames": 124
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 32000,
+    "channels": 2,
+    "decoded_frames": 162,
+    "decoded_samples": 165888
+  },
+  "local_reference": {
+    "output": "/public/home/zhanghengyu2/songshan/outputs/attention_quality/1228800/video.mp4",
+    "comparison": "benchmarks/reference-comparisons/c2c66bb79c41f60a4335.json",
+    "ssim_match_percent": 96.60717279052275,
+    "warmup_excluded": null,
+    "attention_policy": "probability-compensated-experiment",
+    "modulation_policy": "restored",
+    "vae_math_policy": "restored",
+    "candidate_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "same_device_configuration_verified": true,
+    "generation_and_encode_seconds": 797.1137779850105
+  },
+  "official_acceptance": false,
+  "performance_speedup_claim": false,
+  "promoted": false,
+  "decision": "Full video SSIM 96.607% lies within the previously observed restored/fast range. Extra dot has no demonstrated full-video benefit in this case, so keep the fast candidate as the integration target. One full quality sample is not a statistical equivalence result."
+}

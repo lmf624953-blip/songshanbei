@@ -1,0 +1,66 @@
+--- a/src/ninetoothed/compiler/runtime.py
++++ b/src/ninetoothed/compiler/runtime.py
+@@ -160,8 +160,11 @@
+         if named != built.source.metadata.get("launch_abi", {}).get("named_layout"):
+             raise ValueError("Named artifact ABI and source contracts differ.")
+ 
++    jit_source = built.source.backend == Target.TRITON and built.binary_path is None
++    if jit_source and dict(built.abi) != dict(built.source.metadata.get("launch_abi", {})):
++        raise ValueError("JIT artifact ABI and source contracts differ.")
+     validate_artifact_materialization(
+-        built.source, mode="jit" if named is not None else "aot"
++        built.source, mode="jit" if jit_source else "aot"
+     )
+ 
+     return materializer_for(built.source.backend).load_built_artifact(built)
+--- a/src/ninetoothed/backends/materializers/triton.py
++++ b/src/ninetoothed/backends/materializers/triton.py
+@@ -91,7 +91,7 @@
+             )
+ 
+         if built.binary_path is None:
+-            raise ValueError("Triton built artifact does not contain an AOT binary.")
++            return _load_jit_source_artifact(built)
+ 
+         from ninetoothed.compiler.runtime import (
+             _launch_abi_from_dict,
+@@ -117,6 +117,39 @@
+                 abi,
+             ),
+         )
++
++
++
++def _load_jit_source_artifact(built):
++    """Restore ordinary JIT source with the original ABI and binding guards.
++
++    Device code stays exactly as emitted by NineToothed. Autotuned groups
++    require additional selection state and are deliberately rejected here.
++    """
++    from types import SimpleNamespace
++    from ninetoothed.compiler.runtime import (
++        _launch_abi_from_dict, _runtime_specs, _runtime_wrapper,
++        _verified_runtime_launch, import_python_module,
++    )
++    candidates = tuple(built.source.metadata.get("launch_plan", {}).get("tuning_candidates", ()))
++    if len(candidates) > 1:
++        raise ValueError("Ordinary JIT reload requires a single fixed tuning configuration.")
++    source = write_source(built.source.kernel_name, built.source.primary_source,
++                          "triton.py", cache_key=built.cache_key)
++    module = import_python_module(source)
++    launch = getattr(module, built.source.entrypoint)
++    kernel = getattr(module, f"{built.source.kernel_name}_kernel", None)
++    compilation = SimpleNamespace(artifact=built.source,
++        launch_abi=_launch_abi_from_dict(built.abi),
++        kernel=SimpleNamespace(tensors=_runtime_specs(built.source)))
++    validate = _runtime_binding_validator(compilation)
++    if candidates:
++        runtime = _candidate_launch(compilation, launch, kernel, candidates[0], validate)
++    else:
++        runtime = _runtime_wrapper(launch, compilation.launch_abi,
++            specs=compilation.kernel.tensors, device_types=runtime_device_types(compilation),
++            prepare_invocation=_triton_prepare_invocation(launch, kernel), validate_bindings=validate)
++    return _verified_runtime_launch(runtime)
+ 
+ 
+ def _ensure_c_compiler() -> None:
