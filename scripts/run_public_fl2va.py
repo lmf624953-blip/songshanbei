@@ -43,7 +43,9 @@ def main():
               else ROOT / 'sources/InfiniLM-build')
         if not (lm / 'examples/minimax_h3.py').is_file():
             lm = storage / 'sources/InfiniLM'
-        command = [sys.executable, str(lm / 'examples/minimax_h3.py'), 'fl2va',
+        executable = (os.getenv('H3_REFERENCE_PYTHON', sys.executable)
+                      if args.backend == 'legacy' else sys.executable)
+        command = [executable, str(lm / 'examples/minimax_h3.py'), 'fl2va',
                    '--model-path=' + manifest['model_path'],
                    '--first-frame=' + case['first_frame']['path'],
                    '--text=' + Path(case['prompt_file']['path']).read_text(),
@@ -61,6 +63,7 @@ def main():
                       prompt_sha256=case['prompt_file']['sha256'], model_revision=manifest['revision'])
         report['entry_path'] = str(lm / 'examples/minimax_h3.py')
         report['reference_entry_pristine'] = args.backend == 'legacy'
+        report['generation_python'] = executable
         import torch
         report['phase'] = 'runtime_dependencies'
         # The InfiniLM distribution currently declares no runtime requirements,
@@ -90,6 +93,16 @@ def main():
             report['video_vae_attention_implementation'] = 'NineToothed JIT, head dimension 64'
         report['phase'] = 'generation'
         environment = {**os.environ, 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}
+        if args.backend == 'legacy' and os.getenv('H3_REFERENCE_ROOT'):
+            reference_root = Path(os.environ['H3_REFERENCE_ROOT'])
+            environment['LD_LIBRARY_PATH'] = ':'.join([
+                str(reference_root / '.local/lib/torch-netlink'),
+                str(reference_root / '.infini/lib'), str(reference_root / '.local/lib'),
+                environment.get('LD_LIBRARY_PATH', '')])
+            environment['INFINI_ROOT'] = str(reference_root / '.infini')
+            environment['PYTHONPATH'] = ':'.join([
+                str(reference_root / 'sources/InfiniCore-build/python'),
+                str(reference_root / 'sources/InfiniLM-build/python')])
         started = time.monotonic()
         print(f"Running {args.backend}: 124 frames, 50 steps, seed 42, 8 devices.", flush=True)
         print(f'Generation log: {run_dir / "generation.log"}', flush=True)
