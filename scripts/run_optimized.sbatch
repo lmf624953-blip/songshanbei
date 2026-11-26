@@ -15,4 +15,9 @@ source scripts/activate.sh
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=4
 export PYTHONPYCACHEPREFIX="$(mktemp -d /tmp/h3-optimized.XXXXXXXX)"
+# Keep backend artifact publication on this node. The model, generated source
+# cache, reports and videos still use the configured persistent project paths.
+# Set H3_TRITON_CACHE_DIR explicitly to reuse a chosen backend cache directory.
+export TRITON_CACHE_DIR="${H3_TRITON_CACHE_DIR:-$(mktemp -d /tmp/h3-triton.XXXXXXXX)}"
+echo "Triton backend cache: $TRITON_CACHE_DIR"
 python -u scripts/h3_optimized.py "$@"

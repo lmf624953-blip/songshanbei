@@ -1,0 +1,1268 @@
+{
+  "completed": true,
+  "job": "1241743",
+  "source_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/preconverted_quality/1241743/generation/quality.json",
+  "source_report_sha256": "01beee97deada7e389e81f01cd056c7779d79f1e1ec7bd8fc9446428a94a8f61",
+  "scope": "Isolated four-device full-work A/B/A/B video-quality trial; not resident speed measurement",
+  "official_acceptance": false,
+  "performance_claim": false,
+  "default_registered": false,
+  "requests": [
+    {
+      "index": 0,
+      "policy": "score-fp32-kpack2-causal",
+      "generation_and_encode_seconds": 1200.40971897915,
+      "transformer_seconds": 850.9834444676526,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/preconverted_quality/1241743/generation/00-score-fp32-kpack2-causal/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/c44763438a0dfbd79cb1.json",
+        "ssim_match_percent": 96.59201768677407,
+        "warmup_excluded": null,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 1200.40971897915
+      }
+    },
+    {
+      "index": 1,
+      "policy": "safe-preconverted-values-experiment",
+      "generation_and_encode_seconds": 904.1400930196978,
+      "transformer_seconds": 863.4002190898173,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/preconverted_quality/1241743/generation/01-safe-preconverted-values-experiment/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/c939ad0a6b7fba78332b.json",
+        "ssim_match_percent": 96.55137941048153,
+        "warmup_excluded": null,
+        "attention_policy": "safe-preconverted-values-experiment",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 904.1400930196978
+      }
+    },
+    {
+      "index": 2,
+      "policy": "score-fp32-kpack2-causal",
+      "generation_and_encode_seconds": 887.8872232669964,
+      "transformer_seconds": 847.6040194197558,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/preconverted_quality/1241743/generation/02-score-fp32-kpack2-causal/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/50b694d20571b563a81a.json",
+        "ssim_match_percent": 96.5867023159379,
+        "warmup_excluded": null,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 887.8872232669964
+      }
+    },
+    {
+      "index": 3,
+      "policy": "safe-preconverted-values-experiment",
+      "generation_and_encode_seconds": 904.0439720763825,
+      "transformer_seconds": 863.7778290514834,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/preconverted_quality/1241743/generation/03-safe-preconverted-values-experiment/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/0b5654d037537b22d0df.json",
+        "ssim_match_percent": 96.5483120242105,
+        "warmup_excluded": null,
+        "attention_policy": "safe-preconverted-values-experiment",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 904.0439720763825
+      }
+    }
+  ],
+  "repeat_comparisons": {
+    "base_repeat": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 204813481,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 55,
+      "mean_absolute_difference": 1.1128337031278335,
+      "ssim_match_percent": 99.52627369711216,
+      "ssim_min_percent": 99.34961958559245,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "candidate_repeat": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 208953253,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 68,
+      "mean_absolute_difference": 1.132508892027423,
+      "ssim_match_percent": 99.51512142188,
+      "ssim_min_percent": 99.35490519168295,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "base_vs_candidate": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 260610444,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 204,
+      "mean_absolute_difference": 1.6629506762391126,
+      "ssim_match_percent": 99.00308475304293,
+      "ssim_min_percent": 98.18358786248884,
+      "ssim_max_percent": 99.55657647708475,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  },
+  "experiment_sources": {
+    "run_preconverted_quality.py": "699b74d9eacedd51842700c14fcb2ac4ea36134927b2f5700f4d12405b0f8781",
+    "preconverted_attention_values.py": "5395818766995ed5494f4b9b10b532219344066665651a9705c613c3b726662c"
+  },
+  "preconverted_statistics": {
+    "routes": {
+      "original_bf16_range": 0,
+      "fp16_probability": 19612,
+      "original_fp16": 4
+    },
+    "signatures": [
+      {
+        "device": 0,
+        "shapes": [
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 0,
+        "shapes": [
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            36425088,
+            128,
+            896,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 0,
+        "shapes": [
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.float16",
+        "calls": 1
+      },
+      {
+        "device": 1,
+        "shapes": [
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 1,
+        "shapes": [
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            36425088,
+            128,
+            896,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 1,
+        "shapes": [
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.float16",
+        "calls": 1
+      },
+      {
+        "device": 2,
+        "shapes": [
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 2,
+        "shapes": [
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            36425088,
+            128,
+            896,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 2,
+        "shapes": [
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.float16",
+        "calls": 1
+      },
+      {
+        "device": 3,
+        "shapes": [
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ],
+          [
+            1,
+            2,
+            16385,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ],
+          [
+            4194560,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 3,
+        "shapes": [
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ],
+          [
+            1,
+            7,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            72850176,
+            256,
+            1792,
+            2
+          ],
+          [
+            36425088,
+            128,
+            896,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 1
+      },
+      {
+        "device": 3,
+        "shapes": [
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ],
+          [
+            1,
+            2,
+            16403,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ],
+          [
+            4199168,
+            128,
+            256,
+            1
+          ]
+        ],
+        "dtype": "torch.float16",
+        "calls": 1
+      },
+      {
+        "device": 0,
+        "shapes": [
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            218550528,
+            128,
+            5376,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 4901
+      },
+      {
+        "device": 1,
+        "shapes": [
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            218550528,
+            128,
+            5376,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 4901
+      },
+      {
+        "device": 2,
+        "shapes": [
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            218550528,
+            128,
+            5376,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 4901
+      },
+      {
+        "device": 3,
+        "shapes": [
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ],
+          [
+            1,
+            14,
+            40653,
+            128
+          ]
+        ],
+        "strides": [
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ],
+          [
+            218550528,
+            128,
+            5376,
+            1
+          ],
+          [
+            72850176,
+            128,
+            1792,
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "calls": 4901
+      }
+    ]
+  },
+  "preflight": {
+    "0": [
+      {
+        "kind": "main_candidate",
+        "length": 16385,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008622327586635947,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 40653,
+        "heads": 7,
+        "strided": true,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008058360544964671,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 16403,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.float16",
+        "relative_l2_error": 0.0003136693558190018,
+        "max_abs_error": 3.0517578125e-05
+      },
+      {
+        "kind": "actual_tp4_packed_v_binding",
+        "heads": 14,
+        "sequence": 40653,
+        "relative_l2_error": 0.0008428804576396942
+      }
+    ],
+    "1": [
+      {
+        "kind": "main_candidate",
+        "length": 16385,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.000737043796107173,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 40653,
+        "heads": 7,
+        "strided": true,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008753609727136791,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 16403,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.float16",
+        "relative_l2_error": 0.00031608945573680103,
+        "max_abs_error": 3.0517578125e-05
+      },
+      {
+        "kind": "actual_tp4_packed_v_binding",
+        "heads": 14,
+        "sequence": 40653,
+        "relative_l2_error": 0.0008042993140406907
+      }
+    ],
+    "2": [
+      {
+        "kind": "main_candidate",
+        "length": 16385,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008782233344390988,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 40653,
+        "heads": 7,
+        "strided": true,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008582032169215381,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 16403,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.float16",
+        "relative_l2_error": 0.0003072196268476546,
+        "max_abs_error": 3.0517578125e-05
+      },
+      {
+        "kind": "actual_tp4_packed_v_binding",
+        "heads": 14,
+        "sequence": 40653,
+        "relative_l2_error": 0.0008747554966248572
+      }
+    ],
+    "3": [
+      {
+        "kind": "main_candidate",
+        "length": 16385,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0008127650944516063,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 40653,
+        "heads": 7,
+        "strided": true,
+        "dtype": "torch.bfloat16",
+        "relative_l2_error": 0.0009095211862586439,
+        "max_abs_error": 0.0001220703125
+      },
+      {
+        "kind": "main_candidate",
+        "length": 16403,
+        "heads": 2,
+        "strided": false,
+        "dtype": "torch.float16",
+        "relative_l2_error": 0.00030597386648878455,
+        "max_abs_error": 3.0517578125e-05
+      },
+      {
+        "kind": "actual_tp4_packed_v_binding",
+        "heads": 14,
+        "sequence": 40653,
+        "relative_l2_error": 0.0008484020945616066
+      }
+    ]
+  },
+  "decision": "Do not promote: both FP16-probability videos have slightly lower local-reference SSIM than both control videos, despite improved isolated attention error",
+  "limits": [
+    "Four devices and one public sample; not an organizer acceptance result",
+    "Includes first use; timings are observations, not an isolated end-to-end causal speed claim"
+  ]
+}

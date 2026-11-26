@@ -1,0 +1,324 @@
+{
+  "completed": true,
+  "scope": "Four Python threads invoking native attention with a fresh backend cache; no model inference",
+  "runs": [
+    {
+      "job": "1243883",
+      "source_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission/outputs/concurrent_compile/1243883/check.json",
+      "source_report_sha256": "a70c551617e5ee242787b89e2140260271cb1951dbaa7c5edd3b14ca3c03a4e4",
+      "device_count": 1,
+      "checks": [
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 1,
+          "device": 0,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 1,
+          "device": 0,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 1,
+          "device": 0,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 1,
+          "device": 0,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 2,
+          "device": 0,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 2,
+          "device": 0,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 2,
+          "device": 0,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 2,
+          "device": 0,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 3,
+          "device": 0,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 3,
+          "device": 0,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 3,
+          "device": 0,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 3,
+          "device": 0,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        }
+      ],
+      "cache_diagnostic_errors": []
+    },
+    {
+      "job": "1243978",
+      "source_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission/outputs/concurrent_compile/1243978/check.json",
+      "source_report_sha256": "8297c5291ce2989a63389ade89e3144316fcb44b37b11c40577817cb577de307",
+      "device_count": 4,
+      "checks": [
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 0,
+          "device": 0,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 1,
+          "device": 1,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 1,
+          "device": 1,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 1,
+          "device": 1,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 1,
+          "device": 1,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 2,
+          "device": 2,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 2,
+          "device": 2,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 2,
+          "device": 2,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 2,
+          "device": 2,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 3,
+          "device": 3,
+          "length": 307,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 3,
+          "device": 3,
+          "length": 1301,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "worker": 3,
+          "device": 3,
+          "length": 211,
+          "heads": 4,
+          "kv_heads": 1,
+          "causal": true,
+          "dtype": "torch.float16"
+        },
+        {
+          "worker": 3,
+          "device": 3,
+          "length": 977,
+          "heads": 14,
+          "kv_heads": 14,
+          "causal": false,
+          "dtype": "torch.float16"
+        }
+      ],
+      "cache_diagnostic_errors": []
+    }
+  ],
+  "missing_metadata_reproduced": false,
+  "root_cause_confirmed": false,
+  "full_shape_failure_job": "1243176",
+  "full_shape_retry_job": "1243857",
+  "sources": {
+    "experiments/check_concurrent_compile.py": "db86b7a5a6ce579f5f27e3e9542fd7777abce942d0c8c93d1fa68e2cc5737b98",
+    "experiments/cache_diagnostics/sitecustomize.py": "58633c3e6296b569c42e2e3bf7a20adfd209e489746d8c61a3e1f313d826e91e"
+  },
+  "limits": [
+    "No failures in these small cases does not disprove the observed full-model failure",
+    "No performance or full-model quality claim"
+  ]
+}

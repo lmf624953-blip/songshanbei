@@ -280,7 +280,7 @@
   ],
   "device_branch_failure": "Initial expression failed SSA branch initialization, then combined scalar/matrix outputs failed numerical checks. Replaced by separate NineToothed passes and host integer-flag dispatch; unused prototype is not an inference policy.",
   "limits": [
-    "No full-video quality conclusion yet",
+    "Full four-device A/B/A/B quality trial did not show video-quality improvement",
     "No same-resource eight-device performance conclusion",
     "FP16 probability rounding can underflow very small probabilities; overall video quality must be measured"
   ],
@@ -301,8 +301,9 @@
     },
     {
       "job": "1241743",
-      "completed": false,
-      "status": "Queued/running retry with sequential actual 14-head packed-V prewarm and cache-path diagnostics"
+      "completed": true,
+      "status": "Four full A/B/A/B requests completed",
+      "result": "No video-quality improvement; see benchmarks/preconverted-values-full-quality-20261127.json"
     }
   ],
   "full_video_quality_improvement_verified": false
