@@ -1,0 +1,55 @@
+{
+  "task": "fl2va",
+  "kind": "public_smoke_validation",
+  "upstream_request": {
+    "path": "/public/home/zhanghengyu2/songshan/samples/minimax_h3_public/official_request.sh",
+    "sha256": "82d1c06897da37e5976ae8f58cc1833ed04e92559aebe9f9578e0a890d2a8cb5"
+  },
+  "first_frame": {
+    "path": "/public/home/zhanghengyu2/songshan/samples/minimax_h3_public/first_frame.png",
+    "sha256": "352e959e08b886406d3766cee25ebe7bbf679e6d53eeffbd1c607b8dc93e2068"
+  },
+  "prompt_file": {
+    "path": "/public/home/zhanghengyu2/songshan/samples/minimax_h3_public/prompt.txt",
+    "sha256": "ae09dc5611671143d37a26ce00823c4de4c97507329c6bd710fc348dbe4b814c"
+  },
+  "image_url": "https://cdn.hailuoai.com/prod/hailuo_demo/testsets/H3_AA_I2VA/gallery/sr_v17_variants_seed42_43_20260724/inputs/4a3a90bf9100_KDmcbkhzYo5sjjxr9FqcVmWVnzb.png",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "original_target": {
+    "short_edge": 768,
+    "aspect_ratio": "auto",
+    "duration_seconds": 8
+  },
+  "original_seed": 0,
+  "model_path": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/models/MiniMax-H3",
+  "model_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+  "generation": {
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "num_frames": 124,
+    "steps": 50,
+    "seed": 42,
+    "fps": 24
+  },
+  "official_competition_sample": false,
+  "inference_passed": false,
+  "provenance": {
+    "request_source": "https://modelscope.cn/api/v1/models/MiniMax/MiniMax-H3/repo?Revision=master&FilePath=scripts%2Freadme%2Freproducible-768p-fl2va-request.sh",
+    "request_sha256": "82d1c06897da37e5976ae8f58cc1833ed04e92559aebe9f9578e0a890d2a8cb5",
+    "image_url": "https://cdn.hailuoai.com/prod/hailuo_demo/testsets/H3_AA_I2VA/gallery/sr_v17_variants_seed42_43_20260724/inputs/4a3a90bf9100_KDmcbkhzYo5sjjxr9FqcVmWVnzb.png",
+    "image_sha256": "352e959e08b886406d3766cee25ebe7bbf679e6d53eeffbd1c607b8dc93e2068",
+    "retrieved_at": "2026-11-26",
+    "historical_fixture_identity_verified": false
+  }
+}

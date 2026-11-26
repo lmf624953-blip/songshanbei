@@ -1,0 +1,15 @@
+.venv/
+.cache/
+.local/
+.infini/
+.xmake/
+.adaptation_backups/
+__pycache__/
+*.so
+sources/
+downloads/
+outputs/
+logs/
+h3_adaptation_bundle/
+artifacts/
+*.tar.gz
