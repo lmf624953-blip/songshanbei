@@ -1,0 +1,155 @@
+{
+  "completed": true,
+  "job": "1234103",
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "isolated_optional_experiment": true,
+  "official_acceptance": false,
+  "inference_defaults_changed": false,
+  "generated_results_reused": false,
+  "generation_work_reduced": false,
+  "all_unique_recipes_reloaded": 196,
+  "second_process_factory_hits": 208,
+  "same_fingerprint_and_recipe_set": true,
+  "processes": [
+    {
+      "phase": "first",
+      "completed": true,
+      "process_wall_seconds": 2770.9297979641706,
+      "model_startup_seconds": 965.1894829613157,
+      "request_wall_seconds": 1737.2845382192172,
+      "generation_and_encode_seconds": 1728.5928465998732,
+      "timings_seconds": {
+        "input.files_and_references": 0.10464552091434598,
+        "input.arguments": 0.0011950158514082432,
+        "compute.condition_encoder": 32.53206214401871,
+        "input.video_vae_encode": 151.15654164599255,
+        "compute.h3_transformer": 903.9125224193558,
+        "output.video_pipeline_decode": 79.60380237316713,
+        "output.audio_vae_decode": 547.7857403527014,
+        "output.audio_pipeline_decode": 548.618431637995,
+        "generation.pipeline_total": 1726.0947303869762,
+        "output.media_encode": 2.357340866699815
+      },
+      "factory_events": {
+        "compiled": 196,
+        "hit": 4
+      },
+      "unique_recipes": 196,
+      "fingerprint": "a3d6e4ce66391b43656169645b7c89de624814165fb3cd3f1108a7503e9f8417",
+      "jitter": 0,
+      "source_session": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/first/session.json",
+      "source_factory_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/first-factories.json",
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/first/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/cf8f212a850fbe453589.json",
+        "ssim_match_percent": 96.82723376994286,
+        "warmup_excluded": null,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 1728.5928465998732
+      }
+    },
+    {
+      "phase": "second",
+      "completed": true,
+      "process_wall_seconds": 1951.6875571692362,
+      "model_startup_seconds": 955.0888964980841,
+      "request_wall_seconds": 941.6681794128381,
+      "generation_and_encode_seconds": 939.5555322901346,
+      "timings_seconds": {
+        "input.files_and_references": 0.07359001878648996,
+        "input.arguments": 0.0017177537083625793,
+        "compute.condition_encoder": 3.0351362600922585,
+        "input.video_vae_encode": 11.794009909033775,
+        "compute.h3_transformer": 850.2444347832352,
+        "output.video_pipeline_decode": 37.991434833966196,
+        "output.audio_vae_decode": 31.868466884363443,
+        "output.audio_pipeline_decode": 31.92663141991943,
+        "generation.pipeline_total": 937.154362892732,
+        "output.media_encode": 2.283330061007291
+      },
+      "factory_events": {
+        "hit": 208
+      },
+      "unique_recipes": 196,
+      "fingerprint": "a3d6e4ce66391b43656169645b7c89de624814165fb3cd3f1108a7503e9f8417",
+      "jitter": 500,
+      "source_session": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/second/session.json",
+      "source_factory_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/second-factories.json",
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/second/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/45c6d8558dc7a73fde3f.json",
+        "ssim_match_percent": 96.82670272569626,
+        "warmup_excluded": null,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 939.5555322901346
+      }
+    }
+  ],
+  "repeat_comparison": {
+    "left": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/first/video.mp4",
+    "right": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r5/h3_submission/outputs/full_factory_cache/1234103/second/video.mp4",
+    "comparison_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/InfiniLM/examples/minimax_h3_compare.py",
+    "source_sha256": "e143c28e4b3acb885662e0aa238aa00ca17cbcc82077f465f2ce57d0f1225590",
+    "local_comparison": true,
+    "organizer_acceptance_passed": false,
+    "video": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 196106454,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 58,
+      "mean_absolute_difference": 1.0613631147393434,
+      "ssim_match_percent": 99.54431459349237,
+      "ssim_min_percent": 99.34798979420725,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  },
+  "limits": [
+    "Cold first versus cached second also includes backend-cache warmup; not a causal frontend-only speedup",
+    "No ordinary full-generation control in this job; audio control is separately measured",
+    "Four devices; not same-resource eight-device performance evidence",
+    "Native r5 project has explicit host-cache overlay; not a no-overlay clean-release acceptance"
+  ]
+}
