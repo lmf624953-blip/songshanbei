@@ -18,11 +18,20 @@ export PYTHONPYCACHEPREFIX="$(mktemp -d /tmp/h3-submission.XXXXXXXX)"
 output="$PWD/outputs/submission_candidate/${SLURM_JOB_ID}"
 mkdir -p "$output"
 
-# Keep the baseline runtime immutable. This directory belongs to this check.
-python scripts/prepare_metadata_cache_experiment.py --destination="$output/runtime" \
-    --standard-parameters --stable-tensor-names --release-dry-run-tensors \
-    --compact-metadata-json > "$output/runtime-profile.json"
-export PYTHONPATH="$output/runtime/src${PYTHONPATH:+:$PYTHONPATH}"
+# Verify an actual unmodified extracted release before the full integration.
+python - <<'PY'
+import json
+from pathlib import Path
+assert Path('env/release.json').is_file(), 'Run against an extracted release'
+report=json.loads(Path('artifacts/offline-rebuild.json').read_text())
+assert all(report.get(k) for k in ('cpu_build_passed','model_hashes_passed','preprocessing_passed'))
+assert not list(Path('artifacts').glob('*overlay.json')), 'Full clean validation forbids source overlays'
+PY
+runtime="$(python -c 'from pathlib import Path; from songshan_h3.runtime_profile import prepare; print(prepare(Path.cwd()))')"
+export PYTHONPATH="$runtime/src${PYTHONPATH:+:$PYTHONPATH}"
+cp "$runtime/h3-profile.json" "$output/runtime-profile.json"
+export H3_KERNEL_FACTORY_REPORT="$output/factories.json"
+python scripts/check_triton_cache.py
 python scripts/check_runtime_metadata_cache.py
 python scripts/check_attention_bridge.py --policy=score-fp32-kpack2-causal \
     --output="$output/attention-preflight.json"
@@ -36,10 +45,7 @@ cleanup() {
     if [[ -n "$infer_pid" ]]; then kill "$infer_pid" 2>/dev/null || true; fi
 }
 trap cleanup EXIT
-python -u scripts/with_stable_kernel_names.py --report="$output/factories.json" \
-    scripts/h3_infer.py batch --model-path="$model_path" \
-    --attention-policy=score-fp32-kpack2-causal --modulation-policy=ninetoothed-fused \
-    --auxiliary-math-policy=ninetoothed-aux --vae-math-policy=ninetoothed-fl2va-vae-streaming \
+python -u scripts/h3_optimized.py batch --model-path="$model_path" \
     --cases=samples/session_regression/cases.json --output-dir="$output" &
 infer_pid=$!
 python scripts/monitor_devices.py --pid="$infer_pid" --output="$output/device-samples.jsonl" &
@@ -60,7 +66,7 @@ report=json.loads((output/'session.json').read_text())
 assert report['completed'] and len(report['requests'])==3
 assert all(r['vae_adapter_calls']['pipeline']['video_decode_streaming']==1 for r in report['requests'])
 summary=dict(completed=True,source_report=str(output/'session.json'),
-    clean_release_build_required=True,official_acceptance=False,
+    clean_release_build_verified=True,official_acceptance=False,
     performance_claim=False,memory=summarize_memory(output/'device-samples.jsonl',report['requests']))
 (output/'validation.json').write_text(json.dumps(summary,indent=2)+'\n')
 PY

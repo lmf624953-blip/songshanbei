@@ -6,6 +6,8 @@ from pathlib import Path
 
 
 def configure_hygon_compiler():
+    os.environ.setdefault('TRITON_CACHE_MANAGER',
+                          'songshan_h3.triton_cache:SharedFilesystemCacheManager')
     from triton.backends.amd.compiler import HIPBackend
 
     flag = 'DPA4_TRITON_LLVM17_COMPAT'

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "concurrent_writes": 128,
+  "partial_artifacts_observed": 0,
+  "upstream_group_format_compatible": true,
+  "cleanup_failure_control_reproduced": true,
+  "publication_errors_propagated": true,
+  "no_device_execution": true,
+  "source": "songshan_h3/triton_cache.py",
+  "scope": "Host compiler artifact storage only",
+  "device_generation_pending": true,
+  "failed_full_job": "1228325",
+  "retry_job": "1230412"
+}

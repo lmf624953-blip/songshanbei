@@ -94,6 +94,7 @@ class H3Session:
             native_library_sha256={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in libraries},
             fused_modulation_supported=bool(getattr(_infinilm,'h3_fused_modulation_supported',False)),
             ninetoothed_source=str(Path(ninetoothed.__file__).resolve()),
+            triton_cache_manager=os.environ.get('TRITON_CACHE_MANAGER','vendor FileCacheManager'),
             torch_version=self._torch.__version__,cxx11_abi=int(self._torch._C._GLIBCXX_USE_CXX11_ABI))
         self.runtime_identity['project_python_sha256']={str(path.relative_to(ROOT)):
             hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((ROOT/'songshan_h3').glob('*.py'))}

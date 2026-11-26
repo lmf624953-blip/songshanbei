@@ -1,0 +1,183 @@
+{
+  "completed": true,
+  "job": "1228323",
+  "source_report": "outputs/paired_generation/1228323/paired.json",
+  "scope": "synchronous resident request including policy preparation and media validation; excludes weight loading",
+  "same_node_and_resources": true,
+  "official_baseline_comparison": false,
+  "official_acceptance": false,
+  "device_count": 8,
+  "warmups_excluded": 2,
+  "measured_plan": [
+    "restored",
+    "score-fp32-kpack2",
+    "restored",
+    "score-fp32-kpack2"
+  ],
+  "median_request_seconds": {
+    "restored": 651.1257201435074,
+    "score-fp32-kpack2": 620.3573340995063
+  },
+  "request_speedup": 1.0495978436180877,
+  "request_time_reduction_percent": 4.7254140163929925,
+  "samples": [
+    {
+      "index": 2,
+      "attention_policy": "restored",
+      "request_seconds": 648.0274225689936,
+      "transformer_seconds": 607.676010013005,
+      "local_reference_ssim_percent": 95.94450252025369
+    },
+    {
+      "index": 3,
+      "attention_policy": "score-fp32-kpack2",
+      "request_seconds": 617.363976994995,
+      "transformer_seconds": 577.0203590250458,
+      "local_reference_ssim_percent": 95.88497713042631
+    },
+    {
+      "index": 4,
+      "attention_policy": "restored",
+      "request_seconds": 654.2240177180211,
+      "transformer_seconds": 614.2851513361384,
+      "local_reference_ssim_percent": 96.73117219955913
+    },
+    {
+      "index": 5,
+      "attention_policy": "score-fp32-kpack2",
+      "request_seconds": 623.3506912040175,
+      "transformer_seconds": 583.3191969609179,
+      "local_reference_ssim_percent": 96.96081185396561
+    }
+  ],
+  "device_memory": {
+    "sample_interval_seconds": 2.1542763710021973,
+    "transient_peaks_may_be_missed": true,
+    "source": "rocm-smi driver usage; includes native InfiniCore allocations",
+    "requests": [
+      {
+        "request_index": 0,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": true,
+        "per_device_sampled_peak_mib": {
+          "card0": 43675.0,
+          "card1": 30216.0,
+          "card2": 30216.0,
+          "card3": 30216.0,
+          "card4": 30216.0,
+          "card5": 30216.0,
+          "card6": 30216.0,
+          "card7": 30024.0
+        },
+        "sampled_peak_total_mib": 254995.0,
+        "samples": 314
+      },
+      {
+        "request_index": 1,
+        "attention_policy": "score-fp32-kpack2",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": true,
+        "per_device_sampled_peak_mib": {
+          "card0": 43908.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 255340.0,
+        "samples": 293
+      },
+      {
+        "request_index": 2,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 45374.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 256806.0,
+        "samples": 301
+      },
+      {
+        "request_index": 3,
+        "attention_policy": "score-fp32-kpack2",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 45374.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 256806.0,
+        "samples": 287
+      },
+      {
+        "request_index": 4,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 45374.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 256806.0,
+        "samples": 303
+      },
+      {
+        "request_index": 5,
+        "attention_policy": "score-fp32-kpack2",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 45374.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 256806.0,
+        "samples": 289
+      }
+    ]
+  },
+  "repeat_comparisons": {
+    "restored_repeat": 97.92239245747886,
+    "candidate_repeat": 97.9336125790495,
+    "restored_vs_candidate": 98.88539962670025
+  },
+  "median_transformer_seconds": {
+    "restored": 610.9805806745717,
+    "score-fp32-kpack2": 580.1697779929818
+  }
+}

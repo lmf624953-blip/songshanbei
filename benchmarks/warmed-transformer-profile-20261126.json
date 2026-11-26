@@ -1,0 +1,64 @@
+{
+  "source_report": "outputs/warmed_kernel_profile/1228739/kernels/kernels.json",
+  "scope": "One warmed full transformer prediction; device 0 trace covers 52 attention calls; devices 1\u20137 only 32, so all-device coverage incomplete",
+  "performance_claim": false,
+  "device_coverage": [
+    {
+      "device": 0,
+      "attention_calls": 52,
+      "recorded_device_ms": 12580.005614999978,
+      "attention_ms": 7591.9574600000005,
+      "attention_fraction_of_recorded_time": 0.6034939643387444
+    },
+    {
+      "device": 1,
+      "attention_calls": 32,
+      "recorded_device_ms": 7691.253015000014,
+      "attention_ms": 4561.309273,
+      "attention_fraction_of_recorded_time": 0.5930515176271304
+    },
+    {
+      "device": 2,
+      "attention_calls": 32,
+      "recorded_device_ms": 7703.258391999997,
+      "attention_ms": 4563.549048999998,
+      "attention_fraction_of_recorded_time": 0.5924180154386804
+    },
+    {
+      "device": 3,
+      "attention_calls": 32,
+      "recorded_device_ms": 7703.54445199999,
+      "attention_ms": 4561.296072999999,
+      "attention_fraction_of_recorded_time": 0.5921035571899371
+    },
+    {
+      "device": 4,
+      "attention_calls": 32,
+      "recorded_device_ms": 7703.673131000003,
+      "attention_ms": 4560.588939000001,
+      "attention_fraction_of_recorded_time": 0.5920018751377107
+    },
+    {
+      "device": 5,
+      "attention_calls": 32,
+      "recorded_device_ms": 7702.606296999997,
+      "attention_ms": 4559.295762999999,
+      "attention_fraction_of_recorded_time": 0.591915981059002
+    },
+    {
+      "device": 6,
+      "attention_calls": 32,
+      "recorded_device_ms": 7285.564085000014,
+      "attention_ms": 4557.927213000002,
+      "attention_fraction_of_recorded_time": 0.6256107502209958
+    },
+    {
+      "device": 7,
+      "attention_calls": 32,
+      "recorded_device_ms": 7692.799158999992,
+      "attention_ms": 4557.5387850000025,
+      "attention_fraction_of_recorded_time": 0.5924421905215123
+    }
+  ],
+  "interpretation": "Use device 0 to identify dominant operators; do not treat incomplete devices as faster or infer card imbalance. Profiler overhead included."
+}
