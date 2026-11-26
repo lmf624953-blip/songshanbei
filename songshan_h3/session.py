@@ -198,7 +198,13 @@ class H3Session:
                 timings, text_encoder=self.text_encoder, transformer=self.transformer,
                 vae=self.pipe.vae, audio_vae=self.pipe.audio_vae)
             kernel_profiler=None
+            step_profiler=None
             try:
+                from .step_timings import StepTimings
+                from diffusers.modular_pipelines.minimax_h3 import decoders
+                step_profiler=StepTimings(timings,(
+                    (decoders.MiniMaxH3VideoDecodeStep,'output.video_pipeline_decode'),
+                    (decoders.MiniMaxH3AudioDecodeStep,'output.audio_pipeline_decode')))
                 if profile_transformer_path is not None:
                     from .kernel_profile import FirstForwardProfile
                     kernel_profiler=FirstForwardProfile(self.transformer,self.gpus,profile_transformer_path,
@@ -208,6 +214,8 @@ class H3Session:
             finally:
                 if kernel_profiler is not None:
                     kernel_profiler.close()
+                if step_profiler is not None:
+                    step_profiler.close()
                 profiler.close()
             destination = Path(args.output)
             destination.parent.mkdir(parents=True, exist_ok=True)

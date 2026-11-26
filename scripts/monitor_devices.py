@@ -42,9 +42,18 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--interval',type=float,default=2.)
     parser.add_argument('--pid',type=int,default=os.getppid(),help='Host process to monitor (default: parent)')
+    parser.add_argument('--physical-devices',help='Comma-separated physical rocm-smi card indices to retain')
     args=parser.parse_args()
     if args.interval < 1:
         parser.error('interval must be at least one second')
+    selected=None
+    if args.physical_devices is not None:
+        try:
+            selected=[int(value) for value in args.physical_devices.split(',')]
+        except ValueError:
+            parser.error('physical-devices must be comma-separated integer indices')
+        if not selected or min(selected)<0 or len(set(selected))!=len(selected):
+            parser.error('physical-devices must be distinct nonnegative integer indices')
     stop=threading.Event()
     for signum in (signal.SIGTERM,signal.SIGINT):
         signal.signal(signum,lambda *_:stop.set())
@@ -54,6 +63,7 @@ def main():
             sample=dict(utc=datetime.now(timezone.utc).isoformat(),unix_seconds=time.time(),
                         monotonic_seconds=time.monotonic(),slurm_job_id=os.getenv('SLURM_JOB_ID'),
                         requested_interval_seconds=args.interval,
+                        physical_device_filter=selected,
                         host_memory=host_memory(args.pid))
             try:
                 result=subprocess.run(['rocm-smi','--showmeminfo','vram','--showuse','--json'],
@@ -62,6 +72,12 @@ def main():
                 # Some vendor builds emit a warning before the JSON document.
                 document=result.stdout[result.stdout.find('{'):]
                 sample['devices']=json.loads(document)
+                if selected is not None:
+                    expected={f'card{device}' for device in selected}
+                    missing=expected-set(sample['devices'])
+                    if missing:
+                        raise ValueError(f'Driver report omits physical cards: {sorted(missing)}')
+                    sample['devices']={key:value for key,value in sample['devices'].items() if key in expected}
                 if result.returncode:
                     sample['stderr']=result.stderr[-2000:]
             except Exception as error:

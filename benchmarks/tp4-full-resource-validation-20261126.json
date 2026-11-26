@@ -1,0 +1,149 @@
+{
+  "completed": true,
+  "job": "1228780",
+  "purpose": "Four-device full operator resource/quality validation",
+  "same_resource_eight_device_speedup_claim": false,
+  "official_acceptance": false,
+  "source_report": "outputs/tp4_resource/1228780/session.json",
+  "local_reference_report": "benchmarks/reference-matrix-tp4-20261126.json",
+  "requests": [
+    {
+      "request_index": 0,
+      "configuration": {
+        "text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] This is a live-action, cinematic shot with a shallow depth of field. The camera holds a perfectly static shot throughout the entire eight-second duration, capturing a cozy family gathering in a traditional Japanese dining room. The scene opens with a large, intricately patterned blue and white ceramic bowl of ramen in the immediate foreground, rendered in crisp, sharp focus. The bowl sits on a smooth, polished long wooden table. Inside the bowl, a rich, oily golden-brown broth surrounds yellow wavy noodles, topped with two thick, round slices of chashu pork featuring visible fat marbling and a distinct spiral meat pattern. A generous mound of freshly chopped, bright green scallions rests in the center, and a crisp, dark green rectangular sheet of nori seaweed is tucked into the right edge. To the left of the bowl, a pair of light brown wooden chopsticks rests horizontally on a small, dark rectangular chopstick rest, near a small cylindrical ceramic teacup with blue painted patterns. On the right side of the table, a spherical paper lantern with a ribbed bamboo frame sits on a black wooden base. In the background, a large family of seven is gathered around the table, initially appearing as a soft, blurred presence. Behind them, traditional Japanese sliding shoji screens with wooden lattice frames are open, revealing a bright outdoor scene with lush green trees. Early in the clip, the thick, white steam rising from the hot ramen broth immediately intensifies, billowing upwards in thick, swirling clouds that dance continuously above the bowl. As the clip progresses into the middle seconds, the camera maintains its static position while the focus begins a deliberate, smooth shift deeper into the room. The foreground ramen bowl, its vibrant ingredients, and the rising steam gradually soften into a hazy, out-of-focus blur. Simultaneously, the family members in the background come into sharp, detailed clarity. The heavy steam continues to rise from the foreground, creating a dynamic, translucent veil between the camera and the family. With the focus now firmly locked on the background, the vibrant family dinner comes alive. The man in the dark navy blue long-sleeved shirt on the left leans forward, his mouth moving animatedly in a silent exchange. The young girl in the crisp white short-sleeved t-shirt beside him smiles brightly, looking toward the center of the table. The woman on the far left, wearing a soft light blue long-sleeved blouse, turns her head slightly, smiling gently. Across the table, the woman in the light grey button-down shirt smiles broadly, her eyes crinkling, as she rests her hands near her plate. The woman in the dark grey top further back uses her wooden chopsticks to pick up a small piece of food from a central ceramic dish filled with bright red pickled vegetables. The woman in the center back in the light grey sweater smiles gently, her hands clasped softly in front of her, observing the interaction. Throughout the remainder of the clip, the family continues their lively physical interaction, their mouths moving in continuous, silent cadences of conversation, while the thick, white steam from the blurred ramen bowl in the foreground never stops rising, adding a comforting atmosphere to the warm gathering.\n\noverall_soundscape: The soundscape begins with a quiet room tone mixed with the faint, airy rustle of the thick steam billowing from the hot ramen bowl in the foreground, accompanied by the subtle, continuous hissing and bubbling of the rich broth. As the visual focus shifts deeper into the room, the physical sounds of the bustling family dinner become dominant in the foreground. The clear, sharp clinking of ceramic bowls and wooden chopsticks touching plates is clearly heard as the family members reach for food. This is followed by the faint, muffled thud of a cup being set down on the smooth wooden table, and the subtle, rhythmic rustle of cotton and wool clothing as the family members lean forward and gesture, perfectly capturing the lively, physical atmosphere of the shared meal.\n\nnon_diegetic_music: A gentle, heartwarming acoustic guitar melody plays softly in the background, accompanied by the subtle, resonant notes of a traditional Japanese koto. The music maintains a slow, comforting tempo that enhances the cozy, nostalgic, and joyful atmosphere of the family gathering.",
+        "first_frame": "/public/home/zhanghengyu2/songshan/samples/minimax_h3_public/first_frame.png",
+        "last_frame": null,
+        "num_frames": 124,
+        "steps": 50,
+        "seed": 42,
+        "height": 768,
+        "width": 1344,
+        "fps": 24,
+        "gpus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "attention_policy": "score-fp32-kpack2-causal",
+      "auxiliary_math_policy": "ninetoothed-aux",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "modulation_policy": "restored",
+      "wall_seconds": 1845.7697333320975,
+      "generation_and_encode_seconds": 1839.8373385583982,
+      "timings_seconds": {
+        "input.files_and_references": 0.11451140884310007,
+        "input.arguments": 5.314033478498459e-05,
+        "compute.condition_encoder": 2.7486133445054293,
+        "input.video_vae_encode": 158.6578382756561,
+        "compute.h3_transformer": 973.9766372032464,
+        "output.audio_vae_decode": 576.3659896142781,
+        "generation.pipeline_total": 1837.834197388962,
+        "output.media_encode": 1.8609565561637282
+      },
+      "video": {
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      }
+    },
+    {
+      "request_index": 1,
+      "configuration": {
+        "text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] This is a live-action, cinematic shot with a shallow depth of field. The camera holds a perfectly static shot throughout the entire eight-second duration, capturing a cozy family gathering in a traditional Japanese dining room. The scene opens with a large, intricately patterned blue and white ceramic bowl of ramen in the immediate foreground, rendered in crisp, sharp focus. The bowl sits on a smooth, polished long wooden table. Inside the bowl, a rich, oily golden-brown broth surrounds yellow wavy noodles, topped with two thick, round slices of chashu pork featuring visible fat marbling and a distinct spiral meat pattern. A generous mound of freshly chopped, bright green scallions rests in the center, and a crisp, dark green rectangular sheet of nori seaweed is tucked into the right edge. To the left of the bowl, a pair of light brown wooden chopsticks rests horizontally on a small, dark rectangular chopstick rest, near a small cylindrical ceramic teacup with blue painted patterns. On the right side of the table, a spherical paper lantern with a ribbed bamboo frame sits on a black wooden base. In the background, a large family of seven is gathered around the table, initially appearing as a soft, blurred presence. Behind them, traditional Japanese sliding shoji screens with wooden lattice frames are open, revealing a bright outdoor scene with lush green trees. Early in the clip, the thick, white steam rising from the hot ramen broth immediately intensifies, billowing upwards in thick, swirling clouds that dance continuously above the bowl. As the clip progresses into the middle seconds, the camera maintains its static position while the focus begins a deliberate, smooth shift deeper into the room. The foreground ramen bowl, its vibrant ingredients, and the rising steam gradually soften into a hazy, out-of-focus blur. Simultaneously, the family members in the background come into sharp, detailed clarity. The heavy steam continues to rise from the foreground, creating a dynamic, translucent veil between the camera and the family. With the focus now firmly locked on the background, the vibrant family dinner comes alive. The man in the dark navy blue long-sleeved shirt on the left leans forward, his mouth moving animatedly in a silent exchange. The young girl in the crisp white short-sleeved t-shirt beside him smiles brightly, looking toward the center of the table. The woman on the far left, wearing a soft light blue long-sleeved blouse, turns her head slightly, smiling gently. Across the table, the woman in the light grey button-down shirt smiles broadly, her eyes crinkling, as she rests her hands near her plate. The woman in the dark grey top further back uses her wooden chopsticks to pick up a small piece of food from a central ceramic dish filled with bright red pickled vegetables. The woman in the center back in the light grey sweater smiles gently, her hands clasped softly in front of her, observing the interaction. Throughout the remainder of the clip, the family continues their lively physical interaction, their mouths moving in continuous, silent cadences of conversation, while the thick, white steam from the blurred ramen bowl in the foreground never stops rising, adding a comforting atmosphere to the warm gathering.\n\noverall_soundscape: The soundscape begins with a quiet room tone mixed with the faint, airy rustle of the thick steam billowing from the hot ramen bowl in the foreground, accompanied by the subtle, continuous hissing and bubbling of the rich broth. As the visual focus shifts deeper into the room, the physical sounds of the bustling family dinner become dominant in the foreground. The clear, sharp clinking of ceramic bowls and wooden chopsticks touching plates is clearly heard as the family members reach for food. This is followed by the faint, muffled thud of a cup being set down on the smooth wooden table, and the subtle, rhythmic rustle of cotton and wool clothing as the family members lean forward and gesture, perfectly capturing the lively, physical atmosphere of the shared meal.\n\nnon_diegetic_music: A gentle, heartwarming acoustic guitar melody plays softly in the background, accompanied by the subtle, resonant notes of a traditional Japanese koto. The music maintains a slow, comforting tempo that enhances the cozy, nostalgic, and joyful atmosphere of the family gathering.",
+        "first_frame": "/public/home/zhanghengyu2/songshan/samples/minimax_h3_public/first_frame.png",
+        "last_frame": null,
+        "num_frames": 124,
+        "steps": 50,
+        "seed": 42,
+        "height": 768,
+        "width": 1344,
+        "fps": 24,
+        "gpus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "attention_policy": "score-fp32-kpack2-causal",
+      "auxiliary_math_policy": "ninetoothed-aux",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "modulation_policy": "restored",
+      "wall_seconds": 993.9698436679319,
+      "generation_and_encode_seconds": 993.8638015221804,
+      "timings_seconds": {
+        "input.files_and_references": 0.06811059359461069,
+        "input.arguments": 4.513002932071686e-05,
+        "compute.condition_encoder": 0.5929282857105136,
+        "input.video_vae_encode": 2.2659544087946415,
+        "compute.h3_transformer": 947.0196551503614,
+        "output.audio_vae_decode": 0.5165778156369925,
+        "generation.pipeline_total": 992.0669268434867,
+        "output.media_encode": 1.7133628008887172
+      },
+      "video": {
+        "width": 1344,
+        "height": 768,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      }
+    }
+  ],
+  "local_reference_ssim_percent": [
+    96.40864790484409,
+    96.40983059889939
+  ],
+  "repeat_ssim_percent": 99.66212512570222,
+  "driver_memory": {
+    "sample_interval_seconds": 3.0831602811813354,
+    "transient_peaks_may_be_missed": true,
+    "source": "rocm-smi driver usage; includes native InfiniCore allocations",
+    "requests": [
+      {
+        "request_index": 0,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "restored",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {},
+        "sampled_peak_total_mib": null,
+        "samples": 0
+      },
+      {
+        "request_index": 1,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "restored",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 56776.0,
+          "card1": 48466.0,
+          "card2": 48466.0,
+          "card3": 48466.0
+        },
+        "sampled_peak_total_mib": 202174.0,
+        "samples": 301
+      }
+    ]
+  },
+  "memory_limitations": "Only second request fully covered. Physical cards 0–3 explicitly retained. Sampling may miss transient peaks."
+}

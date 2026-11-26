@@ -1,0 +1,198 @@
+{
+  "source_report": "/public/home/zhanghengyu2/songshan/outputs/tp4_resource/1228780/session.json",
+  "request_index": 0,
+  "reference_scope": "ATen calls visible to TorchDispatchMode during the Python generation pipeline; native InfiniCore calls and device kernels launched directly by NineToothed are excluded",
+  "signature_count": 1067,
+  "omitted_signature_calls": 0,
+  "numeric_origin_count": 31,
+  "numeric_origin_limit": 256,
+  "floating_numeric_calls": [
+    {
+      "operator": "aten.add.Tensor",
+      "calls": 1,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 347,
+        "function": "build_packed_sequence"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.add.Tensor",
+      "calls": 1,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 98,
+        "function": "_temporal_position_grid"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.mul.Tensor",
+      "calls": 4,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1248,
+        "function": "__call__"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.add.Tensor",
+      "calls": 2,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1248,
+        "function": "__call__"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.div.Tensor",
+      "calls": 2,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1248,
+        "function": "__call__"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.rsub.Scalar",
+      "calls": 2,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1248,
+        "function": "__call__"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.index_put_.default",
+      "calls": 49,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1236,
+        "function": "build_row_timesteps"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.index_put_.default",
+      "calls": 49,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1237,
+        "function": "build_row_timesteps"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.index_put_.default",
+      "calls": 49,
+      "devices": [
+        "cpu"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/modular_pipelines/minimax_h3/before_denoise.py",
+        "line": 1238,
+        "function": "build_row_timesteps"
+      },
+      "category": "host schedule/position metadata"
+    },
+    {
+      "operator": "aten.mul.Tensor",
+      "calls": 1,
+      "devices": [
+        "cuda:0"
+      ],
+      "origin": {
+        "file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/utils/export_utils.py",
+        "line": 292,
+        "function": "_write_audio"
+      },
+      "category": "media PCM conversion"
+    }
+  ],
+  "neural_dispatch_counts": {
+    "video": {
+      "blend": 366,
+      "posterior": 1,
+      "post_quant_conv": 196
+    },
+    "video_encoder": {
+      "convolution": 952,
+      "pruned_causal_zero_taps": 840,
+      "causal_reflection_padding": 728,
+      "group_norm": 700,
+      "silu": 700,
+      "residual_add": 336,
+      "asymmetric_reflection": 112
+    },
+    "video_decoder": {
+      "linear": 14504,
+      "rotary_cache": 196,
+      "fused_rms_norm": 14112,
+      "packed_qkv": 7056,
+      "fused_norm_rotary": 14112,
+      "attention": 7056,
+      "scaled_residual": 14112,
+      "fused_linear_swiglu": 7056,
+      "fused_layer_norm": 196
+    },
+    "audio": {
+      "conv1d": 129,
+      "weight_norm": 135,
+      "conv_transpose1d": 7,
+      "alias_free_upsample": 127,
+      "snake_beta": 127,
+      "lowpass": 127,
+      "residual_add": 63,
+      "kernel_average": 7,
+      "output_clamp": 1
+    },
+    "pipeline": {
+      "condition_encode_affine": 1,
+      "anchor_scale_noise": 1,
+      "video_decode_streaming": 1,
+      "streamed_video_frames": 124,
+      "video_decode_affine": 1,
+      "audio_decode_affine": 1
+    },
+    "vision_processor": {
+      "vision_resize": 1,
+      "vision_pixel_affine": 1
+    }
+  },
+  "formal_organizer_acceptance": false,
+  "findings": [
+    "Observed Python floating numeric calls consist of CPU scheduling/position metadata and one GPU PCM conversion inside the unchanged media writer.",
+    "No Python-visible Torch neural arithmetic call was found in this traced FL2VA request.",
+    "Native InfiniCore internals and NineToothed-launched device kernels are outside the ATen trace scope; their implementation provenance is documented separately.",
+    "Original host random generator/seed/draw order and PIL/FFmpeg media helpers remain declared auxiliary dependencies."
+  ]
+}
