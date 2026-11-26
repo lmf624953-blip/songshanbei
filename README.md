@@ -35,6 +35,10 @@ python scripts/h3_optimized.py batch \
 生成结果仍逐次完整计算。`--help` 和 `--check-inputs` 可做宿主参数检查。
 当前集成回归正在执行，尚不将此入口标记为最终提交验收版；主目录旧原生库须先重建匹配融合接口。
 
+新增可选 `--normalization-policy=ninetoothed-narrow`，通过宿主桥接替换足够大的 BF16 128 维头 RMS，
+支持原始打包 QKV 视图；`restored` 会恢复 Core 原始调度器。普通与优化入口的此项默认仍为 `restored`。
+该入口正在独立设备及完整生成验证中，当前冻结 r7 包不包含这项后续修改。
+
 ## 路径与恢复
 
 `env/machine.local.sh` 定义工具链和持久存储；权重和原始源码保留在存储目录。

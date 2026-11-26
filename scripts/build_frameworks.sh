@@ -148,4 +148,5 @@ fi
 python "$project_root/scripts/check_frameworks.py"
 python "$project_root/scripts/build_attention_bridge.py"
 python "$project_root/scripts/build_modulation_bridge.py"
+python "$project_root/scripts/build_narrow_rms_bridge.py"
 echo "Native framework build and shared-library checks passed. Device imports may remain pending; see artifacts/framework-build-current.json."

@@ -98,6 +98,8 @@ class H3Session:
             torch_version=self._torch.__version__,cxx11_abi=int(self._torch._C._GLIBCXX_USE_CXX11_ABI))
         self.runtime_identity['project_python_sha256']={str(path.relative_to(ROOT)):
             hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((ROOT/'songshan_h3').glob('*.py'))}
+        self.runtime_identity['host_extension_sha256']={str(path.relative_to(ROOT)):
+            hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((ROOT/'songshan_h3').glob('_*.so'))}
         nt_root=Path(ninetoothed.__file__).resolve().parent
         self.runtime_identity['ninetoothed_runtime_sha256']={name:
             hashlib.sha256((nt_root/name).read_bytes()).hexdigest() for name in (
@@ -105,7 +107,7 @@ class H3Session:
 
     def generate(self, request, *, validate_media=True, attention_policy='restored',
                  trace_attention=False, auxiliary_math_policy='restored',modulation_policy='restored',
-                 profile_transformer_path=None,vae_math_policy='restored'):
+                 profile_transformer_path=None,vae_math_policy='restored',normalization_policy='restored'):
         # The native callback uses process-wide dispatch. Serialize across all
         # H3Session instances so a policy cannot change under another request.
         from .attention_policy import configure, policy_lock, start_trace, finish_trace
@@ -117,6 +119,8 @@ class H3Session:
             configure_auxiliary(auxiliary_math_policy)
             from .modulation_bridge import configure as configure_modulation
             configure_modulation(modulation_policy)
+            from . import narrow_rms
+            narrow_rms.configure(normalization_policy)
             if vae_math_policy not in ('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae',
                                        'ninetoothed-fl2va-vae-optimized','ninetoothed-fl2va-vae-optimized-vision',
                                        'ninetoothed-fl2va-vae-streaming'):
@@ -144,6 +148,7 @@ class H3Session:
                                            resize_vision=vae_math_policy.endswith('-vision') or streaming,
                                            stream_video=streaming)
                 prepared=time.perf_counter()
+                normalization_before=narrow_rms.counts()
                 with (operations if operations is not None else nullcontext()):
                     report = self._generate(request, validate_media=validate_media,
                                             attention_policy=attention_policy,
@@ -160,6 +165,10 @@ class H3Session:
                 report['python_operator_trace'] = operations.report()
             report['auxiliary_math_policy'] = auxiliary_math_policy
             report['modulation_policy'] = modulation_policy
+            normalization_after=narrow_rms.counts()
+            report['normalization_policy']=normalization_policy
+            report['normalization_calls']=dict(ninetoothed=normalization_after[0]-normalization_before[0],
+                wrapper_fallback=normalization_after[1]-normalization_before[1])
             report['vae_math_policy']=vae_math_policy
             if vae_adapter is not None:
                 report['vae_adapter_calls']=(vae_adapter.report() if hasattr(vae_adapter,'report')

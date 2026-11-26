@@ -27,6 +27,7 @@ def main():
         command.add_argument('--auxiliary-math-policy',choices=('restored','ninetoothed-aux'),
                              default='restored')
         command.add_argument('--modulation-policy',choices=('restored','ninetoothed-fused'),default='restored')
+        command.add_argument('--normalization-policy',choices=('restored','ninetoothed-narrow'),default='restored')
         command.add_argument('--vae-math-policy',choices=('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae',
                                                        'ninetoothed-fl2va-vae-optimized',
                                                        'ninetoothed-fl2va-vae-optimized-vision',
@@ -93,6 +94,7 @@ def main():
                 result = session.generate(case,attention_policy=args.attention_policy,
                                           auxiliary_math_policy=args.auxiliary_math_policy,
                                           modulation_policy=args.modulation_policy,
+                                          normalization_policy=args.normalization_policy,
                                           vae_math_policy=args.vae_math_policy,
                                           trace_attention=args.command=='batch' and not report['requests'])
                 report['requests'].append(result)
