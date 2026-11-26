@@ -1,0 +1,26 @@
+{
+  "completed": false,
+  "cpu_build_completed": true,
+  "integration_completed": false,
+  "source_freeze": "1687113d42ba1dfc6787c7e9a92e239ccd57af03",
+  "cpu_job": "1237736",
+  "cpu_job_exit": "COMPLETED|0:0",
+  "clean_project": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission",
+  "archive_manifest": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/releases/h3-integrated-candidate-20261126-r7.tar.gz.json",
+  "archive_sha256": "e16a768b459dc59dde7226f1c017a01f8347a0ff64025b46dfe7fa3a80cec404",
+  "source_overlays": [],
+  "build": {
+    "cpu_build_passed": true,
+    "model_hashes_passed": true,
+    "preprocessing_passed": true,
+    "device_execution_pending": true,
+    "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]"
+  },
+  "build_report_sha256": "cb499f90c853952f489775c4443a467710bb7ac9a7c5e4280d2c16d7ada95e69",
+  "build_log": "/public/home/zhanghengyu2/songshan/logs/archive-offline-rebuild-1237736.log",
+  "build_log_sha256": "d87446fbddf3abf25ecbaf4dd3059a56652f1c14356cb3dd84142d55bc6a16de",
+  "generation_job": "1237587",
+  "full_pair_job": "1230846",
+  "official_acceptance": false,
+  "independent_side_experiments": "Additional allocated-device steps used r6/root isolated experimental modules; r7 source remained unmodified"
+}
