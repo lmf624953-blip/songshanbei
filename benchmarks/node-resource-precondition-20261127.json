@@ -97,5 +97,6 @@
   },
   "retry_initial_resource_file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/artifacts/node-memory-1245975.json",
   "source_or_native_libraries_changed": false,
-  "retry_generation_validation_completed": false
+  "retry_generation_validation_completed": true,
+  "retry_validation_report": "benchmarks/final-release-validation-20261127.json"
 }

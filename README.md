@@ -13,7 +13,8 @@
 - 窄头 RMS 四卡完整增量配对：888.426 → 855.615 秒，耗时降低 3.693%；本地参考 SSIM 96.82723% → 96.55044%，见 `benchmarks/narrow-rms-full-generation-20261127.json`。不将其乘到八卡速度比上。
 - 加入窄头 RMS 的 r8 干净 CLI 三次生成及新进程六次配对全部通过。正式测量中位数 **636.234 → 488.999 秒**，速度 **1.30110×**，耗时降低 **23.14%**；见 `benchmarks/final-paired-full-generation-20261127.json`。
 - 上述候选对本地参考 SSIM 为 **95.64521%**，同轮恢复版为 **96.41922% / 96.68609%**；没有画质提升结论。本轮两个测量候选的解码帧逐像素一致。
-- r9 加入提前时长校验及节点本地缓存作业入口，已在全新目录完成离线原生构建、63 项模型哈希及 CPU 检查；五个合法用例的八卡实际入口验收正在运行。数学内核与 r8 相同。
+- r9 在全新目录离线重建后，八卡五用例实际入口作业 **1245975 成功结束（0:0）**：公开规格、512×768、768²、896×512/141 帧及重复公开规格全部完成。63 项模型哈希、400 项时长检查及八卡算子预检通过；数学内核与 r8 相同，见 `benchmarks/final-release-validation-20261127.json`。
+- r9 公开规格请求首轮 1409.624 秒（含冷编译与追踪），末轮 489.031 秒；本地参考 SSIM 95.64521% / 95.64427%，重复 SSIM 99.51211%。加载另计，不能把首末轮差值当作稳态加速。
 
 质量对照采用本地独立完整 KV 的 PyTorch MATH 查询分块输出，只用于质量；不使用它的慢速耗时作为性能 Baseline。
 本地 SSIM 不代表赛方验收。详细方法、已完成结果和限制见 `docs/技术报告.md`。
@@ -23,8 +24,10 @@
 主目录仍保留恢复时的旧原生库，当前候选应从独立重建目录运行：
 
 ```bash
-cd /work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission
+cd /work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission
 source scripts/activate.sh
+# 与已完成的五用例验收一致，后端编译缓存使用节点本地目录。
+export TRITON_CACHE_DIR="$(mktemp -d /tmp/h3-manual-triton.XXXXXXXX)"
 ```
 
 在已分配的八卡计算会话中执行完整公开输入：
@@ -58,7 +61,7 @@ python scripts/h3_optimized.py batch \
 
 ```bash
 sbatch \
-  --export=ALL,H3_PROJECT_ROOT=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission \
+  --export=ALL,H3_PROJECT_ROOT=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission \
   /public/home/zhanghengyu2/songshan/scripts/run_optimized.sbatch batch \
   --model-path=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/models/MiniMax-H3 \
   --cases=samples/session_regression/cases.json --output-dir=outputs/my_batch
@@ -98,6 +101,9 @@ SLURM 脚本中的分区和日志路径按目标环境调整。完整验收依�
 历史实验启动器也支持 `H3_PROJECT_ROOT`，实验驱动从工程自身读取；不依赖旧工作区中额外的 Python 文件。
 CPU 构建成功不等于完整生成验收；以作业结束及 `outputs/final_candidate/<job_id>/validation.json` 为准。
 `experiments/run_final_entry.sbatch` 另在节点本地后端缓存上运行五个合法用例，覆盖公开规格、竖屏、方形、141 帧新提示词和重复公开规格。
+在 r9 的干净原生重建目录中，该五用例入口已实际成功结束；最终交付源码仅增加文档、静态证据和 37 个历史启动器的已声明路径替换。
+266 个关键文件经内容哈希核对，其他关键源码与 r9 冻结一致；独立原生构建的二进制哈希不同，不宣称二进制相同。
+来源与输出核对见 `benchmarks/final-source-equivalence-20261127.json`。
 
 ## 编译缓存与可选入口
 
@@ -118,6 +124,7 @@ CPU 构建成功不等于完整生成验收；以作业结束及 `outputs/final_
 | `docs/技术报告.md` | 方法、完整性能/质量结果、资源范围及未采用方案 |
 | `docs/算子边界审计.md` | 模型数学、宿主辅助和实际执行记录的覆盖范围 |
 | `docs/答辩说明.md` | 现场说明与证据索引 |
+| `benchmarks/final-release-validation-20261127.json` | r9 干净重建与五用例实际生成的完成记录 |
 | `docs/恢复与优化记录.md` | 恢复过程、失败诊断和实验记录 |
 | `benchmarks/` | 已完成实验的固定机器可读报告 |
 | `THIRD_PARTY_NOTICES.txt` | 依赖来源、算法参考及许可证 |
@@ -133,3 +140,7 @@ CPU 构建成功不等于完整生成验收；以作业结束及 `outputs/final_
 `scripts/aggregate_evidence.py` 逐项验哈希并保留原始导出，汇总多轮证据；
 `scripts/assemble_release.py` 打包已提交源码、固定离线依赖和经过验证的证据。
 Git bundle 是额外防丢备份，不能代替干净重建和完整生成验收。
+
+最终源码离线包为 `/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/releases/h3-submission-20261127-final.tar.gz`，
+同目录的 `.tar.gz.json` 记录包哈希、源码提交和清单；`h3-submission-20261127-final.bundle` 保存完整工程 Git 历史。
+包内 `evidence/manifest.json` 覆盖十组已完成的生成证据和额外原始记录。模型权重由统一模型目录提供，包内不重复携带。

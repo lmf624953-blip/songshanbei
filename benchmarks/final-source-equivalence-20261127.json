@@ -389,5 +389,39 @@
   "native_comparison": "Independent rebuilds have different full binary hashes; actual loaded hashes and numerical preflights are recorded with each run",
   "duration_validation": "benchmarks/request-duration-validation-20261127.json",
   "launcher_validation": "benchmarks/launcher-portability-validation-20261127.json",
-  "performance_evidence": "benchmarks/final-paired-full-generation-20261127.json"
+  "performance_evidence": "benchmarks/final-paired-full-generation-20261127.json",
+  "cross_build_public_video_comparison": {
+    "report": "/public/home/zhanghengyu2/songshan/outputs/final_review/r8-r9-public-comparison.json",
+    "same_input_and_configuration_verified": true,
+    "video": {
+      "exact": true,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 0,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 0,
+      "mean_absolute_difference": 0.0,
+      "ssim_match_percent": 100.0,
+      "ssim_min_percent": 100.0,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  }
 }
