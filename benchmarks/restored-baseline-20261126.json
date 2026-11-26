@@ -1,0 +1,98 @@
+{
+  "source_run": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_102426_3867553_infinilm/run.json",
+  "backend": "infinilm",
+  "configuration": {
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "num_frames": 124,
+    "steps": 50,
+    "seed": 42,
+    "fps": 24,
+    "height": 768,
+    "width": 1344
+  },
+  "returncode": 0,
+  "wall_seconds": 1356.8490708259924,
+  "timings_seconds": {
+    "model.pipeline_create": 0.021,
+    "model.condition_encoder_create_and_load": 257.595,
+    "model.transformer_create_and_load": 242.094,
+    "model.remaining_components_create_and_load": 64.612,
+    "input.files_and_references": 0.104,
+    "input.arguments": 0.0,
+    "compute.condition_encoder": 72.877,
+    "input.video_vae_encode": 3.36,
+    "input.audio_vae_encode": 0.0,
+    "compute.h3_transformer": 619.531,
+    "output.video_vae_decode": 39.987,
+    "output.audio_vae_decode": 1.683,
+    "generation.pipeline_total": 742.694,
+    "output.media_encode": 1.818,
+    "cleanup.native_engines": 0.61,
+    "total.end_to_end": 1309.552,
+    "pipeline.other_preprocess_scheduler": 5.256
+  },
+  "visual_review_required": true,
+  "reference_similarity_evaluated": false,
+  "media_readable": true,
+  "video": {
+    "width": 1344,
+    "height": 768,
+    "fps": 24.0,
+    "codec": "h264",
+    "frames": 124
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 32000,
+    "channels": 2,
+    "decoded_frames": 162,
+    "decoded_samples": 165888
+  },
+  "video_specs_passed": true,
+  "similarity_evaluated": false,
+  "competition_validation_passed": false,
+  "preview_frames": [
+    0,
+    20,
+    41,
+    62,
+    82,
+    102,
+    123
+  ],
+  "contact_sheet": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_102426_3867553_infinilm/preview/contact-sheet.jpg",
+  "visual_review": {
+    "method": "sampled frame inspection",
+    "reviewed_frames": [
+      0,
+      20,
+      41,
+      62,
+      82,
+      102,
+      123
+    ],
+    "scene": "Japanese restaurant, family eating, foreground ramen with steam",
+    "recognizable_content": true,
+    "motion_visible_between_samples": true,
+    "focus_shifts_to_family": true,
+    "grid_mosaic_observed": false,
+    "organizer_similarity_evaluated": false
+  },
+  "video_sha256": "c1a2af03556aea61d4d0fa5ecb94cbbfe92f91113eda718dc72294d316161b32",
+  "attention_kernel_sha256": "a9b500ff7abefe63e75174f0ccac75ba3f3f1e1ca82012843491af490e879f60",
+  "model_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+  "slurm_job": "1218771",
+  "hardware_node": "a02r3n09",
+  "cold_run": true,
+  "performance_comparison_status": "First restoration run; paired warm comparisons pending"
+}
