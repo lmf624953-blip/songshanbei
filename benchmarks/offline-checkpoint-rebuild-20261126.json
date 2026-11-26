@@ -1,0 +1,16 @@
+{
+  "checkpoint_commit": "b7b8811377757c24b884f5c8bd4b4c7ff7df1c75",
+  "archive_sha256": "063ae615ae7a86179e8a13855adf94a75669c2290f675025cdf695756d5134e9",
+  "archive_extracted_without_overlay": true,
+  "cpu_build_passed": true,
+  "model_hashes_passed": true,
+  "preprocessing_passed": true,
+  "one_card_device_execution_passed": true,
+  "full_clean_generation_pending": true,
+  "contains_later_fused_candidates": false,
+  "evidence": [
+    "logs/offline_checkpoint_rebuild.log",
+    "logs/offline-checkpoint-device.log"
+  ],
+  "checkpoint_root": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-checkpoint-rebuild-20261126/h3_submission"
+}

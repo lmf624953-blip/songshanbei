@@ -12,6 +12,8 @@
 - 阶段进展见 `docs/恢复与优化记录.md`，机器可读状态见 `artifacts/recovery-status.json`。
 - 注意力候选的单卡代表形状微测由约 152.5 ms 降至 138.4 ms；完整交替生成对比尚在排队，默认仍保留恢复版本。
 - RoPE 缓存、Euler 调度更新、3D 卷积新增 NineToothed 候选，已完成各自设备数值检查；正式算子边界审计尚未完成，见 `docs/算子边界审计.md`。
+- FP32 视频编码器的卷积、反射/因果填充、分组归一化、SiLU 和残差新增完整 NineToothed 候选，真实权重组件检查通过；完整视频 A/B/A 作业 1223878 已排队。
+- 固定检查包在全新目录无覆盖文件离线重建后，CPU 构建、模型哈希、预处理及一卡设备检查通过，见 `benchmarks/offline-checkpoint-rebuild-20261126.json`。
 
 ## 路径与恢复
 
@@ -107,6 +109,14 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 `scripts/run_paired_generation.sbatch` 运行两次完整预热和原版/候选交替四次完整请求，分别记录模型加载、稳态请求、配置、画面差异及每 2 秒的驱动层显存采样。
 `scripts/run_auxiliary_regression.sbatch` 独立执行原版/辅助候选/原版三次完整请求，检查质量与状态恢复，不以该回归宣称加速。
 批量入口首个请求记录注意力形状和 VAE 叶模块调用元数据，便于分析实际路径；这不等于完整算子审计。
+
+`--vae-math-policy=ninetoothed-video-encoder` 显式开启视频编码器候选。它保留 FP32 及帧间独立的分组统计，
+首帧因果卷积会消除与已知零填充相乘的滤波器平面；帧数、步数及模型参数不变。
+当前默认仍为 `restored`；视频解码器、音频 VAE 和其余管线的迁移尚未完成，不能视为正式提交版本。
+
+完整预热还会记录 Python 可见的 ATen 操作元数据，不记录张量数值。
+交替性能作业默认在两次排除计时的预热中各分析一次完整主干预测，输出驱动层内核事件；
+可用 `H3_PROFILE_KERNELS=0` 关闭。分析器已通过设备自检，计时请求不启用该分析器。
 
 离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。
 模型权重不重复打包。已补齐厂商 Torch 在构建时需要的系统 `gflags/glog` 头文件与许可，载荷哈希见 `env/native-build-headers.json`。

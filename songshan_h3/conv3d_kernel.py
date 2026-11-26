@@ -65,9 +65,9 @@ def conv3d(input, weight, bias=None, stride=1, padding=0, dilation=1):
             or any(len(pair)!=2 or min(pair)<0 for pair in padding)):
         raise ValueError('Invalid convolution stride/padding/dilation')
     if (input.ndim!=5 or weight.ndim!=5 or input.shape[1]!=weight.shape[1]
-            or input.dtype not in (torch.float16,torch.bfloat16) or weight.dtype!=input.dtype
+            or input.dtype not in (torch.float16,torch.bfloat16,torch.float32) or weight.dtype!=input.dtype
             or not input.is_cuda or weight.device!=input.device):
-        raise ValueError('Convolution expects compatible NCTHW device tensors in BF16/FP16')
+        raise ValueError('Convolution expects compatible NCTHW device tensors in BF16/FP16/FP32')
     dimensions=tuple((size+sum(pad)-dil*(width-1)-1)//step+1 for size,pad,dil,width,step in
                      zip(input.shape[2:],padding,dilation,weight.shape[2:],stride))
     if min(dimensions)<=0:

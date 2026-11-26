@@ -50,6 +50,8 @@ def main():
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--candidate', choices=('score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'), default='score-fp32-kpack2')
     parser.add_argument('--candidate-modulation',choices=('restored','ninetoothed-fused'),default='restored')
+    parser.add_argument('--profile-kernels',action='store_true',
+                        help='Profile one full prediction in each excluded warmup')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report_path = args.output_dir/'paired.json'
@@ -89,7 +91,9 @@ def main():
                 case = dict(request,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 print(f'Full request {index}: {policy}, warmup={warmup}',flush=True)
                 result = session.generate(case,attention_policy=policy,trace_attention=warmup,
-                    modulation_policy=args.candidate_modulation if policy!='restored' else 'restored')
+                    modulation_policy=args.candidate_modulation if policy!='restored' else 'restored',
+                    profile_transformer_path=args.output_dir/f'kernel-profile-{index:02d}'
+                        if warmup and args.profile_kernels else None)
                 result['warmup_excluded'] = warmup
                 report['requests'].append(result)
                 report_path.write_text(json.dumps(report,indent=2)+'\n')

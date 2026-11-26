@@ -1,0 +1,19 @@
+diff --git a/src/ninetoothed/backends/emitters/ssa.py b/src/ninetoothed/backends/emitters/ssa.py
+index 416ab37..737f2de 100644
+--- a/src/ninetoothed/backends/emitters/ssa.py
++++ b/src/ninetoothed/backends/emitters/ssa.py
+@@ -1198,7 +1198,13 @@ def _emit_operation(op: ssa.Operation, ctx: _EmitContext) -> None:
+             base_mask = (
+                 None
+                 if indexed_store or extract_indices
+-                else _mask_for_axes(_value_axes(tensor, ctx), ctx)
++                else (
++                    # Scalar reduction results use a row pointer. Symbolic
++                    # tensor axes can retain the input lane extent.
++                    _mask_for_coords((store_index,), ctx)
++                    if ctx.vector_program and not _value_axes(value_name, ctx)
++                    else _mask_for_axes(_value_axes(tensor, ctx), ctx)
++                )
+             )
+             mask = _store_mask(
+                 ctx.target,

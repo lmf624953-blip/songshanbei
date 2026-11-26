@@ -1,5 +1,6 @@
 """Keep H3 weights resident while executing complete, independent FL2VA requests."""
 import argparse
+from contextlib import nullcontext
 import gc
 import hashlib
 import importlib.util
@@ -96,7 +97,8 @@ class H3Session:
             torch_version=self._torch.__version__,cxx11_abi=int(self._torch._C._GLIBCXX_USE_CXX11_ABI))
 
     def generate(self, request, *, validate_media=True, attention_policy='restored',
-                 trace_attention=False, auxiliary_math_policy='restored',modulation_policy='restored'):
+                 trace_attention=False, auxiliary_math_policy='restored',modulation_policy='restored',
+                 profile_transformer_path=None,vae_math_policy='restored'):
         # The native callback uses process-wide dispatch. Serialize across all
         # H3Session instances so a policy cannot change under another request.
         from .attention_policy import configure, policy_lock, start_trace, finish_trace
@@ -108,30 +110,48 @@ class H3Session:
             configure_auxiliary(auxiliary_math_policy)
             from .modulation_bridge import configure as configure_modulation
             configure_modulation(modulation_policy)
+            if vae_math_policy not in ('restored','ninetoothed-video-encoder'):
+                raise ValueError(f'Unknown VAE math policy: {vae_math_policy}')
             modules=None
+            operations=None
             if trace_attention:
                 start_trace()
                 from .module_trace import ModuleTrace
                 modules=ModuleTrace(dict(video_vae=self.pipe.vae,audio_vae=self.pipe.audio_vae))
+                from .operator_trace import OperatorTrace
+                operations=OperatorTrace()
             prepared=time.perf_counter()
+            vae_adapter=None
             try:
-                report = self._generate(request, validate_media=validate_media,
-                                        attention_policy=attention_policy)
+                if vae_math_policy=='ninetoothed-video-encoder':
+                    from .video_encoder_convolutions import VideoEncoderConvolutions
+                    vae_adapter=VideoEncoderConvolutions(self.pipe.vae.encoder,self.pipe.vae.quant_conv,
+                                                        full_math=True,prune_causal_zeros=True)
+                with (operations if operations is not None else nullcontext()):
+                    report = self._generate(request, validate_media=validate_media,
+                                            attention_policy=attention_policy,
+                                            profile_transformer_path=profile_transformer_path)
             finally:
+                if vae_adapter is not None:
+                    vae_adapter.close()
                 trace = finish_trace() if trace_attention else []
                 if modules is not None:
                     modules.close()
             if trace_attention:
                 report['attention_shape_trace'] = trace
                 report['vae_module_trace'] = modules.report()
+                report['python_operator_trace'] = operations.report()
             report['auxiliary_math_policy'] = auxiliary_math_policy
             report['modulation_policy'] = modulation_policy
+            report['vae_math_policy']=vae_math_policy
+            if vae_adapter is not None:
+                report['vae_adapter_calls']=dict(vae_adapter.calls)
             report['queue_seconds'] += locked-received
             report['policy_prepare_seconds'] = prepared-locked
             report['wall_seconds'] = time.perf_counter()-received
             return report
 
-    def _generate(self, request, *, validate_media, attention_policy):
+    def _generate(self, request, *, validate_media, attention_policy,profile_transformer_path):
         received = time.perf_counter()
         with self._lock:
             if self._closed:
@@ -157,10 +177,16 @@ class H3Session:
             profiler = self.entry.install_component_profilers(
                 timings, text_encoder=self.text_encoder, transformer=self.transformer,
                 vae=self.pipe.vae, audio_vae=self.pipe.audio_vae)
+            kernel_profiler=None
             try:
+                if profile_transformer_path is not None:
+                    from .kernel_profile import FirstForwardProfile
+                    kernel_profiler=FirstForwardProfile(self.transformer,self.gpus,profile_transformer_path)
                 with self._torch.inference_mode(), timings.measure('generation.pipeline_total', synchronize=True):
                     result = self.pipe(**kwargs)
             finally:
+                if kernel_profiler is not None:
+                    kernel_profiler.close()
                 profiler.close()
             destination = Path(args.output)
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -181,6 +207,10 @@ class H3Session:
                           timings_seconds={name:sum(samples) for name,samples in timings.values.items()},
                           model_weights_resident=True, weights_reused=self._request_count > 0,
                           generated_results_reused=False)
+            if kernel_profiler is not None:
+                report['transformer_kernel_profile']=dict(
+                    directory=str(Path(profile_transformer_path).resolve()),
+                    captured=kernel_profiler.captured,performance_claim=False)
             report['requested_dimensions'] = dict(height=args.height, width=args.width)
             report['input_image_sha256'] = input_hashes
             report['configuration'].update(height=height, width=width, fps=self.entry.FPS,
