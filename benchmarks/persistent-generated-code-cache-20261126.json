@@ -1,0 +1,285 @@
+{
+  "completed": true,
+  "job": "1232757",
+  "source_directory": "outputs/persistent_audio_cache/1232757",
+  "default_inference_changed": false,
+  "validation_wall_seconds": {
+    "first": 620.6609694880026,
+    "second": 61.81168034300208,
+    "control": 235.71545828299713
+  },
+  "total_validation_speedup": 3.813445241659464,
+  "second_process_jitter": 500,
+  "second_process_factory_hits": 121,
+  "generated_sources_and_backend_keys_match_control": 125,
+  "audio_reports": {
+    "first": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            32,
+            2
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            1600
+          ],
+          "relative_l2_error": 1.3094158930471167e-06,
+          "max_abs_error": 7.078051567077637e-07,
+          "candidate_including_jit_seconds": 529.9994273689954,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 559,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        },
+        {
+          "shape": [
+            2,
+            32,
+            7
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            5600
+          ],
+          "relative_l2_error": 1.859206577137229e-06,
+          "max_abs_error": 2.3543834686279297e-06,
+          "candidate_including_jit_seconds": 37.33364891500969,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 455,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/conv3d_kernel.py": "87dede201593c3ce2593b7489555c4cf821baa1756beb15eed92e8103bdb6d07"
+      },
+      "scope": "Real FP32 audio decoder weights; short component inputs",
+      "full_generation_verified": false,
+      "performance_claim": false
+    },
+    "second": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            32,
+            2
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            1600
+          ],
+          "relative_l2_error": 1.276075067835336e-06,
+          "max_abs_error": 6.854534149169922e-07,
+          "candidate_including_jit_seconds": 22.354007802990964,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 559,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        },
+        {
+          "shape": [
+            2,
+            32,
+            7
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            5600
+          ],
+          "relative_l2_error": 1.8115940747520654e-06,
+          "max_abs_error": 1.7285346984863281e-06,
+          "candidate_including_jit_seconds": 0.7431888230057666,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 455,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/conv3d_kernel.py": "87dede201593c3ce2593b7489555c4cf821baa1756beb15eed92e8103bdb6d07"
+      },
+      "scope": "Real FP32 audio decoder weights; short component inputs",
+      "full_generation_verified": false,
+      "performance_claim": false
+    },
+    "control": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            32,
+            2
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            1600
+          ],
+          "relative_l2_error": 1.3342884130906896e-06,
+          "max_abs_error": 7.450580596923828e-07,
+          "candidate_including_jit_seconds": 200.41223416500725,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 559,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        },
+        {
+          "shape": [
+            2,
+            32,
+            7
+          ],
+          "waveform_shape": [
+            2,
+            1,
+            5600
+          ],
+          "relative_l2_error": 1.8608485561344423e-06,
+          "max_abs_error": 2.6226043701171875e-06,
+          "candidate_including_jit_seconds": 0.7709093309968011,
+          "candidate_operator_calls": {
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.empty.memory_format": 659,
+            "aten.as_strided.default": 455,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.reshape.default": 135,
+            "aten.view.default": 270,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127
+          },
+          "adapter_calls": {
+            "conv1d": 129,
+            "weight_norm": 135,
+            "conv_transpose1d": 7,
+            "alias_free_upsample": 127,
+            "snake_beta": 127,
+            "lowpass": 127,
+            "residual_add": 63,
+            "kernel_average": 7,
+            "output_clamp": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/conv3d_kernel.py": "87dede201593c3ce2593b7489555c4cf821baa1756beb15eed92e8103bdb6d07"
+      },
+      "scope": "Real FP32 audio decoder weights; short component inputs",
+      "full_generation_verified": false,
+      "performance_claim": false
+    }
+  },
+  "limitations": "Component validation with real FP32 decoder weights and short inputs. First vs second combines backend cache warming and frontend persistence. Second vs control shares warm backend cache. No full-model generation or steady video speedup claimed."
+}

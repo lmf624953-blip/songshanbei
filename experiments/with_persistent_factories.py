@@ -5,16 +5,22 @@ from functools import cache,wraps
 import functools
 import hashlib
 import importlib
+import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import runpy
 import sys
 import time
 
-ROOT=Path(__file__).resolve().parents[1]
+IMPLEMENTATION_ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(os.environ.get('H3_PROJECT_ROOT',str(IMPLEMENTATION_ROOT))).resolve()
 sys.path.insert(0,str(ROOT))
-from experiments.factory_artifact_cache import FactoryArtifacts
+spec=importlib.util.spec_from_file_location('_h3_factory_artifact_cache',IMPLEMENTATION_ROOT/'experiments/factory_artifact_cache.py')
+helper=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helper)
+FactoryArtifacts=helper.FactoryArtifacts
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--report',type=Path,required=True)
@@ -53,6 +59,9 @@ try:
     runpy.run_path(str(args.script),run_name='__main__')
 except SystemExit as exc:
     code=exc.code or 0
+except BaseException:
+    code=1
+    raise
 finally:
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(dict(wall_seconds=time.perf_counter()-started,exit_code=code,

@@ -19,7 +19,7 @@ def recipe_value(value):
         return ['float',value.hex()]
     if type(value) in (tuple,list):return [type(value).__name__,[recipe_value(x) for x in value]]
     if type(value) is dict and all(type(k) is str for k in value):
-        return ['dict',[[k,recipe_value(v)] for k,v in sorted(value.items())]]
+        return ['dict',[[k,recipe_value(v)] for k,v in value.items()]]
     if isinstance(value,Enum):return ['enum',type(value).__module__,type(value).__qualname__,recipe_value(value.value)]
     import torch
     if isinstance(value,torch.dtype):return ['torch.dtype',str(value)]

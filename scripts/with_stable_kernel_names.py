@@ -59,6 +59,9 @@ try:
     runpy.run_path(str(args.script),run_name='__main__')
 except SystemExit as exc:
     code=exc.code or 0
+except BaseException:
+    code=1
+    raise
 finally:
     report=dict(wall_seconds=time.perf_counter()-started,exit_code=code,ninetoothed_source=nt.__file__,
         jitter=args.jitter,factories=prefixes,compilations=records,default_inference_changed=False)

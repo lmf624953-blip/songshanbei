@@ -1,0 +1,694 @@
+{
+  "completed": true,
+  "performance_claim": false,
+  "results": [
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 64,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.50572204589844,
+      "timing_samples_ms": [
+        138.52493286132812,
+        138.42013549804688,
+        138.4554901123047,
+        138.43759155273438,
+        138.5503692626953,
+        138.51612854003906,
+        138.50572204589844
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 256,
+          "spills": 4,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 1
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 206.794189453125,
+      "timing_samples_ms": [
+        206.83021545410156,
+        206.95021057128906,
+        206.7314910888672,
+        206.83660888671875,
+        206.794189453125,
+        206.7613983154297,
+        206.78395080566406
+      ],
+      "sampled_relative_l2_error": 0.002463684417307377,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 129,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 191.89132690429688,
+      "timing_samples_ms": [
+        191.89132690429688,
+        191.8639678955078,
+        191.90013122558594,
+        191.837890625,
+        191.8370819091797,
+        191.9791717529297,
+        191.90972900390625
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 128,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 4
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 217.77964782714844,
+      "timing_samples_ms": [
+        217.78717041015625,
+        217.77964782714844,
+        217.7692413330078,
+        217.77069091796875,
+        217.8094024658203,
+        217.77020263671875,
+        217.7879638671875
+      ],
+      "sampled_relative_l2_error": 0.002461404539644718,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 124,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 173.02012634277344,
+      "timing_samples_ms": [
+        160.5740509033203,
+        183.96588134765625,
+        183.27996826171875,
+        173.02012634277344,
+        176.8073272705078,
+        131.91934204101562,
+        151.75852966308594
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 178,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 359.4594421386719,
+      "timing_samples_ms": [
+        359.0732116699219,
+        359.3525695800781,
+        359.7413635253906,
+        359.4617004394531,
+        359.4594421386719,
+        359.6349792480469,
+        359.3060302734375
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 112,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 278.7906799316406,
+      "timing_samples_ms": [
+        278.7982177734375,
+        278.7278137207031,
+        278.7703552246094,
+        278.8065185546875,
+        278.77337646484375,
+        278.8094177246094,
+        278.7906799316406
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 154,
+          "spills": 0,
+          "shared_bytes": 26624
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 402.8948059082031,
+      "timing_samples_ms": [
+        402.9096984863281,
+        402.8965759277344,
+        402.8948059082031,
+        402.8935241699219,
+        402.9004211425781,
+        402.89337158203125,
+        402.8852233886719
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 164,
+          "spills": 0,
+          "shared_bytes": 51200
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 191.92860412597656,
+      "timing_samples_ms": [
+        191.9862060546875,
+        191.861572265625,
+        191.9482879638672,
+        191.92860412597656,
+        191.94140625,
+        191.8802947998047,
+        191.90940856933594
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 128,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 32
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 2442.382568359375,
+      "timing_samples_ms": [
+        2441.81787109375,
+        2443.63720703125,
+        2442.196044921875,
+        2442.099609375,
+        2442.5791015625,
+        2442.382568359375,
+        2442.624267578125
+      ],
+      "sampled_relative_l2_error": 0.0024678921326994896,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 256,
+          "spills": 85,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 148.3979034423828,
+      "timing_samples_ms": [
+        148.3979034423828,
+        182.39820861816406,
+        167.5646209716797,
+        185.53453063964844,
+        147.83534240722656,
+        129.5738983154297,
+        129.87310791015625
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 178,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 278.7798156738281,
+      "timing_samples_ms": [
+        278.7988586425781,
+        278.83453369140625,
+        278.78973388671875,
+        278.7559814453125,
+        278.7798156738281,
+        278.7348327636719,
+        278.75469970703125
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 154,
+          "spills": 0,
+          "shared_bytes": 26624
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 191.90492248535156,
+      "timing_samples_ms": [
+        191.90492248535156,
+        191.85708618164062,
+        191.90077209472656,
+        191.9439697265625,
+        191.93580627441406,
+        191.85069274902344,
+        191.90988159179688
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 128,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 16,
+        "block_n": 32,
+        "num_warps": 4,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 297.86444091796875,
+      "timing_samples_ms": [
+        297.8585205078125,
+        297.86444091796875,
+        297.8658752441406,
+        297.8851013183594,
+        297.87628173828125,
+        297.8282775878906,
+        297.8519592285156
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 113,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 16,
+        "block_n": 32,
+        "num_warps": 2,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 276.1575622558594,
+      "timing_samples_ms": [
+        275.7855529785156,
+        276.6611022949219,
+        276.6001281738281,
+        276.1575622558594,
+        276.5735778808594,
+        275.1673278808594,
+        275.6617431640625
+      ],
+      "sampled_relative_l2_error": 0.0024606105871498585,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 132,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 32,
+        "block_n": 16,
+        "num_warps": 4,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 236.1746826171875,
+      "timing_samples_ms": [
+        236.13388061523438,
+        236.19020080566406,
+        236.1513214111328,
+        236.1908416748047,
+        236.15228271484375,
+        236.18397521972656,
+        236.1746826171875
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 111,
+          "spills": 0,
+          "shared_bytes": 8192
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "num_warps": 4,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 144.5980682373047,
+      "timing_samples_ms": [
+        144.6519775390625,
+        144.7753448486328,
+        144.38877868652344,
+        144.48110961914062,
+        144.9900665283203,
+        144.5980682373047,
+        144.5785369873047
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 130,
+          "spills": 0,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 64,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.39501953125,
+      "timing_samples_ms": [
+        138.46926879882812,
+        138.39166259765625,
+        138.39166259765625,
+        138.3929443359375,
+        138.42990112304688,
+        138.39501953125,
+        138.45838928222656
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 256,
+          "spills": 4,
+          "shared_bytes": 16384
+        }
+      ]
+    }
+  ],
+  "source_report": "outputs/small_attention_tiles/1234536/check.json",
+  "promoted": false,
+  "conclusion": "All tested smaller tiles were slower than the 64x64 kpack2 control. Smaller shared-memory/register use alone did not improve latency."
+}

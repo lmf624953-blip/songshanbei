@@ -1,0 +1,219 @@
+{
+  "completed": true,
+  "performance_claim": false,
+  "inference_registered": false,
+  "purpose": "Diagnostic transfer + complete-KV attention latency",
+  "results": [
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.4716033935547,
+      "timing_samples_ms": [
+        138.47511291503906,
+        138.52151489257812,
+        138.43800354003906,
+        138.47128295898438,
+        138.4716033935547,
+        138.5208740234375,
+        138.47256469726562,
+        138.4458465576172,
+        138.44728088378906
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "restored_layout"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 139.56199645996094,
+      "timing_samples_ms": [
+        138.96728515625,
+        139.57415771484375,
+        139.52439880371094,
+        139.60952758789062,
+        139.56199645996094,
+        139.62344360351562,
+        139.63975524902344,
+        139.5184783935547,
+        139.49832153320312
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "copy_kv"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 139.89527893066406,
+      "timing_samples_ms": [
+        139.94375610351562,
+        139.89527893066406,
+        139.9216766357422,
+        139.8589630126953,
+        139.9098358154297,
+        140.22952270507812,
+        138.9880828857422,
+        139.00360107421875,
+        138.9647216796875
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "copy_qkv"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.419921875,
+      "timing_samples_ms": [
+        138.4604034423828,
+        138.50648498535156,
+        138.41319274902344,
+        138.39927673339844,
+        138.49111938476562,
+        138.47767639160156,
+        138.419921875,
+        138.4191131591797,
+        138.38360595703125
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "restored_layout_repeat"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        14,
+        14,
+        128,
+        false
+      ],
+      "milliseconds": 275.8881530761719,
+      "timing_samples_ms": [
+        276.09088134765625,
+        276.0492858886719,
+        275.7177734375,
+        275.8881530761719,
+        275.7857666015625,
+        275.95184326171875,
+        275.60736083984375,
+        275.70208740234375,
+        275.90399169921875
+      ],
+      "sampled_relative_l2_error": 0.002486267127096653,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "restored_layout"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        14,
+        14,
+        128,
+        false
+      ],
+      "milliseconds": 276.2955322265625,
+      "timing_samples_ms": [
+        275.51617431640625,
+        276.00030517578125,
+        276.42352294921875,
+        276.3502502441406,
+        276.4984130859375,
+        276.2955322265625,
+        276.3721618652344,
+        276.26336669921875,
+        276.2435302734375
+      ],
+      "sampled_relative_l2_error": 0.002486267127096653,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "copy_kv"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        14,
+        14,
+        128,
+        false
+      ],
+      "milliseconds": 275.87872314453125,
+      "timing_samples_ms": [
+        277.3140869140625,
+        276.02545166015625,
+        275.91009521484375,
+        275.8654479980469,
+        275.87664794921875,
+        275.87872314453125,
+        275.94305419921875,
+        275.8088073730469,
+        275.8700866699219
+      ],
+      "sampled_relative_l2_error": 0.002486267127096653,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "copy_qkv"
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        14,
+        14,
+        128,
+        false
+      ],
+      "milliseconds": 275.89520263671875,
+      "timing_samples_ms": [
+        275.78192138671875,
+        275.89520263671875,
+        275.89105224609375,
+        275.8062438964844,
+        275.91473388671875,
+        276.0036926269531,
+        276.0678405761719,
+        275.94256591796875,
+        275.7710266113281
+      ],
+      "sampled_relative_l2_error": 0.002486267127096653,
+      "sampled_max_abs_error": 0.0001220703125,
+      "variant": "restored_layout_repeat"
+    }
+  ],
+  "source_report": "outputs/attention_layouts/1234839/check.json",
+  "promoted": false,
+  "conclusion": "Including copies, contiguous KV/QKV layout did not improve main-shape latency for either 7 or 14 heads; keep existing views. Diagnostic transfer used Torch only in this experiment, never in inference."
+}

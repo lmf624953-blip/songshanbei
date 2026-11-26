@@ -1,0 +1,286 @@
+{
+  "completed": true,
+  "performance_claim": false,
+  "inference_registered": false,
+  "results": [
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 64,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.43006896972656,
+      "timing_samples_ms": [
+        138.4235076904297,
+        138.50286865234375,
+        138.45262145996094,
+        138.423828125,
+        138.56590270996094,
+        138.4606170654297,
+        138.4004669189453,
+        138.41455078125,
+        138.43006896972656
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 256,
+          "spills": 4,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 144.7324676513672,
+      "timing_samples_ms": [
+        144.86415100097656,
+        144.3479766845703,
+        144.57662963867188,
+        144.6239776611328,
+        144.8190460205078,
+        144.7324676513672,
+        144.89166259765625,
+        144.46542358398438,
+        144.9027099609375
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 130,
+          "spills": 0,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16,
+        "waves_per_eu": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 146.6617431640625,
+      "timing_samples_ms": [
+        146.49981689453125,
+        146.64141845703125,
+        146.66159057617188,
+        146.6617431640625,
+        146.8127899169922,
+        146.5721435546875,
+        146.77581787109375,
+        146.95101928710938,
+        146.78797912597656
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 128,
+          "spills": 3,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16,
+        "waves_per_eu": 3
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 706.2440795898438,
+      "timing_samples_ms": [
+        706.4957885742188,
+        706.80712890625,
+        707.41796875,
+        704.461181640625,
+        705.3733520507812,
+        706.2440795898438,
+        705.5147094726562,
+        706.3148193359375,
+        705.0947875976562
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 84,
+          "spills": 48,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16,
+        "waves_per_eu": 4
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 1146.4215087890625,
+      "timing_samples_ms": [
+        1145.8372802734375,
+        1146.0018310546875,
+        1146.4215087890625,
+        1146.7105712890625,
+        1147.552978515625,
+        1146.6075439453125,
+        1146.6895751953125,
+        1146.01953125,
+        1145.7529296875
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 64,
+          "spills": 67,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 16,
+        "kpack": 2,
+        "matrix_instr_nonkdim": 16,
+        "waves_per_eu": 2,
+        "schedule_hint": "attention"
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 146.7964630126953,
+      "timing_samples_ms": [
+        146.6068572998047,
+        146.89501953125,
+        146.7964630126953,
+        146.7983856201172,
+        146.49998474121094,
+        146.41517639160156,
+        146.57518005371094,
+        147.03518676757812,
+        147.54942321777344
+      ],
+      "sampled_relative_l2_error": 0.002471247222274542,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 128,
+          "spills": 3,
+          "shared_bytes": 16384
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "block_m": 64,
+        "block_n": 64,
+        "kpack": 2
+      },
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.44046020507812,
+      "timing_samples_ms": [
+        138.4444580078125,
+        138.47181701660156,
+        138.44046020507812,
+        138.31118774414062,
+        138.3980712890625,
+        138.51229858398438,
+        138.4215850830078,
+        138.42974853515625,
+        138.47134399414062
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125,
+      "resources": [
+        {
+          "registers": 256,
+          "spills": 4,
+          "shared_bytes": 16384
+        }
+      ]
+    }
+  ],
+  "source_report": "outputs/attention_register_caps/1235054/check.json",
+  "promoted": false,
+  "conclusion": "Capping the 64x16 tile to 128 registers introduced spills and did not beat the 64x64 kpack2 control. More aggressive occupancy hints were much slower."
+}
