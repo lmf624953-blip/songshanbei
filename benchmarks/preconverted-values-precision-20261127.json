@@ -289,5 +289,21 @@
     "candidate_ms": 142.27630615234375,
     "latency_change_percent": 2.764162912843404,
     "relative_l2_error_reduction": 2.7423653213270405
-  }
+  },
+  "full_quality_attempts": [
+    {
+      "job": "1239533",
+      "completed": false,
+      "baseline_requests_completed": 1,
+      "candidate_requests_completed": 0,
+      "reason": "Rank 3 FileNotFoundError in Triton CompiledKernel metadata read on first actual TP4 reduce binding; cancelled to stop stalled peer collectives",
+      "cause_confirmed": false
+    },
+    {
+      "job": "1241743",
+      "completed": false,
+      "status": "Queued/running retry with sequential actual 14-head packed-V prewarm and cache-path diagnostics"
+    }
+  ],
+  "full_video_quality_improvement_verified": false
 }

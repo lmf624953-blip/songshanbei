@@ -33,7 +33,7 @@ def main():
     from songshan_h3 import attention_policy
     from songshan_h3.attention_bridge import install
     from songshan_h3.session import H3Session
-    from preconverted_attention_values import kernels,launch
+    from preconverted_attention_values import kernels,launch,statistics
     from compare_outputs import compare
     import torch
     original=attention_policy.configure
@@ -52,6 +52,33 @@ def main():
         from check_attention_bridge import check_main_candidate
         configure(label)
         report['preflight']={str(device):check_main_candidate(device) for device in devices}
+        # The TP4 model uses 14 heads with packed V and a two-element final flag
+        # vector. Warm this exact binding on each device before native workers
+        # can compile it simultaneously. Keep all keys and generated math intact.
+        import infinicore as ic
+        from check_attention_bridge import math_attention_reference
+        for device in devices:
+            torch.cuda.set_device(device);ic.set_device(ic.device('cuda',device))
+            q,k=(torch.randn(1,40653,14,128,device=f'cuda:{device}',dtype=torch.bfloat16) for _ in range(2))
+            packed=torch.randn(1,40653,42,128,device=q.device,dtype=q.dtype)
+            v=packed[:,:,28:42,:]
+            output=torch.empty_like(q)
+            def wrap(tensor):
+                return ic.strided_from_blob(tensor.data_ptr(),list(tensor.shape),list(tensor.stride()),
+                    dtype=ic.bfloat16,device=ic.device('cuda',device))
+            ic.mha(*(wrap(t) for t in (q,k,v)),scale=128**-.5,is_causal=False,out=wrap(output))
+            ic.sync_device()
+            rows=torch.linspace(0,40652,17,device=q.device).long()
+            expected=math_attention_reference(q.index_select(1,rows).permute(0,2,1,3),
+                k.permute(0,2,1,3),v.permute(0,2,1,3)).permute(0,2,1,3)
+            actual=output.index_select(1,rows)
+            torch.testing.assert_close(actual,expected,rtol=.04,atol=.03)
+            report['preflight'][str(device)].append(dict(kind='actual_tp4_packed_v_binding',heads=14,
+                sequence=40653,relative_l2_error=float(torch.linalg.vector_norm(actual.float()-expected.float()) /
+                    torch.linalg.vector_norm(expected.float()).clamp_min(1e-12))))
+            del q,k,v,packed,output,actual,expected,rows
+            torch.cuda.empty_cache()
+        report['prewarm_statistics']=statistics()
         save('loading_weights')
         with H3Session(args.model_path,devices) as session:
             report.update(runtime_identity=session.runtime_identity,model_startup_seconds=session.startup_seconds)
@@ -68,6 +95,7 @@ def main():
                 assert attention_policy.current()==policy
                 assert result['vae_adapter_calls']['pipeline']['video_decode_streaming']==1
                 report['requests'].append(result)
+                report['preconverted_statistics']=statistics()
                 save('request_completed')
         requests=report['requests']
         report['comparisons']={name:compare(requests[a]['output'],requests[b]['output'],

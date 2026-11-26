@@ -5,6 +5,11 @@ original BF16 path if any V value exceeds FP16 range. CPU code only reads the
 small reduced flag vector to choose a kernel; it performs no floating math.
 """
 from functools import cache
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import time
 import ninetoothed as nt
 import ninetoothed.language as ntl
 
@@ -60,7 +65,16 @@ def prepare_values(value):
     return half,reduced
 
 
-def launch(query,key,value,is_causal,scale,output):
+_routes=Counter()
+_signatures=Counter()
+
+
+def statistics():
+    return dict(routes=dict(_routes),signatures=[dict(device=key[0],shapes=key[1],strides=key[2],
+        dtype=key[3],calls=count) for key,count in _signatures.items()])
+
+
+def _launch_impl(query,key,value,is_causal,scale,output):
     import torch
     from songshan_h3.attention_variants import make_variant
     if (query.shape[-1]!=128 or value.dtype not in (torch.bfloat16,torch.float16) or key.dtype!=query.dtype
@@ -69,9 +83,44 @@ def launch(query,key,value,is_causal,scale,output):
             or not query.is_cuda or any(t.device!=query.device for t in (key,value,output))):
         raise ValueError('Preconverted attention experiment requires equal-head 128-wide tensors')
     with torch.cuda.device(query.device):
+        signature=(query.device.index,tuple(tuple(t.shape) for t in (query,key,value,output)),
+                   tuple(tuple(t.stride()) for t in (query,key,value,output)),str(query.dtype))
+        _signatures[signature]+=1
         if value.dtype==torch.float16:
+            _routes['original_fp16']+=1
             return make_variant(128,score_scaling=True,kpack=2)(query,key,value,is_causal,scale,output)
         half,flags=prepare_values(value)
         unsafe=any(flags.cpu().tolist())
+        _routes['original_bf16_range']+=int(unsafe)
+        _routes['fp16_probability']+=int(not unsafe)
         make_variant(128,score_scaling=True,kpack=2)(
             query,key,value if unsafe else half,is_causal,scale,output)
+
+
+def launch(query,key,value,is_causal,scale,output):
+    try:return _launch_impl(query,key,value,is_causal,scale,output)
+    except OSError as error:
+        directory=Path(os.environ.get('H3_VALUE_CACHE_DIAGNOSTICS','artifacts/preconverted-cache-errors'))
+        directory.mkdir(parents=True,exist_ok=True)
+        frames=[]
+        cursor=error.__traceback__
+        while cursor is not None:
+            frame=cursor.tb_frame;local=frame.f_locals
+            record=dict(file=frame.f_code.co_filename,function=frame.f_code.co_name,line=cursor.tb_lineno)
+            manager=local.get('fn_cache_manager')
+            if manager is not None:
+                record['cache_manager']=type(manager).__module__+'.'+type(manager).__qualname__
+                record['cache_dir']=getattr(manager,'cache_dir',None)
+            group=local.get('metadata_group')
+            if isinstance(group,dict):record['metadata_group']={str(k):str(v) for k,v in group.items()}
+            metadata=local.get('metadata_path')
+            if metadata is not None:
+                path=Path(metadata);record['metadata_path']=str(path)
+                record['metadata_exists']=path.exists()
+                record['directory_files']=[p.name for p in path.parent.iterdir()][:30] if path.parent.exists() else []
+            frames.append(record);cursor=cursor.tb_next
+        path=directory/f'cache-error-{os.getpid()}-{query.device.index}-{time.time_ns()}.json'
+        path.write_text(json.dumps(dict(error=repr(error),filename=error.filename,frames=frames,
+            statistics=statistics()),indent=2)+'\n')
+        print('Preconverted cache error diagnostic:',path,flush=True)
+        raise
