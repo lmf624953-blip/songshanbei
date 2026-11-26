@@ -150,3 +150,10 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 `--vae-math-policy=ninetoothed-fl2va-vae-streaming` 同时开启优化解码、九齿视觉缩放和时间块输出搬运。
 它在 GPU 完成所有神经网络计算、混合和像素变换，再同步搬到 CPU；没有缓存输出或减少生成工作。
 真实 VAE 组件峰值约节省 1.43 GiB，完整系统回归仍待完成。证据见上述组件报告。
+
+跨进程编译命名可通过 `scripts/with_stable_kernel_names.py` 显式启用，需使用包含可选命名补丁的九齿运行时。
+它复用已验证实验的相同代码，只缓存编译工厂的形状/配置及生成代码；未缓存模型激活或视频结果。
+完整模型中的冷启动收益尚待验证。
+`prepare_metadata_cache_experiment.py` 的 `--compact-metadata-json` 选项重放紧凑调试信息补丁；
+`--cache-index-parsing` 仍为实验选项。三组设备源码及调试信息等价性、43 项上游回归和设备组合检查通过，
+证据见 `benchmarks/compiler-metadata-validation-20261126.json`。

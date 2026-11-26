@@ -34,4 +34,3 @@ def summarize_memory(path, requests):
     return dict(sample_interval_seconds=statistics.median(intervals) if intervals else None,
                 transient_peaks_may_be_missed=True,
                 source='rocm-smi driver usage; includes native InfiniCore allocations',requests=results)
-

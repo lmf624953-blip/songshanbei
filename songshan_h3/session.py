@@ -177,6 +177,9 @@ class H3Session:
             started_unix = time.time()
             args = request_arguments(self.model_path, self.gpus, request)
             self.entry.validate_args(args)
+            from diffusers.modular_pipelines.minimax_h3.modular_pipeline import align_num_frames
+            resolved_frames=align_num_frames(args.num_frames,self.pipe.vae_frames_per_chunk,
+                                            self.pipe.vae_latents_per_chunk)
             input_hashes={name:hashlib.sha256(Path(getattr(args,name)).read_bytes()).hexdigest()
                           for name in ('first_frame','last_frame') if getattr(args,name) is not None}
             timings = self.entry.TimingReport(self.gpus)
@@ -230,12 +233,13 @@ class H3Session:
                     directory=str(Path(profile_transformer_path).resolve()),
                     captured=kernel_profiler.captured,performance_claim=False)
             report['requested_dimensions'] = dict(height=args.height, width=args.width)
+            report['requested_num_frames']=args.num_frames
             report['input_image_sha256'] = input_hashes
-            report['configuration'].update(height=height, width=width, fps=self.entry.FPS,
+            report['configuration'].update(height=height, width=width, num_frames=resolved_frames,fps=self.entry.FPS,
                                            gpus=list(self.gpus))
             if validate_media:
                 from .output_validation import validate_generated_media
-                configuration = dict(num_frames=args.num_frames, fps=self.entry.FPS,
+                configuration = dict(num_frames=resolved_frames, fps=self.entry.FPS,
                                      width=width, height=height)
                 report.update(validate_generated_media(destination, configuration))
                 if not report['video_specs_passed']:

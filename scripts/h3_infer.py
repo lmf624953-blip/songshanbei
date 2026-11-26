@@ -78,7 +78,8 @@ def main():
     report_path.parent.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     report = dict(requests=[], completed=False, generation_work_reduced=False,
-                  generated_results_reused=False, input_requests=cases)
+                  generated_results_reused=False, input_requests=cases,phase='loading_weights')
+    report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     try:
         with H3Session(args.model_path, gpus) as session:
             report['runtime_identity']=session.runtime_identity
@@ -87,6 +88,8 @@ def main():
             report['model_startup_timings_seconds'] = {
                 name:sum(samples) for name,samples in session.startup_timings.values.items()}
             for case in cases:
+                report.update(phase='generating',active_request_index=len(report['requests']))
+                report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
                 result = session.generate(case,attention_policy=args.attention_policy,
                                           auxiliary_math_policy=args.auxiliary_math_policy,
                                           modulation_policy=args.modulation_policy,
@@ -113,6 +116,7 @@ def main():
                 else:
                     seen[fingerprint]=index
         report['completed'] = True
+        report['phase']='completed'
         return 0
     except Exception:
         report['error'] = traceback.format_exc()

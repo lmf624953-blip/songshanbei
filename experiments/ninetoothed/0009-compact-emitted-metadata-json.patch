@@ -1,0 +1,11 @@
+--- a/src/ninetoothed/backends/emitters/ssa.py
++++ b/src/ninetoothed/backends/emitters/ssa.py
+@@ -179,7 +179,7 @@
+         sources={
+             f"{kernel.kernel_name}.{target.suffix}": source,
+             f"{kernel.kernel_name}.{backend.value}.json": json.dumps(
+-                ir_to_dict(metadata), indent=2
++                ir_to_dict(metadata), separators=(",", ":")
+             ),
+         },
+         entrypoint=target.entrypoint(kernel.kernel_name),
