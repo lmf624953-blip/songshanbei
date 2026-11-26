@@ -1,0 +1,293 @@
+{
+  "completed": true,
+  "registered_in_inference": false,
+  "results": [
+    {
+      "label": "baseline",
+      "passed": true,
+      "shape": [
+        2,
+        13,
+        17,
+        4,
+        4,
+        128,
+        false
+      ],
+      "milliseconds": 0.13471999764442444,
+      "timing_samples_ms": [
+        0.1473580002784729,
+        0.18000000715255737,
+        0.14319999516010284,
+        0.13424000144004822,
+        0.13631999492645264,
+        0.13232000172138214,
+        0.12624000012874603,
+        0.13471999764442444,
+        0.11999999731779099
+      ],
+      "sampled_relative_l2_error": 0.002033754950389266,
+      "sampled_max_abs_error": 0.00390625
+    },
+    {
+      "label": "safe_preconverted_values",
+      "passed": true,
+      "shape": [
+        2,
+        13,
+        17,
+        4,
+        4,
+        128,
+        false
+      ],
+      "milliseconds": 1.5979199409484863,
+      "timing_samples_ms": [
+        1.6377580165863037,
+        1.5979199409484863,
+        1.5803200006484985,
+        1.6123199462890625,
+        1.5862400531768799,
+        1.599679946899414,
+        1.744480013847351,
+        1.556799054145813,
+        1.5595200061798096
+      ],
+      "sampled_relative_l2_error": 0.0007451088167726994,
+      "sampled_max_abs_error": 0.0078125
+    },
+    {
+      "label": "baseline_after",
+      "passed": true,
+      "shape": [
+        2,
+        13,
+        17,
+        4,
+        4,
+        128,
+        false
+      ],
+      "milliseconds": 0.12144000083208084,
+      "timing_samples_ms": [
+        0.12639999389648438,
+        0.1236800029873848,
+        0.12336000055074692,
+        0.12095999717712402,
+        0.11935999989509583,
+        0.11935999989509583,
+        0.12144000083208084,
+        0.12144000083208084,
+        0.11583899706602097
+      ],
+      "sampled_relative_l2_error": 0.002033754950389266,
+      "sampled_max_abs_error": 0.00390625
+    },
+    {
+      "label": "baseline",
+      "passed": true,
+      "shape": [
+        1,
+        127,
+        129,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 0.12495999783277512,
+      "timing_samples_ms": [
+        0.13951799273490906,
+        0.13631999492645264,
+        0.13407999277114868,
+        0.12415999919176102,
+        0.1244800016283989,
+        0.13600000739097595,
+        0.1236800029873848,
+        0.12495999783277512,
+        0.12399999797344208
+      ],
+      "sampled_relative_l2_error": 0.0022012791596353054,
+      "sampled_max_abs_error": 0.001953125
+    },
+    {
+      "label": "safe_preconverted_values",
+      "passed": true,
+      "shape": [
+        1,
+        127,
+        129,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 1.5782389640808105,
+      "timing_samples_ms": [
+        1.5900779962539673,
+        1.9028799533843994,
+        1.5969599485397339,
+        1.567520022392273,
+        1.5635199546813965,
+        1.5667200088500977,
+        1.5782389640808105,
+        1.5769599676132202,
+        1.7617599964141846
+      ],
+      "sampled_relative_l2_error": 0.0007396845612674952,
+      "sampled_max_abs_error": 0.001953125
+    },
+    {
+      "label": "baseline_after",
+      "passed": true,
+      "shape": [
+        1,
+        127,
+        129,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 0.13344000279903412,
+      "timing_samples_ms": [
+        0.13583999872207642,
+        0.133760005235672,
+        0.13600000739097595,
+        0.13728000223636627,
+        0.12559999525547028,
+        0.13344000279903412,
+        0.1236800029873848,
+        0.12511999905109406,
+        0.1252799928188324
+      ],
+      "sampled_relative_l2_error": 0.0022012791596353054,
+      "sampled_max_abs_error": 0.001953125
+    },
+    {
+      "label": "baseline",
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.4591827392578,
+      "timing_samples_ms": [
+        138.45870971679688,
+        138.49166870117188,
+        138.44110107421875,
+        138.48175048828125,
+        138.5065460205078,
+        138.5151824951172,
+        138.4513397216797,
+        138.4591827392578,
+        138.428466796875
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125
+    },
+    {
+      "label": "safe_preconverted_values",
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 142.27630615234375,
+      "timing_samples_ms": [
+        143.67965698242188,
+        142.33309936523438,
+        142.25711059570312,
+        142.31903076171875,
+        142.27630615234375,
+        142.18238830566406,
+        142.3524627685547,
+        142.2366180419922,
+        142.23886108398438
+      ],
+      "sampled_relative_l2_error": 0.000900672806892544,
+      "sampled_max_abs_error": 0.0001220703125
+    },
+    {
+      "label": "baseline_after",
+      "passed": true,
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "milliseconds": 138.4394989013672,
+      "timing_samples_ms": [
+        138.4394989013672,
+        138.37342834472656,
+        138.43182373046875,
+        138.45982360839844,
+        138.4796600341797,
+        138.43357849121094,
+        138.43199157714844,
+        138.47198486328125,
+        138.46046447753906
+      ],
+      "sampled_relative_l2_error": 0.002469973871484399,
+      "sampled_max_abs_error": 0.0001220703125
+    }
+  ],
+  "overflow_cases": [
+    {
+      "unsafe_middle_tile": false,
+      "relative_l2_error": 0.0016739405691623688,
+      "flags": [
+        0
+      ]
+    },
+    {
+      "unsafe_middle_tile": true,
+      "relative_l2_error": 0.0021523721516132355,
+      "flags": [
+        1
+      ]
+    }
+  ],
+  "job": "1239570",
+  "source_report": "/public/home/zhanghengyu2/songshan/outputs/safe_preconverted_values/1239570/check.json",
+  "default_registered": false,
+  "full_quality_job": "1239533",
+  "overflow_fallback_bit_exact": true,
+  "zero_tiny_bound_inf_nan_flags_passed": true,
+  "scope": "Isolated operator experiment; includes NineToothed V conversion, two device flag reductions and flag transfer to host",
+  "source_sha256": {
+    "experiments/preconverted_attention_values.py": "930fb22eccba9f7c778204376ed5a897358535cfbfd87709d2994fb273b68667",
+    "experiments/check_safe_preconverted_values.py": "e059ca08188ef1c0d86c91838fdcbe6a35fadebbcc8b1ae4447f0e9a82e91670"
+  },
+  "failed_device_branch_jobs": [
+    "1239243",
+    "1239324",
+    "1239391"
+  ],
+  "device_branch_failure": "Initial expression failed SSA branch initialization, then combined scalar/matrix outputs failed numerical checks. Replaced by separate NineToothed passes and host integer-flag dispatch; unused prototype is not an inference policy.",
+  "limits": [
+    "No full-video quality conclusion yet",
+    "No same-resource eight-device performance conclusion",
+    "FP16 probability rounding can underflow very small probabilities; overall video quality must be measured"
+  ],
+  "main_comparison": {
+    "baseline_ms": 138.4493408203125,
+    "candidate_ms": 142.27630615234375,
+    "latency_change_percent": 2.764162912843404,
+    "relative_l2_error_reduction": 2.7423653213270405
+  }
+}
