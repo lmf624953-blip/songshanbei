@@ -24,7 +24,7 @@ model_path="$(python -c 'import json; print(json.load(open("artifacts/model-down
 prompt="$(cat samples/minimax_h3_public/prompt.txt)"
 for phase in first second; do
     export H3_KERNEL_FACTORY_REPORT="$output/$phase-factories.json"
-    python -u /public/home/zhanghengyu2/songshan/scripts/h3_cached.py fl2va \
+    python -u "$PWD/scripts/h3_cached.py" fl2va \
         --gpus=0,1,2,3 --model-path="$model_path" --text="$prompt" \
         --first-frame=samples/minimax_h3_public/first_frame.png --num-frames=124 --steps=50 \
         --height=768 --width=1344 --seed=42 --output="$output/$phase/video.mp4"

@@ -9,6 +9,6 @@
 #SBATCH --time=00:10:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/reference-math-check-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 python scripts/check_reference_math.py

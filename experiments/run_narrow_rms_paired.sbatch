@@ -10,7 +10,7 @@
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/narrow-rms-paired-tp4-%j.log
 set -eo pipefail
 project="${H3_PROJECT_ROOT:?Set the frozen full candidate project}"
-experiment=/public/home/zhanghengyu2/songshan/experiments
+experiment="$PWD/experiments"
 cd "$project"
 source scripts/activate.sh
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1

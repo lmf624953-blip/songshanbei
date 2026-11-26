@@ -20,5 +20,5 @@ output="$PWD/outputs/preconverted_quality/${SLURM_JOB_ID}"
 mkdir -p "$output"
 model_path="$(python -c 'import json; print(json.load(open("artifacts/model-download.json"))["model_path"])')"
 python -u scripts/with_stable_kernel_names.py --report="$output/factories.json" \
-    /public/home/zhanghengyu2/songshan/experiments/run_preconverted_quality.py \
+    "$PWD/experiments/run_preconverted_quality.py" \
     --model-path="$model_path" --output-dir="$output/generation" --gpus=0,1,2,3

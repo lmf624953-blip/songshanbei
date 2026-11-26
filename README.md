@@ -95,6 +95,7 @@ sbatch --export=ALL,H3_PROJECT_ROOT="$PWD" scripts/run_final_candidate.sbatch
 ```
 
 SLURM 脚本中的分区和日志路径按目标环境调整。完整验收依次运行实际优化 CLI 的三个完整请求，再以新进程执行两次完整预热及 A/B/A/B。
+历史实验启动器也支持 `H3_PROJECT_ROOT`，实验驱动从工程自身读取；不依赖旧工作区中额外的 Python 文件。
 CPU 构建成功不等于完整生成验收；以作业结束及 `outputs/final_candidate/<job_id>/validation.json` 为准。
 `experiments/run_final_entry.sbatch` 另在节点本地后端缓存上运行五个合法用例，覆盖公开规格、竖屏、方形、141 帧新提示词和重复公开规格。
 

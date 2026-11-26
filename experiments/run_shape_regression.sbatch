@@ -21,7 +21,7 @@ export TRITON_CACHE_DIR="$output/backend-cache"
 export H3_KERNEL_FACTORY_REPORT="$output/factories.json"
 model_path="$(python -c 'import json; print(json.load(open("artifacts/model-download.json"))["model_path"])')"
 python -u scripts/h3_optimized.py batch --gpus=0,1,2,3 --model-path="$model_path" \
-    --cases=/public/home/zhanghengyu2/songshan/samples/shape_regression/cases.json --output-dir="$output"
+    --cases="$PWD/samples/shape_regression/cases.json" --output-dir="$output"
 python - "$output" <<'PY'
 import hashlib
 import json

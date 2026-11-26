@@ -9,7 +9,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/attention-tuning-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 python -u scripts/benchmark_attention.py --shape="${H3_ATTENTION_WORKLOAD:-main}" \
     --suite="${H3_ATTENTION_SUITE:-initial}" \

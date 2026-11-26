@@ -9,7 +9,7 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/build-and-validate-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 export SONGSHAN_BUILD_JOBS=16
 bash scripts/build_frameworks.sh --check
 bash scripts/build_frameworks.sh

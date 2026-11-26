@@ -9,7 +9,7 @@
 #SBATCH --time=00:25:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/attention-layouts-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 export PYTHONPYCACHEPREFIX="$(mktemp -d /tmp/h3-layouts.XXXXXXXX)"

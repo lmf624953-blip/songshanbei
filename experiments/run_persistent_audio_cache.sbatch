@@ -9,7 +9,7 @@
 #SBATCH --time=01:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/persistent-audio-cache-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 export PYTHONPYCACHEPREFIX="$(mktemp -d /tmp/h3-persistent-audio.XXXXXXXX)"

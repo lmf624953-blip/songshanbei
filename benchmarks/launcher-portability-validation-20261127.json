@@ -1,0 +1,161 @@
+{
+  "completed": true,
+  "scope": "Host launcher paths only; no generation or mathematical changes",
+  "freeze": "f4dd69bc7a3e99ab957c2bc7389dad676799b93e",
+  "shell_syntax_passed": true,
+  "only_declared_path_replacements_verified": true,
+  "generation_parameters_changed": false,
+  "python_or_native_source_changed": false,
+  "packaged_cached_entry_input_route_passed": true,
+  "packaged_input_request_count": 5,
+  "files": {
+    "scripts/build_and_validate.sbatch": {
+      "frozen_sha256": "378080047ee6eada789148b112bdc77575c1abc1951a3dd98363711df9f7ef03",
+      "final_sha256": "026bd274a187195f4de749c887f5e66160397e570ce8281c3ce7433eb5f8bf2b"
+    },
+    "scripts/benchmark_attention.sbatch": {
+      "frozen_sha256": "1b46b135d8093b685401ccb8327adec3caa097cee2fc09c70236e8b212f4eadb",
+      "final_sha256": "de7d304d07a0ab1875d5684679db209d4559da32290b4824d42121d416dc45a7"
+    },
+    "scripts/run_auxiliary_regression.sbatch": {
+      "frozen_sha256": "b62c16860f41d1efd1442e4ccc28f1d1f3b50c092de62ffd4c01824b8b03e2e4",
+      "final_sha256": "d083119023b0f8e2698d0f9db34e20d9e42e30c1bf18dfd60187f18de21d8431"
+    },
+    "scripts/run_video_encoder_regression.sbatch": {
+      "frozen_sha256": "f992b796f31f2a435b25ad85814cfd98d2982e2b7364ec714dbbbde113bc2b4c",
+      "final_sha256": "0cdcdabf9f96b8ca003663f002910a060aebaf113d2eb80d7cb1149063a4eaa8"
+    },
+    "scripts/run_full_vae_regression.sbatch": {
+      "frozen_sha256": "72d9d4571dacf1df4d0c3da0cc1c6a5587cefe743c794b43b416aa2d8a560448",
+      "final_sha256": "93313a5043fe4c35f65572eacfcf306567f6f9996cbe12fc18eb2a84bcbc9969"
+    },
+    "scripts/run_full_vae_metadata_regression.sbatch": {
+      "frozen_sha256": "85d88a5261ea896f7a22629611c288f55a66b133871b4bb01c868381a256375a",
+      "final_sha256": "b801fb4a4e595179d52ae13aa454e93d461d7b3220a294887f3124aed3df5db1"
+    },
+    "scripts/run_full_vae_vision_regression.sbatch": {
+      "frozen_sha256": "639bd7d29e1fb8cb747a196b56c1010c14f7aa762375e3c5e3e64ca23f2d5a98",
+      "final_sha256": "9d5a6ae4a8f5f09d3ae0f32f4980fa5203f9c8cc6d0fc40677c93a68aebc0c12"
+    },
+    "scripts/run_full_vae_streaming_regression.sbatch": {
+      "frozen_sha256": "798346e4ad06e43496fce9cbd97a17296c690137a12bf6e7d1cd7fa74314b871",
+      "final_sha256": "9a30903080f0aac92b465490312c255625c1fcdb9bb5e95e9631b57ba69ec770"
+    },
+    "scripts/run_transformer_profile.sbatch": {
+      "frozen_sha256": "a1a8e7ea93e980e5480383376395f1c8f0d7bf31c5367d7baf6872afc6ae3ac8",
+      "final_sha256": "755dc2b21b923c161a97e9d2a78052ef93adcbc5068ab7341235094d2577efdc"
+    },
+    "scripts/run_session_regression.sbatch": {
+      "frozen_sha256": "0222dae039d9ad4791a04f3073ae312fe61b7679dcbe6058b1089b02a72fa704",
+      "final_sha256": "e3ba9f4aaeb4cac5de81e9ddc7b42c0cc662bbd52ceffcc0c004d5935f0cee74"
+    },
+    "scripts/check_reference_math.sbatch": {
+      "frozen_sha256": "de41878e76dd099d5f19a1d07bc88778afae579629abb541b4c027940dec31f3",
+      "final_sha256": "718169487ac2bbdfc1439bf6cbc47eb833b7ffd1370cdc735d74ad2503dcb20e"
+    },
+    "experiments/run_attention_precision.sbatch": {
+      "frozen_sha256": "01760db9346caf7b1473378813702617f373f269d187ea3e648846f8f20df046",
+      "final_sha256": "b1e484df8b256fce01c2026d2cac9d1e30cd1663b5af9ac9270bd4120183196e"
+    },
+    "experiments/run_vision_resize_math.sbatch": {
+      "frozen_sha256": "a0427ffdf587ce4eb433cb50e13a432fcb6b034099707a3e74f7ae3cdcfa91b9",
+      "final_sha256": "7f210e39dd929c325cf1ee33ad47a7a749d663cb8d6f78091f9a35a9420d4145"
+    },
+    "experiments/run_dry_run_lifetime.sbatch": {
+      "frozen_sha256": "3fef7fec5ba599c72ebebb6af5f1582c895771df85e35ce56bd3b76584050e8d",
+      "final_sha256": "dcd5e8628f2ba75abfead951dbf133fa2dae33bc0a60aecb05accd3a6503a45b"
+    },
+    "experiments/run_attention_tail_mask.sbatch": {
+      "frozen_sha256": "9934a04fc41f30832e3a6d19c4e0c4f5470405a729b37f9f5d7465266f4faeed",
+      "final_sha256": "189f7d05c0b2a3c2b24671988366f787a6ea57251ab8d061c3c4ac1b7ea5ecec"
+    },
+    "experiments/run_jit_reload.sbatch": {
+      "frozen_sha256": "b9bf1d8da5d766019b320178aaf7cd440c0ee503084935dec144ec8f37190b11",
+      "final_sha256": "347a0d6f231402f9bae88ac3063c8753f1b62f8b3e754425d3db23c5cd8cf1d6"
+    },
+    "experiments/run_attention_layouts.sbatch": {
+      "frozen_sha256": "c5f49f8bcffc887e0e1ae790fbf9e8de71e664fe40c0ad92968450ba944751bc",
+      "final_sha256": "98b442eb8208af50e79c71b447e75c0408749cb3baf57c95177c3c3193152e58"
+    },
+    "experiments/run_narrow_rms.sbatch": {
+      "frozen_sha256": "38ff8fc1155153a3e6dd105199eb33be756a8cad58172b0ed57783d667f1fdea",
+      "final_sha256": "ac8a3bfd97c5ef6ed004f5489ce76851ffe4672ed8ce2e5b8cdefc0a1ae714c6"
+    },
+    "experiments/run_narrow_rms_paired.sbatch": {
+      "frozen_sha256": "3c09e143a8c6e2e6d30f25b0ada14c1b3da96addba6405f43ba5578f86bb0cb9",
+      "final_sha256": "46d6df50858bcc1f16920a69800c6d7b96c14dc3e0b737cd1ce1466afd64d8b3"
+    },
+    "experiments/run_preconverted_attention_values.sbatch": {
+      "frozen_sha256": "6d67b844fef2f14eafa3088c925ffc84f7b1334187bdb8399d24c3bbdcd2bd6e",
+      "final_sha256": "533b7a9d36c3bdd62a021c3e0744ff1729e28900c972d44c97e566f3ad41ff48"
+    },
+    "experiments/run_shape_regression.sbatch": {
+      "frozen_sha256": "5c700190c78392a38d09ed60a2a1b2c4f675bc256531e74e1f12eae36cf8567e",
+      "final_sha256": "d721d142327c7012986fb915738c532dbd57ddc68a16f7e2563bb81a28e61d0d"
+    },
+    "experiments/run_concurrent_compile.sbatch": {
+      "frozen_sha256": "974b97c7b9e303b0ea389cb4dc0ee588492b104812e123bdeba7b4b8dade76da",
+      "final_sha256": "c23fccea8af993fff8e927bbcce0d83932ae9950834fb210cdad12a59d05b206"
+    },
+    "experiments/run_streaming_video_decode.sbatch": {
+      "frozen_sha256": "ecd69b903c73789cc59d67dceea80fbc958b4076c8dcdfe6ff22264a316bbeb3",
+      "final_sha256": "abd97e04996926e326cdabf3b5ec744f678bb64d06b3db2dfccea374ecec7f38"
+    },
+    "experiments/run_stable_audio_cache.sbatch": {
+      "frozen_sha256": "114350cfd849992669990c950c94b92a95f458eec347ad9e5ffcb47500baf83f",
+      "final_sha256": "72a6e9466454320272a8bfa5a67ab63d847c7ad527f61de9d42f4bdc377175e4"
+    },
+    "experiments/run_video_encoder_canvas.sbatch": {
+      "frozen_sha256": "8fed1c44d91c59ac615b5d2533c994dd51e949b7220e65a863526ab2fc8fc6dc",
+      "final_sha256": "d5a81b4907580ee2ec5768659903aa0366d0903f8f2a2d5e80f3f2e9d8a03b7c"
+    },
+    "experiments/run_tp4_resource_experiment.sbatch": {
+      "frozen_sha256": "4375aa6a7c92f082777949aa252c35d3f3aefc680f9454c1514a907040eeb225",
+      "final_sha256": "37b0009178bfcf8959bbef2dbd0676f95538d058c00e2ae7fa3d01a42d811019"
+    },
+    "experiments/run_attention_quality.sbatch": {
+      "frozen_sha256": "92f8fd72e41ceb3d988f0041f08d645e66c785b0a905971f4d798fca84951874",
+      "final_sha256": "26fbe493260af3cdcaac979c730616e5956dfa6691ed51cf1ff1a0753858c6de"
+    },
+    "experiments/run_compile_cache_device.sbatch": {
+      "frozen_sha256": "26597c95a4ed711ebd290a1615f6bd27dae2793d9a80dbdf18f4e59694e8b791",
+      "final_sha256": "717efe63e32a39f69ebbd2ed1effb0575f12014c6c365ad4760ba1d2995ef684"
+    },
+    "experiments/run_materialized_attention.sbatch": {
+      "frozen_sha256": "15d24732cde05d81c8921e4dd83e09484e0092d56da215333954bd00ac87124e",
+      "final_sha256": "08a4436b81d5d2375e39ddea8c40400db4bce47ddca688069a131e5a96b5f0f7"
+    },
+    "experiments/run_persistent_audio_cache.sbatch": {
+      "frozen_sha256": "77a0bbdea5f7b7e3215f643ee4a5ff75f3756fbe8a3afc7df4983cd54281c363",
+      "final_sha256": "3957216e5c30aa694c2a150c81f19b51de63765bd9fbb19d7becf4bccfda4d29"
+    },
+    "experiments/run_small_attention_tiles.sbatch": {
+      "frozen_sha256": "31856602f01df9d52f9aa426a363e24879dc0be6920855e6a67e3b877c456ed0",
+      "final_sha256": "9d87a65fca60a50c99dea3a6ab7d14d32e6284688351ddb39daeafc68fcc38a7"
+    },
+    "experiments/run_attention_register_caps.sbatch": {
+      "frozen_sha256": "d80d719c437da01bf39222f043f2b25946c9196e977a8d4369d4b8ef91c823a4",
+      "final_sha256": "d5af41031f5258c4c8c56780f5a7057151732f5ede95f1c3986edc3ac1d6b4bf"
+    },
+    "experiments/run_safe_preconverted_values.sbatch": {
+      "frozen_sha256": "f4962d66d312a220c9f5f6ee785fd3d90cc723c9590432e686335160ead3e300",
+      "final_sha256": "e059edc542495bd697ac82854d25513e89674a2a0dd193a28ea5431a7c194bd3"
+    },
+    "experiments/run_preconverted_quality.sbatch": {
+      "frozen_sha256": "4f739f71868251d0fae8f0eecbbcb4629a696fc304a954daf60965d15e368caa",
+      "final_sha256": "25492333f0291e1e5618b4164f812ecdbaaa8f65589d0536523810c9a4052840"
+    },
+    "experiments/run_static_head_rms.sbatch": {
+      "frozen_sha256": "432dc0b2024a9064eee19cf5c692dadff228c700edaece38914981920a386121",
+      "final_sha256": "a903b802205905f5dd87c5e3b4b173501aa49c939996d92548a74d3127688698"
+    },
+    "experiments/run_tp_reduction.sbatch": {
+      "frozen_sha256": "4b8cc61c2cd6821b8edeb60b37da1d4316778d1bea14b4f24dfa5ad7f3f68220",
+      "final_sha256": "b40da0ff523aa98ef2f1c5e2f2c95da5ee0618b2eb3cd770c76830d518120c37"
+    },
+    "experiments/run_cached_entry.sbatch": {
+      "frozen_sha256": "7b6130e0ac21e7e75f9d32b7986dc8846cb23571c5c06b47ee2335f9aa8b1560",
+      "final_sha256": "ec49b0f0261391b9df0947c0becf11cad36688858b2e375a3b5b5790428633a2"
+    }
+  }
+}

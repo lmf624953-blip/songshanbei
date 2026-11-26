@@ -9,7 +9,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/tp4-resource-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=4
