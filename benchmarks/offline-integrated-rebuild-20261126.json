@@ -1,7 +1,7 @@
 {
-  "completed": false,
+  "completed": true,
   "cpu_build_completed": true,
-  "integration_completed": false,
+  "integration_completed": true,
   "source_freeze": "1687113d42ba1dfc6787c7e9a92e239ccd57af03",
   "cpu_job": "1237736",
   "cpu_job_exit": "COMPLETED|0:0",
@@ -22,5 +22,186 @@
   "generation_job": "1237587",
   "full_pair_job": "1230846",
   "official_acceptance": false,
-  "independent_side_experiments": "Additional allocated-device steps used r6/root isolated experimental modules; r7 source remained unmodified"
+  "independent_side_experiments": "Additional allocated-device steps used r6/root isolated experimental modules; r7 source remained unmodified",
+  "generation_job_exit": "COMPLETED|0:0",
+  "entry_validation": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission/outputs/submission_candidate/1237587/validation.json",
+  "entry_session": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission/outputs/submission_candidate/1237587/session.json",
+  "entry_all_three_cases_passed": true,
+  "requests": [
+    {
+      "index": 0,
+      "dimensions": {
+        "height": 768,
+        "width": 1344
+      },
+      "request_seconds": 1436.4283460350707,
+      "transformer_seconds": 577.8447861759923,
+      "cold_first_request": true
+    },
+    {
+      "index": 1,
+      "dimensions": {
+        "height": 768,
+        "width": 768
+      },
+      "request_seconds": 224.1904115038924,
+      "transformer_seconds": 191.58478376129642,
+      "cold_first_request": false
+    },
+    {
+      "index": 2,
+      "dimensions": {
+        "height": 768,
+        "width": 1344
+      },
+      "request_seconds": 507.05308622820303,
+      "transformer_seconds": 466.2019513291307,
+      "cold_first_request": false
+    }
+  ],
+  "local_references": [
+    {
+      "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission/outputs/submission_candidate/1237587/case-0000/video.mp4",
+      "comparison": "benchmarks/reference-comparisons/d3b3fb26dcea17fda4d6.json",
+      "ssim_match_percent": 95.51354823690359,
+      "warmup_excluded": null,
+      "attention_policy": "score-fp32-kpack2-causal",
+      "modulation_policy": "ninetoothed-fused",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "candidate_devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "same_device_configuration_verified": true,
+      "generation_and_encode_seconds": 1427.9159237449057
+    },
+    {
+      "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission/outputs/submission_candidate/1237587/case-0002/video.mp4",
+      "comparison": "benchmarks/reference-comparisons/dfde1ac74f6607066ab3.json",
+      "ssim_match_percent": 95.52035665145817,
+      "warmup_excluded": null,
+      "attention_policy": "score-fp32-kpack2-causal",
+      "modulation_policy": "ninetoothed-fused",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "candidate_devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "same_device_configuration_verified": true,
+      "generation_and_encode_seconds": 506.9280571290292
+    }
+  ],
+  "memory": {
+    "sample_interval_seconds": 2.1754872798919678,
+    "transient_peaks_may_be_missed": true,
+    "source": "rocm-smi driver usage; includes native InfiniCore allocations",
+    "requests": [
+      {
+        "request_index": 0,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 36300.0,
+          "card1": 28130.0,
+          "card2": 28130.0,
+          "card3": 28130.0,
+          "card4": 28130.0,
+          "card5": 28130.0,
+          "card6": 28130.0,
+          "card7": 27938.0
+        },
+        "sampled_peak_total_mib": 233018.0,
+        "samples": 657
+      },
+      {
+        "request_index": 1,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 38053.0,
+          "card1": 29872.0,
+          "card2": 29872.0,
+          "card3": 29872.0,
+          "card4": 29872.0,
+          "card5": 29872.0,
+          "card6": 29872.0,
+          "card7": 29680.0
+        },
+        "sampled_peak_total_mib": 246965.0,
+        "samples": 103
+      },
+      {
+        "request_index": 2,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": null,
+        "per_device_sampled_peak_mib": {
+          "card0": 38086.0,
+          "card1": 29904.0,
+          "card2": 29904.0,
+          "card3": 29904.0,
+          "card4": 29904.0,
+          "card5": 29904.0,
+          "card6": 29904.0,
+          "card7": 29712.0
+        },
+        "sampled_peak_total_mib": 247222.0,
+        "samples": 233
+      }
+    ]
+  },
+  "repeat_comparison": [
+    {
+      "previous": 0,
+      "current": 2,
+      "report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r7/h3_submission/outputs/submission_candidate/1237587/comparison-0000-0002.json",
+      "video": {
+        "exact": false,
+        "left_metadata": {
+          "width": 1344,
+          "height": 768,
+          "declared_frames": 124,
+          "average_fps": 24.0,
+          "duration_seconds": 5.166666666666667
+        },
+        "right_metadata": {
+          "width": 1344,
+          "height": 768,
+          "declared_frames": 124,
+          "average_fps": 24.0,
+          "duration_seconds": 5.166666666666667
+        },
+        "metadata_size_match": true,
+        "decoded_length_match": true,
+        "left_frames": 124,
+        "right_frames": 124,
+        "shape_mismatches": 0,
+        "different_elements": 204099897,
+        "compared_elements": 383975424,
+        "max_absolute_difference": 63,
+        "mean_absolute_difference": 1.0963206436878628,
+        "ssim_match_percent": 99.51687843260365,
+        "ssim_min_percent": 99.34715801846173,
+        "ssim_max_percent": 99.99635507437283,
+        "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+      }
+    }
+  ]
 }

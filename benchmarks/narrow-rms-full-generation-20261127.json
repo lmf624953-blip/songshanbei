@@ -1,0 +1,273 @@
+{
+  "completed": true,
+  "job": "1238703",
+  "source_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/paired.json",
+  "device_count": 4,
+  "same_node_and_resources": true,
+  "scope": "Increment over full attention/fused-modulation/auxiliary/streaming-VAE candidate; resident paired requests",
+  "official_baseline_comparison": false,
+  "official_acceptance": false,
+  "warmups_excluded": 2,
+  "median_request_seconds": {
+    "complete_base": 888.4257324780046,
+    "complete_narrow_rms": 855.6149133814979
+  },
+  "request_speedup": 1.0383476475028168,
+  "request_time_reduction_percent": 3.6931414632701554,
+  "samples": [
+    {
+      "index": 0,
+      "policy": "complete_base",
+      "warmup_excluded": true,
+      "request_seconds": 1738.564893502,
+      "transformer_seconds": 910.877333460041,
+      "narrow_rms_calls_all_four_devices": 0,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/00-complete_base/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/3925e30bf34337cbf1a5.json",
+        "ssim_match_percent": 96.82723376994286,
+        "warmup_excluded": true,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 1729.7599115449993
+      }
+    },
+    {
+      "index": 1,
+      "policy": "complete_narrow_rms",
+      "warmup_excluded": true,
+      "request_seconds": 857.4907485500007,
+      "transformer_seconds": 815.1056599949225,
+      "narrow_rms_calls_all_four_devices": 20584,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/01-complete_narrow_rms/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/8d80c5213d20f6465bc0.json",
+        "ssim_match_percent": 96.55146027650143,
+        "warmup_excluded": true,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 857.3043686029996
+      }
+    },
+    {
+      "index": 2,
+      "policy": "complete_base",
+      "warmup_excluded": false,
+      "request_seconds": 888.4500904830056,
+      "transformer_seconds": 847.8280645661434,
+      "narrow_rms_calls_all_four_devices": 0,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/02-complete_base/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/ca43bf660537d72d1477.json",
+        "ssim_match_percent": 96.82723376994286,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 888.3237702740007
+      }
+    },
+    {
+      "index": 3,
+      "policy": "complete_narrow_rms",
+      "warmup_excluded": false,
+      "request_seconds": 855.6731145560043,
+      "transformer_seconds": 815.0178781249851,
+      "narrow_rms_calls_all_four_devices": 20584,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/03-complete_narrow_rms/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/0631b456663df516af99.json",
+        "ssim_match_percent": 96.55043969765822,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 855.54472175501
+      }
+    },
+    {
+      "index": 4,
+      "policy": "complete_base",
+      "warmup_excluded": false,
+      "request_seconds": 888.4013744730037,
+      "transformer_seconds": 847.842341572934,
+      "narrow_rms_calls_all_four_devices": 0,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/04-complete_base/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/34c4104807c9994f19bb.json",
+        "ssim_match_percent": 96.82723376994286,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 888.282611016999
+      }
+    },
+    {
+      "index": 5,
+      "policy": "complete_narrow_rms",
+      "warmup_excluded": false,
+      "request_seconds": 855.5567122069915,
+      "transformer_seconds": 814.9809272300336,
+      "narrow_rms_calls_all_four_devices": 20584,
+      "local_reference": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/narrow_rms_paired/1238703/generation/05-complete_narrow_rms/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/a2bf2eff69a027773df6.json",
+        "ssim_match_percent": 96.55043969765822,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_device_configuration_verified": false,
+        "generation_and_encode_seconds": 855.4340732990095
+      }
+    }
+  ],
+  "repeat_comparisons": {
+    "base_repeat": {
+      "exact": true,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 0,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 0,
+      "mean_absolute_difference": 0.0,
+      "ssim_match_percent": 100.0,
+      "ssim_min_percent": 100.0,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "candidate_repeat": {
+      "exact": true,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 0,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 0,
+      "mean_absolute_difference": 0.0,
+      "ssim_match_percent": 100.0,
+      "ssim_min_percent": 100.0,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "base_vs_candidate": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 265089371,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 242,
+      "mean_absolute_difference": 1.9115840210648483,
+      "ssim_match_percent": 98.66694186794344,
+      "ssim_min_percent": 94.36892181190532,
+      "ssim_max_percent": 99.55628407360403,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  },
+  "experiment_sources": {
+    "run_narrow_rms_paired.py": "fabfcb67aae56dba5aca4bf7019728373026e5f6a7d01295f64926c75c059c0a",
+    "narrow_rms_bridge.cc": "43fd620b3a089c3d73725806b5b734bc75f60a13ce66fc212275690905836647",
+    "narrow_rms_runtime.py": "d2040e89eb7ec4ad061f4123634e5656edaefc36f689b4b3c5143223bbbdacbf"
+  },
+  "production_entry_math_equivalence": "benchmarks/narrow-rms-entry-validation-20261127.json",
+  "production_policy_difference": "The new entry restores original dispatch functions when disabled; isolated control retains a transparent fallback wrapper",
+  "memory_comparison": null,
+  "limits": [
+    "Four-device result; do not multiply it into an eight-device speedup",
+    "Measured local-reference SSIM is 96.8272% control versus 96.5504% candidate; no quality improvement claim"
+  ]
+}

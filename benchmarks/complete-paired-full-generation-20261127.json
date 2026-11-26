@@ -1,0 +1,436 @@
+{
+  "completed": true,
+  "job": "1230846",
+  "node": "f11r2n01",
+  "source_report": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/complete_paired/1230846/paired.json",
+  "source_report_sha256": "76b9b7c2ad2c0db1b5a9aaea00771895145c248987c2b3e793d2c026029c6063",
+  "same_node_and_resources": true,
+  "official_baseline_comparison": false,
+  "official_acceptance": false,
+  "warmups_excluded": 2,
+  "scope": "synchronous resident request including policy preparation and media validation; excludes weight loading",
+  "median_request_seconds": {
+    "restored": 636.3027495560236,
+    "score-fp32-kpack2-causal": 504.143896345282
+  },
+  "request_speedup": 1.262145102159935,
+  "request_time_reduction_percent": 20.769807030215524,
+  "median_transformer_seconds": {
+    "restored": 596.5535441460088,
+    "score-fp32-kpack2-causal": 463.45499530411325
+  },
+  "samples": [
+    {
+      "index": 2,
+      "attention_policy": "restored",
+      "modulation_policy": "restored",
+      "vae_math_policy": "restored",
+      "auxiliary_math_policy": "restored",
+      "normalization_policy": "restored",
+      "request_seconds": 636.2961336392909,
+      "transformer_seconds": 596.5576087776572,
+      "local_reference_comparison": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/complete_paired/1230846/02-restored/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/9476bf3c27c3a97e08c7.json",
+        "ssim_match_percent": 95.3309173982493,
+        "warmup_excluded": false,
+        "attention_policy": "restored",
+        "modulation_policy": "restored",
+        "vae_math_policy": "restored",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 636.1860469928943
+      }
+    },
+    {
+      "index": 3,
+      "attention_policy": "score-fp32-kpack2-causal",
+      "modulation_policy": "ninetoothed-fused",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "auxiliary_math_policy": "ninetoothed-aux",
+      "normalization_policy": "restored",
+      "request_seconds": 504.12999252276495,
+      "transformer_seconds": 463.48017047485337,
+      "local_reference_comparison": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/complete_paired/1230846/03-score-fp32-kpack2-causal/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/340defd75e6762e86d20.json",
+        "ssim_match_percent": 95.51354823690359,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 504.0062842499465
+      }
+    },
+    {
+      "index": 4,
+      "attention_policy": "restored",
+      "modulation_policy": "restored",
+      "vae_math_policy": "restored",
+      "auxiliary_math_policy": "restored",
+      "normalization_policy": "restored",
+      "request_seconds": 636.3093654727563,
+      "transformer_seconds": 596.5494795143604,
+      "local_reference_comparison": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/complete_paired/1230846/04-restored/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/12abdf01746c05861749.json",
+        "ssim_match_percent": 95.99091087864836,
+        "warmup_excluded": false,
+        "attention_policy": "restored",
+        "modulation_policy": "restored",
+        "vae_math_policy": "restored",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 636.1973998881876
+      }
+    },
+    {
+      "index": 5,
+      "attention_policy": "score-fp32-kpack2-causal",
+      "modulation_policy": "ninetoothed-fused",
+      "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+      "auxiliary_math_policy": "ninetoothed-aux",
+      "normalization_policy": "restored",
+      "request_seconds": 504.157800167799,
+      "transformer_seconds": 463.42982013337314,
+      "local_reference_comparison": {
+        "output": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/outputs/complete_paired/1230846/05-score-fp32-kpack2-causal/video.mp4",
+        "comparison": "benchmarks/reference-comparisons/aaa058c61a406ac36b58.json",
+        "ssim_match_percent": 95.51037673086702,
+        "warmup_excluded": false,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "modulation_policy": "ninetoothed-fused",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "candidate_devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "same_device_configuration_verified": true,
+        "generation_and_encode_seconds": 504.03498722892255
+      }
+    }
+  ],
+  "source_overlays": {},
+  "source_identity": {
+    "native_library_sha256": {
+      "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/sources/InfiniCore-build/python/infinicore/lib/_infinicore.cpython-311-x86_64-linux-gnu.so": "5d24d9eeef6686f1201593534e8d141e9953f996650b6c897a82f4e6b3c56f10",
+      "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/sources/InfiniLM-build/python/infinilm/lib/_infinilm.cpython-311-x86_64-linux-gnu.so": "b10a8ff3cbbea48cb5f0b44b293fdfb69a57ae9c00bbf886dbd92933b62623f0",
+      "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/.infini/lib/libinfinicore_cpp_api.so": "709ac1f5e82c5c404a5cf8293a72eb20b427f787376b65e4e821dad39b36e40b"
+    },
+    "fused_modulation_supported": true,
+    "ninetoothed_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261126-r6/h3_submission/sources/ninetoothed-profile-1784a8375f95b6921f97/src/ninetoothed/__init__.py",
+    "triton_cache_manager": "songshan_h3.triton_cache:SharedFilesystemCacheManager",
+    "torch_version": "2.9.0",
+    "cxx11_abi": 1,
+    "project_python_sha256": {
+      "songshan_h3/__init__.py": "458d6ad08d3d180b16294cf444fb68167062daf3328e07da0375af49409aedd7",
+      "songshan_h3/adaln_kernel.py": "f36aec14f312c6c0bf2487d68c712f35d9292b11adb4d3e706246c6bf240070f",
+      "songshan_h3/attention_bridge.py": "10b79c9849af6e1f95678c9663fdcd55ff370f8076cb76e858b87298adecda4d",
+      "songshan_h3/attention_kernel.py": "a9b500ff7abefe63e75174f0ccac75ba3f3f1e1ca82012843491af490e879f60",
+      "songshan_h3/attention_policy.py": "a1670f6c5125f6bd3459f8593e5dc8ad992318767af9a26aa2e6a666ec8e2506",
+      "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+      "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+      "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+      "songshan_h3/auxiliary_adapters.py": "7afffea7937f29d4e24e0d3ca817391c59ea042d09b311e1c88884e46ce25e51",
+      "songshan_h3/compiler_compat.py": "1bdd882c3f178b79f0a7cd62cdc659eb9078094020224270f5921eda5a558014",
+      "songshan_h3/conv3d_kernel.py": "87dede201593c3ce2593b7489555c4cf821baa1756beb15eed92e8103bdb6d07",
+      "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+      "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3",
+      "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+      "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+      "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+      "songshan_h3/diffusers_attention.py": "1b73f9b7d4554b08c95adbb50f2ad8e06392fb4dc4da4d8d78f1589bf162506b",
+      "songshan_h3/encoder_pointwise.py": "39d5c32fdf8afcb727a17067968bbdea6974299e3cdd6c676853578a134eb256",
+      "songshan_h3/full_vae_math.py": "02ae0c548d825531647d7fd5f15c216f141ada68374526a2e065fb8815fde0fc",
+      "songshan_h3/gated_residual.py": "372a6de40f0b6667b420e279543e4e99356e37abf3b2133a4ddac39e1ee17551",
+      "songshan_h3/kernel_profile.py": "94af0791d99b5cbe7342591c26b325f163dbf93df2ba51e78e17ffeb54a6aa41",
+      "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+      "songshan_h3/memory_telemetry.py": "c5d2bfaa537f2720424c7401550cb0ab7b710291497905577bd834881bb11027",
+      "songshan_h3/modulation_bridge.py": "8b4cc395e2acbe5796c849c51e19bfd4fa687b4b1bb00cc7fbe4ba2977ff9a1b",
+      "songshan_h3/module_trace.py": "5bd999131d72384d3c2d073938fc27f4146a6a577fdab9874faf3eed2fd4e8e4",
+      "songshan_h3/operator_trace.py": "e30a5ae51a398155433c15c7a4a9ad7bf33c1553713a01f4c2014145ae3194be",
+      "songshan_h3/output_validation.py": "9916a6a2f172b437c8466805f53dc6dc2e0d201358269c15c47f2fca0cabf7f5",
+      "songshan_h3/pipeline_math.py": "837c0cc93ae577194cd37fb1d886184db04279519092c2ff81d025bb3b418dbd",
+      "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+      "songshan_h3/preprocessing.py": "b23b80c456994eb94b6e1cd46418ecc433b41326229eaeb0a3a5f75bf0eaf878",
+      "songshan_h3/reference_math.py": "b7b28603853e7ce3726a59299a89810c7ea876014f0e9c208bae751807d68b2f",
+      "songshan_h3/rotary_cache.py": "a51cb9f08a47f71fea6ee740aa9abdcf014a6c2dc67ccafb3c93bf08cbcb1f73",
+      "songshan_h3/runtime_profile.py": "9e6e94065067f4299d1f2350cbd198c6ba80f9056084e628abcd169f91fbae37",
+      "songshan_h3/scheduler_kernel.py": "6c8f188d30ceeede5b5319ad9caff8a98a202ad4e1601b2e292ac8e3e6b44d46",
+      "songshan_h3/session.py": "f4ce9ea22f3a7334aedf8ff40e3d117eb6b490d33285ba9d4c9c0d963a42874b",
+      "songshan_h3/step_timings.py": "31be3806eec65502c569ec051503e63c8181626338c90f3a9b1121b3a3a83203",
+      "songshan_h3/streaming_video_decode.py": "bd52a3b7f5485d617613458f6ccc147dc7f980408eae5ee01cec7c7b3a81d734",
+      "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+      "songshan_h3/triton_cache.py": "c1ccb67784e8f369bfa29af03342a1193a53428c986d75525ef908ab0ed0cf3f",
+      "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+      "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+      "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+      "songshan_h3/video_encoder_convolutions.py": "a2237dee6c4c6f9725850e22616572498b751fc4a2870be0d6a0a866e3905007",
+      "songshan_h3/video_group_norm.py": "4a6c4dc84121cf8c70e74c3b0e43b98ff8e1c15a4e1fa4e7fc4a083164c980c0",
+      "songshan_h3/video_padding.py": "edebccc4e3c0c23a0621774f31ab2fbc7d7f511f17dd464dba448fca193aaeae",
+      "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+      "songshan_h3/vision_processor_math.py": "b449dbb5f840f832ba7b92f558941923e8a5d5957b06e61a63dc5d29627307c5",
+      "songshan_h3/vision_resize_math.py": "a1a2481cd9d3a8174603a5e9daf4812a80f004017dd64cea2141381bfaeb305d"
+    },
+    "ninetoothed_runtime_sha256": {
+      "compiler/runtime.py": "7f1f394aed4b05e8c443fe88f938260ee7d894bade86a7395c8dcbdfc7ce5cf3",
+      "backends/materializers/triton.py": "d6df88518753f57f4d41ff25a781eb17eb4ce30a8bf2055d1f87c47b19da4883",
+      "backends/emitters/triton.py": "70cfbe4b0b0e24e269571dac93b1591b05f3de89521d733b49b867d57b65267f"
+    },
+    "complete_pair_runner_sha256": "6fc70cc22686a3c91683d57c88808d2a565fd0123d72ab7199732981fac8d12b"
+  },
+  "repeat_comparisons": {
+    "restored_repeat": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 268284364,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 243,
+      "mean_absolute_difference": 2.154599923040908,
+      "ssim_match_percent": 98.10403886710928,
+      "ssim_min_percent": 97.08147749498862,
+      "ssim_max_percent": 99.5401801517936,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "candidate_repeat": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 194813880,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 56,
+      "mean_absolute_difference": 1.0530132704534756,
+      "ssim_match_percent": 99.54510283446956,
+      "ssim_min_percent": 99.34440501187794,
+      "ssim_max_percent": 100.0,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "restored_vs_candidate": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 263147664,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 234,
+      "mean_absolute_difference": 1.845612882245297,
+      "ssim_match_percent": 98.3277777890868,
+      "ssim_min_percent": 95.99127345279499,
+      "ssim_max_percent": 99.54198584953515,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  },
+  "device_memory": {
+    "sample_interval_seconds": 2.172059655189514,
+    "transient_peaks_may_be_missed": true,
+    "source": "rocm-smi driver usage; includes native InfiniCore allocations",
+    "requests": [
+      {
+        "request_index": 0,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": true,
+        "per_device_sampled_peak_mib": {
+          "card0": 42219.0,
+          "card1": 30216.0,
+          "card2": 30216.0,
+          "card3": 30216.0,
+          "card4": 30216.0,
+          "card5": 30216.0,
+          "card6": 30216.0,
+          "card7": 30024.0
+        },
+        "sampled_peak_total_mib": 253539.0,
+        "samples": 306
+      },
+      {
+        "request_index": 1,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": true,
+        "per_device_sampled_peak_mib": {
+          "card0": 39010.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 250442.0,
+        "samples": 401
+      },
+      {
+        "request_index": 2,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 43250.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 254682.0,
+        "samples": 292
+      },
+      {
+        "request_index": 3,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 43250.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 254682.0,
+        "samples": 231
+      },
+      {
+        "request_index": 4,
+        "attention_policy": "restored",
+        "vae_math_policy": "restored",
+        "modulation_policy": "restored",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 43250.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 254682.0,
+        "samples": 292
+      },
+      {
+        "request_index": 5,
+        "attention_policy": "score-fp32-kpack2-causal",
+        "vae_math_policy": "ninetoothed-fl2va-vae-streaming",
+        "modulation_policy": "ninetoothed-fused",
+        "warmup_excluded": false,
+        "per_device_sampled_peak_mib": {
+          "card0": 43250.0,
+          "card1": 30232.0,
+          "card2": 30232.0,
+          "card3": 30232.0,
+          "card4": 30232.0,
+          "card5": 30232.0,
+          "card6": 30232.0,
+          "card7": 30040.0
+        },
+        "sampled_peak_total_mib": 254682.0,
+        "samples": 232
+      }
+    ]
+  },
+  "limits": [
+    "Independent local quality reference; no organizer acceptance",
+    "No narrow RMS in this run",
+    "Resident sampled peak unchanged across measured policies; no complete-system memory reduction demonstrated",
+    "Cold load and first-use compilation excluded from measured medians"
+  ]
+}

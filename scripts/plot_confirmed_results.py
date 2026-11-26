@@ -21,11 +21,15 @@ def main():
     args=parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=True)
     font=FontProperties(fname='/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc')
-    reports=[('attention-paired-full-generation-20261126.json','仅注意力优化'),
-             ('fused-paired-full-generation-20261126.json','注意力 + 调制融合')]
-    figure,axes=plt.subplots(1,len(reports),figsize=(10,4.7),sharey=True)
+    reports=[('attention-paired-full-generation-20261126.json','仅注意力优化','恢复版 VAE'),
+             ('fused-paired-full-generation-20261126.json','注意力 + 调制融合','恢复版 VAE'),
+             ('complete-paired-full-generation-20261127.json','完整九齿组合','九齿 VAE · 原版头 RMS')]
+    final='final-paired-full-generation-20261127.json'
+    if (ROOT/'benchmarks'/final).is_file():
+        reports.append((final,'完整组合 + 窄头 RMS','九齿 VAE · 九齿窄头 RMS'))
+    figure,axes=plt.subplots(1,len(reports),figsize=(4.6*len(reports),4.9),sharey=True)
     colors=['#64748b','#087f8c']
-    for axis,(filename,title) in zip(axes,reports):
+    for axis,(filename,title,scope) in zip(axes,reports):
         report=json.loads((ROOT/'benchmarks'/filename).read_text())
         assert report['completed'] and report['same_node_and_resources']
         medians=report['median_request_seconds']
@@ -44,15 +48,18 @@ def main():
         axis.spines[['top','right']].set_visible(False)
         axis.text(.5,.94,f"耗时减少 {report['request_time_reduction_percent']:.2f}%",
                   transform=axis.transAxes,ha='center',fontproperties=font,fontsize=13,color=colors[1])
-        axis.text(.5,-.17,f"独立配对实验 · 作业 {report['job']}",transform=axis.transAxes,
+        axis.text(.5,-.20,f"{scope}\n独立配对实验 · 作业 {report['job']}",transform=axis.transAxes,
                   ha='center',fontproperties=font,fontsize=10,color='#475569')
     axes[0].set_ylabel('完整请求时间 / 秒',fontproperties=font,fontsize=12)
     figure.text(.5,.98,'八卡完整生成：预热后 A/B/A/B 请求中位数',ha='center',va='top',fontproperties=font,fontsize=16)
-    figure.text(.5,.025,'1344×768 · 124 帧 · 49 次主干预测；两组均保留恢复版 VAE。黑点为实际测量。',
+    figure.text(.5,.025,'1344×768 · 124 帧 · 49 次主干预测；各图为独立实测，不叠乘速度比。黑点为实际测量。',
                  ha='center',fontproperties=font,fontsize=10,color='#475569')
-    figure.tight_layout(rect=(0,.08,1,.92))
+    figure.tight_layout(rect=(0,.10,1,.92))
     for suffix in ('png','svg','pdf'):
-        figure.savefig(args.output_dir/f'confirmed-paired-performance.{suffix}',dpi=180,bbox_inches='tight')
+        destination=args.output_dir/f'confirmed-paired-performance.{suffix}'
+        figure.savefig(destination,dpi=180,bbox_inches='tight')
+        if suffix=='svg':
+            destination.write_text('\n'.join(line.rstrip() for line in destination.read_text().splitlines())+'\n')
 
 
 if __name__=='__main__':main()
