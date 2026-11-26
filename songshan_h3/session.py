@@ -85,12 +85,14 @@ class H3Session:
         self.startup_seconds = time.perf_counter() - started
 
     def generate(self, request, *, validate_media=True, attention_policy='restored',
-                 trace_attention=False):
+                 trace_attention=False, auxiliary_math_policy='restored'):
         # The native callback uses process-wide dispatch. Serialize across all
         # H3Session instances so a policy cannot change under another request.
         from .attention_policy import configure, policy_lock, start_trace, finish_trace
         with policy_lock:
             configure(attention_policy)
+            from .auxiliary_adapters import configure as configure_auxiliary
+            configure_auxiliary(auxiliary_math_policy)
             if trace_attention:
                 start_trace()
             try:
@@ -100,6 +102,7 @@ class H3Session:
                 trace = finish_trace() if trace_attention else []
             if trace_attention:
                 report['attention_shape_trace'] = trace
+            report['auxiliary_math_policy'] = auxiliary_math_policy
             return report
 
     def _generate(self, request, *, validate_media, attention_policy):
@@ -108,6 +111,7 @@ class H3Session:
             if self._closed:
                 raise RuntimeError('The H3 session is closed')
             started = time.perf_counter()
+            started_unix = time.time()
             args = request_arguments(self.model_path, self.gpus, request)
             self.entry.validate_args(args)
             timings = self.entry.TimingReport(self.gpus)
@@ -139,6 +143,7 @@ class H3Session:
             timings.synchronize()
             generation_seconds = time.perf_counter() - started
             report = dict(output=str(destination), model_path=str(self.model_path),
+                          request_start_unix_seconds=started_unix,request_end_unix_seconds=time.time(),
                           attention_policy=attention_policy,
                           request_index=self._request_count, queue_seconds=started-received,
                           generation_and_encode_seconds=generation_seconds,

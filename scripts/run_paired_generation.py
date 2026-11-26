@@ -16,6 +16,34 @@ sys.path.insert(0, str(ROOT))
 from songshan_h3.session import H3Session
 
 
+def summarize_memory(path, requests):
+    samples=[json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    results=[]
+    for request in requests:
+        selected=[sample for sample in samples if
+                  request['request_start_unix_seconds'] <= sample['unix_seconds'] <= request['request_end_unix_seconds']]
+        peaks={}
+        totals=[]
+        for sample in selected:
+            instant=[]
+            for device,values in sample.get('devices',{}).items():
+                if not isinstance(values,dict):
+                    continue
+                # This DTK exposes MiB, not the bytes used by upstream ROCm.
+                value=values.get('vram Total Used Memory (MiB)')
+                if value is not None:
+                    used=float(value)
+                    peaks[device]=max(peaks.get(device,0),used)
+                    instant.append(used)
+            if instant:
+                totals.append(sum(instant))
+        results.append(dict(request_index=request['request_index'],attention_policy=request['attention_policy'],
+                            warmup_excluded=request['warmup_excluded'],per_device_sampled_peak_mib=peaks,
+                            sampled_peak_total_mib=max(totals) if totals else None,samples=len(selected)))
+    return dict(sample_interval_seconds=2,transient_peaks_may_be_missed=True,
+                source='rocm-smi driver usage; includes native InfiniCore allocations',requests=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-path', type=Path, required=True)
@@ -30,6 +58,8 @@ def main():
     report = dict(completed=False,requests=[],input=request,node=socket.gethostname(),
                   timed_scope='resident full request, inputs through synchronized encoded video; excludes weight loading',
                   generated_results_reused=False,reduced_work=False,reference_similarity_passed=False)
+    monitor = subprocess.Popen([sys.executable,str(ROOT/'scripts/monitor_devices.py'),
+                                '--output='+str(args.output_dir/'device-samples.jsonl')])
     try:
         preflight = args.output_dir/'candidate-preflight.json'
         subprocess.run([sys.executable,str(ROOT/'scripts/check_attention_bridge.py'),
@@ -54,7 +84,7 @@ def main():
                                           if not r['warmup_excluded'] and r['attention_policy']==policy)
                    for policy in ('restored',args.candidate)}
         report.update(median_request_seconds=medians,
-                      paired_speedup=medians['restored']/medians[args.candidate],completed=True)
+                      paired_speedup=medians['restored']/medians[args.candidate],generation_completed=True)
         from compare_outputs import compare
         requests = report['requests']
         report['comparisons'] = {}
@@ -63,12 +93,23 @@ def main():
             comparison = compare(requests[left]['output'],requests[right]['output'],
                                  args.output_dir/f'{label}.json')
             report['comparisons'][label] = comparison['video']
+        report['completed'] = True
         return 0
     except Exception:
         report['error'] = traceback.format_exc()
         print(report['error'],flush=True)
         return 1
     finally:
+        monitor.terminate()
+        try:
+            monitor.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            monitor.kill()
+            monitor.wait()
+        try:
+            report['device_memory']=summarize_memory(args.output_dir/'device-samples.jsonl',report['requests'])
+        except Exception as error:
+            report['device_memory_summary_error']=str(error)
         report_path.write_text(json.dumps(report,indent=2)+'\n')
         print(f'Paired report: {report_path}',flush=True)
 

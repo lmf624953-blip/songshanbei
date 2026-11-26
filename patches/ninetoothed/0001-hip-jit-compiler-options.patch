@@ -36,19 +36,21 @@ index 596e088..89c3fbd 100644
  
      compilation = _select_aot_candidate(compilation)
 diff --git a/src/ninetoothed/backends/triton.py b/src/ninetoothed/backends/triton.py
-index 9a522a6..09cb11b 100644
+index 9a522a6..837f4e8 100644
 --- a/src/ninetoothed/backends/triton.py
 +++ b/src/ninetoothed/backends/triton.py
-@@ -28,6 +28,30 @@ if TYPE_CHECKING:
+@@ -28,6 +28,32 @@ if TYPE_CHECKING:
  
  class TritonBackend(Backend):
      name = Target.TRITON
 +    supported_options = frozenset({
-+        "waves_per_eu", "matrix_instr_nonkdim", "kpack", "schedule_hint"
++        "waves_per_eu", "matrix_instr_nonkdim", "kpack", "schedule_hint", "enable_fp_fusion"
 +    })
 +
 +    def normalize_options(self, options: Mapping[str, Any]) -> Mapping[str, Any]:
 +        options = dict(super().normalize_options(options))
++        if "enable_fp_fusion" in options and type(options["enable_fp_fusion"]) is not bool:
++            raise TypeError("enable_fp_fusion must be a bool")
 +        for name in ("waves_per_eu", "matrix_instr_nonkdim", "kpack"):
 +            if name in options and (not isinstance(options[name], int) or isinstance(options[name], bool)):
 +                raise TypeError(f"{name} must be an integer")

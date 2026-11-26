@@ -31,7 +31,8 @@ for dimension in (64,128):
     compiled = DEFAULT_COMPILER.compile(CompileRequest(**arguments))
     before = module.emit(compiled.kernel)
     assert before.primary_source == compiled.artifact.primary_source
-    options = dict(waves_per_eu=2,matrix_instr_nonkdim=32,kpack=2,schedule_hint='attention')
+    options = dict(waves_per_eu=2,matrix_instr_nonkdim=32,kpack=2,schedule_hint='attention',
+                   enable_fp_fusion=False)
     tuned = DEFAULT_COMPILER.compile(CompileRequest(**arguments,backend_options=options))
     tree=ast.parse(tuned.artifact.primary_source)
     calls=[node for node in ast.walk(tree) if isinstance(node,ast.Call) and isinstance(node.func,ast.Subscript)]
@@ -39,14 +40,15 @@ for dimension in (64,128):
     assert passed == options,passed
     checks.append(dict(head_dim=dimension,default_source_identical=True,forwarded_options=passed))
 for invalid in (dict(waves_per_eu=True),dict(waves_per_eu=-1),dict(matrix_instr_nonkdim=7),
-                dict(kpack=3),dict(schedule_hint='invalid'),dict(unknown_option=1)):
+                dict(kpack=3),dict(schedule_hint='invalid'),dict(unknown_option=1),
+                dict(enable_fp_fusion=0),dict(enable_fp_fusion='false')):
     try:
         DEFAULT_COMPILER.compile(CompileRequest(**arguments,backend_options=invalid))
     except (TypeError,ValueError):
         pass
     else:
         raise AssertionError(f'Invalid compiler options accepted: {invalid}')
-report=dict(passed=True,checks=checks,invalid_option_cases_rejected=6,
+report=dict(passed=True,checks=checks,invalid_option_cases_rejected=8,
             ninetoothed_source=ninetoothed.__file__,device_execution_pending=True)
 (ROOT/'artifacts/ninetoothed-compiler-options-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

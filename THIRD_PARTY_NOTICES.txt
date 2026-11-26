@@ -1,0 +1,30 @@
+Third-party source and auxiliary build/runtime payloads
+
+Source versions are pinned in env/source-pins.json. The offline source cache
+preserves each upstream repository's license and notice files. This file does
+not grant a new license to the original competition entry or model weights.
+
+ntops (InfiniTensor), Apache License 2.0
+https://github.com/InfiniTensor/ntops
+Pinned revision: 82cba6cf2200919b5d12c86adbea60cbfb516040
+License copy: licenses/ntops-Apache-2.0.txt
+The attention arrangement in songshan_h3/attention_kernel.py and
+songshan_h3/attention_variants.py is adapted from scaled_dot_product_attention.
+The implicit-GEMM layout in songshan_h3/conv3d_kernel.py generalizes conv2d
+from four to five dimensions. These modified files identify the adaptation.
+
+NineToothed compiler changes are distributed as source patches under
+patches/ninetoothed; the corresponding unmodified upstream source and its
+license are preserved in the offline package's source cache.
+
+msgpack-c 3.3.0, BSL-1.0
+The exact native runtime library, source package and content hashes are
+recorded in env/native-runtime.json. The runtime payload includes its license.
+
+gflags 2.2.2 and glog 0.3.5 system build headers
+Exact RPM package versions, header hashes and provenance are recorded in
+env/native-build-headers.json. Only headers and their copyright/license texts
+are included; no replacement gflags/glog runtime libraries are installed.
+
+Python/vendor dependency wheels retain their bundled licensing metadata.
+All packaged auxiliary files are hashed in env/offline-payload-hashes.json.

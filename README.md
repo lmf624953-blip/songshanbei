@@ -10,6 +10,8 @@
 - 独立运行环境、原生框架与桥接已重建，八卡注意力数值检查通过，公开样例完整生成和抽样画面复核通过。
 - 首轮进程墙钟 1356.849 秒，主干 49 次预测 619.531 秒；与本地 PyTorch 参考的相似度检查进行中。
 - 阶段进展见 `docs/恢复与优化记录.md`，机器可读状态见 `artifacts/recovery-status.json`。
+- 注意力候选的单卡代表形状微测由约 152.5 ms 降至 138.4 ms；完整交替生成对比尚在排队，默认仍保留恢复版本。
+- RoPE 缓存、Euler 调度更新、3D 卷积新增 NineToothed 候选，已完成各自设备数值检查；正式算子边界审计尚未完成，见 `docs/算子边界审计.md`。
 
 ## 路径与恢复
 
@@ -76,3 +78,28 @@ sbatch --export=ALL,H3_BACKEND=legacy,H3_REFERENCE_MODE=math --time=12:00:00 scr
 
 原始权重与源码保留；上游补丁应用到 `sources/*-build` 副本。
 先完整生成与正确性验收，再按实测瓶颈优化，并保留每次实验的配置、质量、耗时与资源记录。
+
+## 连续用例与优化实验
+
+在已经申请的八卡计算会话中，可保持权重常驻，逐个重新执行完整请求：
+
+```bash
+python scripts/h3_infer.py batch \
+  --model-path=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/models/MiniMax-H3 \
+  --cases=samples/session_regression/cases.json \
+  --output-dir=outputs/session_manual
+```
+
+JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_frame`、`num_frames`、`steps`、`seed`、`height`、`width`、`output`。
+图片相对路径以用例文件所在目录为基准；不同请求的输出不能重名。
+`--check-inputs` 仅做宿主输入检查。正式工作量以评测规定参数为准，示例中的不同画布仅用于连续运行稳定性回归。
+
+实验性 `--attention-policy=score-fp32-kpack2` 只替换大序列、非因果、128 维等头数注意力，其余路径保留恢复内核。
+`--auxiliary-math-policy=ninetoothed-aux` 替换三轴 RoPE 缓存及确定性 Euler 更新；不支持随机重采样调度，不自动回退其他数值实现。
+两类候选须完成完整视频对照后再决定默认策略。
+
+`scripts/run_paired_generation.sbatch` 运行两次完整预热和原版/候选交替四次完整请求，分别记录模型加载、稳态请求、配置、画面差异及每 2 秒的驱动层显存采样。
+`scripts/run_auxiliary_regression.sbatch` 独立执行原版/辅助候选/原版三次完整请求，检查质量与状态恢复，不以该回归宣称加速。
+
+离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。
+模型权重不重复打包。已补齐厂商 Torch 在构建时需要的系统 `gflags/glog` 头文件与许可，载荷哈希见 `env/native-build-headers.json`。

@@ -23,6 +23,8 @@ def main():
         command.add_argument('--check-inputs', action='store_true')
         command.add_argument('--attention-policy',choices=('restored','score-fp32','score-fp32-kpack2'),
                              default='restored')
+        command.add_argument('--auxiliary-math-policy',choices=('restored','ninetoothed-aux'),
+                             default='restored')
     single = commands.choices['fl2va']
     single.add_argument('--text', required=True)
     single.add_argument('--first-frame')
@@ -78,7 +80,8 @@ def main():
             report['model_startup_timings_seconds'] = {
                 name:sum(samples) for name,samples in session.startup_timings.values.items()}
             for case in cases:
-                result = session.generate(case,attention_policy=args.attention_policy)
+                result = session.generate(case,attention_policy=args.attention_policy,
+                                          auxiliary_math_policy=args.auxiliary_math_policy)
                 report['requests'].append(result)
                 report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
                 print(json.dumps(result,ensure_ascii=False), flush=True)
