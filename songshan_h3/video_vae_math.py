@@ -99,7 +99,7 @@ def posterior(parameters):
 
 
 class VideoVAEMath:
-    def __init__(self,vae):
+    def __init__(self,vae,*,optimized_decoder=False):
         from .video_encoder_convolutions import VideoEncoderConvolutions
         from .video_decoder_math import VideoDecoderMath
         from .conv3d_kernel import conv3d
@@ -113,7 +113,8 @@ class VideoVAEMath:
         try:
             self.encoder=self._stack.enter_context(VideoEncoderConvolutions(
                 vae.encoder,vae.quant_conv,full_math=True,prune_causal_zeros=True))
-            self.decoder=self._stack.enter_context(VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta))
+            self.decoder=self._stack.enter_context(VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
+                                                                   optimized=optimized_decoder))
             module=vae.post_quant_conv
             if module.groups!=1 or module.padding!=(0,0,0):
                 raise ValueError('Unsupported video post-quant convolution')

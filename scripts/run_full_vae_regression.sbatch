@@ -14,5 +14,5 @@ source scripts/activate.sh
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 model_path="$(python -c 'import json; print(json.load(open("artifacts/model-download.json"))["model_path"])')"
-python -u scripts/run_auxiliary_regression.py --component=full-vae --model-path="$model_path" \
+python -u scripts/run_auxiliary_regression.py --component=full-vae --optimized-decoder --model-path="$model_path" \
     --output-dir="outputs/full_vae_regression/${SLURM_JOB_ID}"

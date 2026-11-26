@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import time
 import traceback
+import statistics
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -20,11 +21,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/video-decoder-math-check.json')
+    parser.add_argument('--optimized',action='store_true')
+    parser.add_argument('--actual-shape',action='store_true',help='Also check observed 1797-token decoder geometry')
     args=parser.parse_args()
-    files=('songshan_h3/video_decoder_math.py','songshan_h3/video_decoder_kernels.py','songshan_h3/vae_kernels.py')
+    files=('songshan_h3/video_decoder_math.py','songshan_h3/video_decoder_kernels.py','songshan_h3/vae_kernels.py',
+           'songshan_h3/linear_variants.py','songshan_h3/decoder_fused_norm.py','songshan_h3/attention_variants.py')
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
     report=dict(passed=False,checks=[],scope='Real mixed precision 36-layer video decoder; small component inputs',
-                full_video_validated=False,performance_claim=False,source_sha256=hashes)
+                full_video_validated=False,performance_claim=False,source_sha256=hashes,optimized=args.optimized)
     try:
         from diffusers import AutoencoderKLMiniMaxH3
         torch.manual_seed(149)
@@ -38,7 +42,10 @@ def main():
                                                'transformer_blocks.0.norm1.weight','transformer_blocks.0.scale1')}
         print(json.dumps(dict(parameter_dtypes=report['parameter_dtypes'],load_seconds=report['load_seconds'])),flush=True)
         with torch.inference_mode():
-            for shape in ((2,24,1,3,5),(1,24,3,4,6)):
+            shapes=[(2,24,1,3,5),(1,24,3,4,6)]
+            if args.actual_shape:
+                shapes.append((1,24,7,16,16))
+            for shape in shapes:
                 input=torch.randn(shape,device='cuda',dtype=vae.decoder.proj_in.weight.dtype)
                 original=OperatorTrace()
                 with original:
@@ -46,7 +53,8 @@ def main():
                 original_methods={name:module.__dict__.get('forward') for name,module in vae.decoder.named_modules()}
                 candidate=OperatorTrace()
                 started=time.perf_counter()
-                with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta) as adapter,candidate:
+                with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
+                                      optimized=args.optimized) as adapter,candidate:
                     actual=vae.decoder(input)
                 torch.cuda.synchronize()
                 error=float(torch.linalg.vector_norm(actual.float()-expected.float()) /
@@ -65,6 +73,24 @@ def main():
                     'aten.layer_norm.','aten.mean.','aten.pow.','aten.rsqrt.','aten.cos.','aten.sin.',
                     'aten.silu.','aten.add.','aten.mul.','aten.div.','aten.arange.')
                 assert not any(name.startswith(prohibited) for name in record['candidate_operator_calls']),record
+                if shape==(1,24,7,16,16):
+                    timings={}
+                    def measure():
+                        vae.decoder(input)
+                        samples=[]
+                        for _ in range(3):
+                            torch.cuda.synchronize()
+                            begin=time.perf_counter()
+                            vae.decoder(input)
+                            torch.cuda.synchronize()
+                            samples.append(time.perf_counter()-begin)
+                        return dict(median_seconds=statistics.median(samples),samples_seconds=samples)
+                    timings['restored']=measure()
+                    with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
+                                          optimized=args.optimized):
+                        timings['candidate']=measure()
+                    record['component_timings_overlapping_reference']=timings
+                    print(json.dumps(dict(shape=shape,timings=timings)),flush=True)
         assert hashes=={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
         report['passed']=True
         return 0

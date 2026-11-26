@@ -1,0 +1,123 @@
+--- a/src/ninetoothed/compiler/runtime.py
++++ b/src/ninetoothed/compiler/runtime.py
+@@ -8,6 +8,8 @@
+ import sys
+ import tempfile
+ import weakref
++from collections import OrderedDict
++from threading import RLock
+ from dataclasses import dataclass, replace
+ from pathlib import Path
+ from types import SimpleNamespace
+@@ -357,6 +359,37 @@
+     return value
+ 
+ 
++def _invocation_metadata_key(abi, public, args, kwargs):
++    """Describe rebindable calls without retaining tensors or data pointers.
++
++    Scalar tensors, tensor subclasses and jagged bindings deliberately use the
++    original preparation path. Identity aliases are part of the contract because
++    a captured invocation can refer twice to the same public argument.
++    """
++    import torch
++
++    if any(binding.kind.startswith("jagged_") for binding in abi.kernel_args):
++        return None
++    scalar_sources = {
++        binding.source for binding in abi.kernel_args
++        if binding.kind in {"scalar", "constexpr", "meta"}
++    }
++    tensor_positions = {}
++    values = []
++    for name, value in public.items():
++        if type(value) is torch.Tensor:
++            if value.ndim == 0 or name in scalar_sources:
++                return None
++            alias = tensor_positions.setdefault(id(value), len(tensor_positions))
++            values.append((name, "tensor", tuple(value.shape), tuple(value.stride()),
++                           value.dtype, value.device, alias))
++        elif _is_cacheable_runtime_literal(value):
++            values.append((name, type(value), _runtime_literal_key(value)))
++        else:
++            return None
++    return (len(args), tuple(kwargs), tuple(values))
++
++
+ @dataclass(frozen=True, kw_only=True)
+ class _RuntimeValueContract:
+     is_tensor: bool
+@@ -881,7 +914,9 @@
+         return (
+             self.guard.cacheable
+             and self.owner_refs is not None
+-            and (self.empty or self.binding_plan is not None)
++            and (self.empty or self.binding_plan is not None
++                 or (self.invocation_plan is not None
++                     and not getattr(self.invocation_plan, "requires_values", True)))
+         )
+ 
+     def matches(self, args, kwargs, *, identity_verified=False, call_key=None):
+@@ -1117,6 +1152,11 @@
+     validate_bindings=None,
+ ):
+     overrides = dict(binding_overrides or {})
++    # Only the Triton materializer opts in: native preparation closures can hold
++    # original pointers even when they declare requires_values=False.
++    metadata_cache = OrderedDict()
++    metadata_lock = RLock()
++    cache_rebindable = bool(getattr(prepare_invocation, "_rebindable_metadata", False))
+ 
+     def prepare(args, kwargs, *, public=None):
+         if public is None:
+@@ -1142,6 +1182,26 @@
+                 invoker=invoke,
+             )
+ 
++        metadata_key = (
++            _invocation_metadata_key(abi, bound_public, args, kwargs)
++            if cache_rebindable else None
++        )
++        invocation_plan = None
++        if metadata_key is not None:
++            with metadata_lock:
++                invocation_plan = metadata_cache.get(metadata_key)
++                if invocation_plan is not None:
++                    metadata_cache.move_to_end(metadata_key)
++        if invocation_plan is not None:
++            return _PreparedRuntimeLaunch(
++                guard=_VerifiedRuntimeCall.from_call(abi, args, kwargs),
++                binding_plan=None,
++                owner_refs=_runtime_owner_refs(args, kwargs),
++                empty=False,
++                invocation_plan=invocation_plan,
++                invoker=invoke,
++            )
++
+         values, _keepalive = _bound_values(abi, bound_public, scalar_mode="value")
+         bindings = abi.kernel_args
+ 
+@@ -1179,6 +1239,13 @@
+             if prepare_invocation is not None and resolved is not None
+             else None
+         )
++        if (metadata_key is not None and invocation_plan is not None
++                and not getattr(invocation_plan, "requires_values", True)):
++            with metadata_lock:
++                metadata_cache[metadata_key] = invocation_plan
++                metadata_cache.move_to_end(metadata_key)
++                if len(metadata_cache) > 64:
++                    metadata_cache.popitem(last=False)
+         owner_refs = _runtime_owner_refs(args, kwargs, binding_plan)
+ 
+         return _PreparedRuntimeLaunch(
+--- a/src/ninetoothed/backends/materializers/triton.py
++++ b/src/ninetoothed/backends/materializers/triton.py
+@@ -426,6 +426,7 @@
+ 
+         return InvocationPlan(direct_call, False)
+ 
++    prepare._rebindable_metadata = True
+     return prepare
+ 
+ 

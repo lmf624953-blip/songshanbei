@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--component',choices=('auxiliary','video-encoder','full-vae'),default='auxiliary')
+    parser.add_argument('--optimized-decoder',action='store_true')
     args=parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report=dict(completed=False,requests=[],purpose=f'{args.component} operator quality/state regression',
@@ -34,6 +35,10 @@ def main():
             report['model_startup_seconds']=session.startup_seconds
             candidate={'video-encoder':'ninetoothed-video-encoder','auxiliary':'ninetoothed-aux',
                        'full-vae':'ninetoothed-fl2va-vae'}[args.component]
+            if args.optimized_decoder:
+                if args.component!='full-vae':
+                    raise ValueError('--optimized-decoder requires --component=full-vae')
+                candidate+='-optimized'
             for index,policy in enumerate(('restored',candidate,'restored')):
                 request=dict(case,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 result=session.generate(request,

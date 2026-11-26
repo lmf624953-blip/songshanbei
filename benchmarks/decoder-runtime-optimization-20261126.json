@@ -1,0 +1,769 @@
+{
+  "scope": "Component checks on idle card 0, overlapping independent reference job",
+  "end_to_end_speedup_verified": false,
+  "checks": {
+    "decoder-fused-norm-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "source_dtype": "torch.float32",
+          "affine": true,
+          "max_abs_error": 0.015625,
+          "relative_l2_error": 3.206967085134238e-05,
+          "vector_reduction_verified": true,
+          "milliseconds": {
+            "separate": 4.951357841491699,
+            "fused": 0.5440000295639038
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "source_dtype": "torch.bfloat16",
+          "affine": false,
+          "max_abs_error": 0.0078125,
+          "relative_l2_error": 6.338933872029884e-06,
+          "vector_reduction_verified": true,
+          "milliseconds": {
+            "separate": 1.0822399854660034,
+            "fused": 0.5671989917755127
+          }
+        },
+        {
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "source_dtype": "torch.bfloat16",
+          "affine": true,
+          "max_abs_error": 0.0,
+          "relative_l2_error": 0.0,
+          "vector_reduction_verified": true,
+          "milliseconds": {
+            "separate": 1.0211199522018433,
+            "fused": 0.3799999952316284
+          }
+        },
+        {
+          "normalization": "layer",
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "affine": true,
+          "relative_l2_error": 1.0391864634584635e-05,
+          "vector_reduction_verified": true
+        },
+        {
+          "normalization": "layer",
+          "shape": [
+            2,
+            37,
+            64
+          ],
+          "affine": false,
+          "relative_l2_error": 0.0,
+          "vector_reduction_verified": true
+        }
+      ],
+      "installed_in_inference": false,
+      "scope": "Synthetic per-operator fusion on observed decoder shapes, concurrent with independent reference job"
+    },
+    "video-decoder-optimized-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0020386632531881332,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 20.684205826139078,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 2066,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002152586355805397,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 8.043986104195938,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 2066,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0018512712558731437,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 6.52246650098823,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 2066,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.16009799297899008,
+              "samples_seconds": [
+                0.16009799297899008,
+                0.16058541601523757,
+                0.15995849296450615
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.2630088161677122,
+              "samples_seconds": [
+                0.2629449157975614,
+                0.26466082595288754,
+                0.2630088161677122
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "9cb93f882ee30d4444a1fb7636fa2ed41eedce86d2a3b166dd204c163bb23add",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef"
+      },
+      "optimized": true,
+      "load_seconds": 37.845116165000945,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "full-vae-optimized-check": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "visual_condition",
+          "output_shape": [
+            1,
+            24,
+            1,
+            4,
+            6
+          ],
+          "relative_l2_error": 1.1372726476110984e-05,
+          "max_abs_error": 0.0003158450126647949,
+          "candidate_including_jit_seconds": 65.23407398886047,
+          "adapters": {
+            "video": {
+              "posterior": 1
+            },
+            "video_encoder": {
+              "convolution": 34,
+              "pruned_causal_zero_taps": 30,
+              "causal_reflection_padding": 26,
+              "group_norm": 25,
+              "silu": 25,
+              "residual_add": 12,
+              "asymmetric_reflection": 4
+            },
+            "video_decoder": {},
+            "audio": {},
+            "pipeline": {
+              "condition_encode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 58,
+            "aten.empty.memory_format": 118,
+            "aten.view.default": 4,
+            "aten.as_strided.default": 577,
+            "aten.alias.default": 1,
+            "aten.slice.Tensor": 30,
+            "aten.permute.default": 50,
+            "aten.empty_like.default": 66,
+            "aten.select.int": 100,
+            "aten.cat.default": 2,
+            "aten.chunk.default": 1,
+            "aten.randn.generator": 1,
+            "aten.to.dtype_layout": 2
+          }
+        },
+        {
+          "operation": "video_decode",
+          "output_shape": [
+            1,
+            22,
+            3,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.0036964190658181906,
+          "max_abs_error": 0.021468758583068848,
+          "candidate_including_jit_seconds": 24.433487504022196,
+          "adapters": {
+            "video": {
+              "post_quant_conv": 1
+            },
+            "video_encoder": {},
+            "video_decoder": {
+              "linear": 218,
+              "rotary_cache": 1,
+              "fused_rms_norm": 144,
+              "apply_rotary": 72,
+              "attention": 36,
+              "scaled_residual": 72,
+              "swiglu": 36,
+              "fused_layer_norm": 1
+            },
+            "audio": {},
+            "pipeline": {
+              "video_decode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 372,
+            "aten.empty.memory_format": 440,
+            "aten.view.default": 367,
+            "aten.as_strided.default": 2080,
+            "aten.alias.default": 2,
+            "aten.permute.default": 147,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 6,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 4,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1,
+            "aten.select.int": 1,
+            "aten.stack.default": 1
+          }
+        },
+        {
+          "operation": "audio_decode",
+          "output_shape": [
+            1,
+            2,
+            1600
+          ],
+          "relative_l2_error": 8.719265679246746e-06,
+          "max_abs_error": 2.0772218704223633e-05,
+          "candidate_including_jit_seconds": 572.9008263440337,
+          "adapters": {
+            "video": {},
+            "video_encoder": {},
+            "video_decoder": {},
+            "audio": {
+              "conv1d": 129,
+              "weight_norm": 135,
+              "conv_transpose1d": 7,
+              "alias_free_upsample": 127,
+              "snake_beta": 127,
+              "lowpass": 127,
+              "residual_add": 63,
+              "kernel_average": 7,
+              "output_clamp": 1
+            },
+            "pipeline": {
+              "audio_decode_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 2,
+            "aten.reshape.default": 138,
+            "aten.empty.memory_format": 660,
+            "aten.view.default": 271,
+            "aten.as_strided.default": 3260,
+            "aten.to.dtype": 1,
+            "aten.unsqueeze.default": 852,
+            "aten.select.int": 426,
+            "aten.empty_like.default": 474,
+            "aten.expand.default": 254,
+            "aten.slice.Tensor": 127,
+            "aten.permute.default": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/full_vae_math.py": "2a98186527d2a95a077846da778ae2ee2d629901ea0333cda95397930b22e105",
+        "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+        "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+        "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+        "songshan_h3/video_decoder_math.py": "9cb93f882ee30d4444a1fb7636fa2ed41eedce86d2a3b166dd204c163bb23add",
+        "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199"
+      },
+      "full_generation_verified": false,
+      "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+      "performance_claim": false,
+      "random_inputs": "Unmodified reference generators, seeds and draw order",
+      "optimized_decoder": true
+    },
+    "runtime-metadata-cache-cpu": {
+      "passed": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py",
+      "prepared_plans": 81,
+      "validation_calls": 96,
+      "invalid_calls_rejected": 3,
+      "tensor_lifetime_verified": true,
+      "checks": [
+        "new tensor objects",
+        "scalar changes",
+        "shape changes",
+        "keyword layout",
+        "identity aliases",
+        "strided views",
+        "signed zero",
+        "scalar tensors",
+        "validation guards",
+        "bounded eviction"
+      ]
+    },
+    "runtime-metadata-original-device": {
+      "passed": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/__init__.py",
+      "checks": [
+        {
+          "shape": [
+            1797,
+            2048
+          ],
+          "median_wall_ms": 0.3541671088896692,
+          "wall_ms": [
+            0.3783861477859318,
+            0.35817353054881096,
+            0.3541671088896692,
+            0.35137989092618227,
+            0.3540298994630575
+          ],
+          "fresh_activation_objects": true,
+          "changed_scalars_and_streams_verified": true
+        },
+        {
+          "shape": [
+            57504,
+            64
+          ],
+          "median_wall_ms": 0.3576396289281547,
+          "wall_ms": [
+            0.3576396289281547,
+            0.35591481951996684,
+            0.35497481003403664,
+            0.36136775044724345,
+            0.3580433316528797
+          ],
+          "fresh_activation_objects": true,
+          "changed_scalars_and_streams_verified": true
+        }
+      ],
+      "end_to_end_speedup_verified": false,
+      "overlaps_reference_allocation": true
+    },
+    "runtime-metadata-candidate-device": {
+      "passed": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py",
+      "checks": [
+        {
+          "shape": [
+            1797,
+            2048
+          ],
+          "median_wall_ms": 0.22707964992150664,
+          "wall_ms": [
+            0.36343215964734554,
+            0.23025596980005503,
+            0.224963438231498,
+            0.2265940490178764,
+            0.22707964992150664
+          ],
+          "fresh_activation_objects": true,
+          "changed_scalars_and_streams_verified": true
+        },
+        {
+          "shape": [
+            57504,
+            64
+          ],
+          "median_wall_ms": 0.22634234046563506,
+          "wall_ms": [
+            0.2250525401905179,
+            0.33392439130693674,
+            0.24349884828552604,
+            0.22634234046563506,
+            0.22415564162656665
+          ],
+          "fresh_activation_objects": true,
+          "changed_scalars_and_streams_verified": true
+        }
+      ],
+      "end_to_end_speedup_verified": false,
+      "overlaps_reference_allocation": true
+    },
+    "video-decoder-metadata-cache-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0020386632531881332,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 7.326209937920794,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 1395,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002152586355805397,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 0.7554296830203384,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 1395,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0018512712558731437,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 1.4837082461453974,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 365,
+            "aten.empty.memory_format": 436,
+            "aten.view.default": 364,
+            "aten.as_strided.default": 1395,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 1,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.chunk.default": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 218,
+            "rotary_cache": 1,
+            "fused_rms_norm": 144,
+            "apply_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.1595389589201659,
+              "samples_seconds": [
+                0.1595389589201659,
+                0.16000704187899828,
+                0.1590530569665134
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.23654408799484372,
+              "samples_seconds": [
+                0.23476506606675684,
+                0.23654408799484372,
+                0.2382843371015042
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "9cb93f882ee30d4444a1fb7636fa2ed41eedce86d2a3b166dd204c163bb23add",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef"
+      },
+      "optimized": true,
+      "load_seconds": 48.310597537085414,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "decoder-norm-rope-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            20,
+            4,
+            64
+          ],
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 0.5616000294685364,
+            "fused": 0.3134399950504303
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 1.0062400102615356,
+            "fused": 0.8865600228309631
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "strided": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 1.020799994468689,
+            "fused": 0.8854399919509888
+          }
+        }
+      ],
+      "performance_claim": false,
+      "installed_in_inference": false,
+      "overlaps_reference_allocation": true
+    }
+  },
+  "upstream_runtime_regression": {
+    "passed": 25,
+    "failed": 1,
+    "failure": "CUDA-oriented Triton AOT produced no C artifacts on Hygon",
+    "unchanged_runtime_same_failure": true,
+    "candidate_log": "logs/metadata-cache-validation.log",
+    "original_log": "logs/metadata-cache-aot-original-check.log"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "completed": true,
+  "generation_work_reduced": false,
+  "generated_results_reused": false,
+  "model_startup_seconds": 549.5627306611277,
+  "repeated_request_comparisons": [
+    {
+      "previous": 0,
+      "current": 2,
+      "report": "outputs/session_regression/1219825/comparison-0000-0002.json",
+      "video": {
+        "exact": false,
+        "left_metadata": {
+          "width": 1344,
+          "height": 768,
+          "declared_frames": 124,
+          "average_fps": 24.0,
+          "duration_seconds": 5.166666666666667
+        },
+        "right_metadata": {
+          "width": 1344,
+          "height": 768,
+          "declared_frames": 124,
+          "average_fps": 24.0,
+          "duration_seconds": 5.166666666666667
+        },
+        "metadata_size_match": true,
+        "decoded_length_match": true,
+        "left_frames": 124,
+        "right_frames": 124,
+        "shape_mismatches": 0,
+        "different_elements": 264482211,
+        "compared_elements": 383975424,
+        "max_absolute_difference": 240,
+        "mean_absolute_difference": 1.8989896785685951,
+        "ssim_match_percent": 98.56519586336904,
+        "ssim_min_percent": 97.12007121797899,
+        "ssim_max_percent": 99.54052607335034,
+        "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+      }
+    }
+  ],
+  "total_wall_seconds": 2246.772726718802,
+  "requests": [
+    {
+      "output": "/public/home/zhanghengyu2/songshan/outputs/session_regression/1219825/case-0000/video.mp4",
+      "attention_policy": "restored",
+      "request_index": 0,
+      "generation_and_encode_seconds": 673.1832841238938,
+      "timings_seconds": {
+        "input.files_and_references": 0.09561477368697524,
+        "input.arguments": 7.656170055270195e-05,
+        "compute.condition_encoder": 4.849241027608514,
+        "input.video_vae_encode": 3.522412902675569,
+        "compute.h3_transformer": 613.199762408156,
+        "output.video_vae_decode": 42.026617255061865,
+        "output.audio_vae_decode": 1.812690685968846,
+        "generation.pipeline_total": 671.0764085841365,
+        "output.media_encode": 1.9826017306186259
+      },
+      "video_specs_passed": true,
+      "vae_math_policy": "restored"
+    },
+    {
+      "output": "/public/home/zhanghengyu2/songshan/outputs/session_regression/1219825/case-0001/video.mp4",
+      "attention_policy": "restored",
+      "request_index": 1,
+      "generation_and_encode_seconds": 302.45582243800163,
+      "timings_seconds": {
+        "input.files_and_references": 0.07221412286162376,
+        "input.arguments": 8.121179416775703e-05,
+        "compute.condition_encoder": 0.5050992802716792,
+        "input.video_vae_encode": 0.6625573919154704,
+        "compute.h3_transformer": 278.94144607754424,
+        "output.video_vae_decode": 17.826598037965596,
+        "output.audio_vae_decode": 0.2425774191506207,
+        "generation.pipeline_total": 301.1199009739794,
+        "output.media_encode": 1.242676170077175
+      },
+      "video_specs_passed": true,
+      "vae_math_policy": "restored"
+    },
+    {
+      "output": "/public/home/zhanghengyu2/songshan/outputs/session_regression/1219825/case-0002/video.mp4",
+      "attention_policy": "restored",
+      "request_index": 2,
+      "generation_and_encode_seconds": 653.034515819978,
+      "timings_seconds": {
+        "input.files_and_references": 0.07567645004019141,
+        "input.arguments": 5.2090734243392944e-05,
+        "compute.condition_encoder": 0.5159652228467166,
+        "input.video_vae_encode": 1.1588090108707547,
+        "compute.h3_transformer": 613.1328726932406,
+        "output.video_vae_decode": 31.192080238834023,
+        "output.audio_vae_decode": 0.23889145534485579,
+        "generation.pipeline_total": 651.1134151061997,
+        "output.media_encode": 1.8206679630093277
+      },
+      "video_specs_passed": true,
+      "vae_math_policy": "restored"
+    }
+  ],
+  "scope": "Complete resident 8-device sequence: public case, different canvas, public repeat",
+  "source_report": "outputs/session_regression/1219825/session.json",
+  "exact_repeat_verified": false,
+  "organizer_acceptance_passed": false,
+  "interpretation": "All three complete media generations passed specification checks; repeated public outputs differ, requiring numerical-repeatability investigation"
+}

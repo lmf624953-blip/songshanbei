@@ -29,6 +29,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/full-vae-math-check.json')
+    parser.add_argument('--optimized-decoder',action='store_true')
+    parser.add_argument('--operations',nargs='+',choices=('visual_condition','video_decode','audio_decode'),
+                        default=('visual_condition','video_decode','audio_decode'))
     args=parser.parse_args()
     files=('songshan_h3/full_vae_math.py','songshan_h3/pipeline_math.py','songshan_h3/tensor_copy.py',
            'songshan_h3/video_vae_math.py','songshan_h3/video_decoder_math.py','songshan_h3/posterior_sampling.py',
@@ -36,7 +39,8 @@ def main():
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
     report=dict(passed=False,checks=[],source_sha256=hashes,full_generation_verified=False,
                 scope='Real weights; actual visual encode helper and video/audio decoder blocks at small geometry',
-                performance_claim=False,random_inputs='Unmodified reference generators, seeds and draw order')
+                performance_claim=False,random_inputs='Unmodified reference generators, seeds and draw order',
+                optimized_decoder=args.optimized_decoder)
     try:
         from diffusers import AutoencoderKLMiniMaxH3,AutoencoderKLMiniMaxH3Audio,MiniMaxH3Scheduler
         from diffusers.video_processor import VideoProcessor
@@ -66,13 +70,15 @@ def main():
         with torch.inference_mode():
             for name,function,limit in (('visual_condition',encode,0.002),('video_decode',video_decode,0.01),
                                         ('audio_decode',audio_decode,0.002)):
+                if name not in args.operations:
+                    continue
                 expected=function()
                 original_helper=encoders.encode_vae_condition
                 original_video_call=decoders.MiniMaxH3VideoDecodeStep.__call__
                 original_audio_call=decoders.MiniMaxH3AudioDecodeStep.__call__
                 trace=OperatorTrace()
                 started=time.perf_counter()
-                with FullVaeMath(components) as adapter,trace:
+                with FullVaeMath(components,optimized_decoder=args.optimized_decoder) as adapter,trace:
                     actual=function()
                 torch.cuda.synchronize()
                 delta=actual.float()-expected.float()

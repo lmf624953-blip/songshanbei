@@ -27,7 +27,8 @@ def main():
         command.add_argument('--auxiliary-math-policy',choices=('restored','ninetoothed-aux'),
                              default='restored')
         command.add_argument('--modulation-policy',choices=('restored','ninetoothed-fused'),default='restored')
-        command.add_argument('--vae-math-policy',choices=('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae'),default='restored')
+        command.add_argument('--vae-math-policy',choices=('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae',
+                                                       'ninetoothed-fl2va-vae-optimized'),default='restored')
     single = commands.choices['fl2va']
     single.add_argument('--text', required=True)
     single.add_argument('--first-frame')

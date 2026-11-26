@@ -8,7 +8,7 @@ from types import MethodType
 
 
 class VideoDecoderMath:
-    def __init__(self,decoder,*,rope_theta):
+    def __init__(self,decoder,*,rope_theta,optimized=False):
         import torch
         from diffusers.models.autoencoders.autoencoder_kl_minimax_h3 import (
             MiniMaxH3VideoAttention,MiniMaxH3VideoTransformerBlock,MiniMaxH3VideoViTDecoder3d)
@@ -17,6 +17,26 @@ class VideoDecoderMath:
         from .video_decoder_kernels import rotary_cache,apply_rotary,scaled_residual,swiglu,zeros_like
         from .diffusers_attention import video_attention
         from .tensor_copy import cast
+        if optimized:
+            from .linear_variants import linear
+            from .decoder_fused_norm import rms_to,layer_to
+            from .attention_variants import make_variant
+            def video_attention(q,k,v):
+                output=torch.empty_like(q)
+                with torch.cuda.device(q.device):
+                    make_variant(q.shape[-1],compact_head=True,kpack=2,block_m=128,block_n=64)(
+                        q.permute(0,2,1,3),k.permute(0,2,1,3),v.permute(0,2,1,3),
+                        False,q.shape[-1]**-0.5,output.permute(0,2,1,3))
+                return output
+        def normalized(module,hidden,dtype):
+            if optimized:
+                if isinstance(module,torch.nn.RMSNorm):
+                    self.calls['fused_rms_norm']+=1
+                    return rms_to(hidden,module.weight,module.eps,dtype)
+                if isinstance(module,torch.nn.LayerNorm):
+                    self.calls['fused_layer_norm']+=1
+                    return layer_to(hidden,module.weight,module.bias,module.eps,dtype)
+            return cast(module(cast(hidden,torch.float32)),dtype)
         if not isinstance(decoder,MiniMaxH3VideoViTDecoder3d):
             raise ValueError('Expected the released MiniMax-H3 video decoder')
         self._saved=[]
@@ -45,7 +65,7 @@ class VideoDecoderMath:
                     self.calls['rotary_cache']+=1
                     for block in module.transformer_blocks:
                         hidden=block(hidden,trig)
-                    hidden=cast(module.norm_out(hidden),module.proj_out.weight.dtype)
+                    hidden=normalized(module.norm_out,hidden,module.proj_out.weight.dtype)
                     hidden=module.proj_out(hidden)[:,:patches]
                     spatial,temporal=module.patch_size,module.patch_size_t
                     hidden=hidden.view(batch,frames,height,width,module.out_channels,temporal,spatial,spatial)
@@ -54,18 +74,18 @@ class VideoDecoderMath:
             elif isinstance(module,MiniMaxH3VideoTransformerBlock):
                 def forward(module,hidden,rotary_emb=None):
                     dtype=module.attn.to_q.weight.dtype
-                    normalized=cast(module.norm1(cast(hidden,torch.float32)),dtype)
-                    hidden=scaled_residual(hidden,module.attn(normalized,rotary_emb),module.scale1)
-                    normalized=cast(module.norm2(cast(hidden,torch.float32)),dtype)
+                    norm_hidden=normalized(module.norm1,hidden,dtype)
+                    hidden=scaled_residual(hidden,module.attn(norm_hidden,rotary_emb),module.scale1)
+                    norm_hidden=normalized(module.norm2,hidden,dtype)
                     self.calls['scaled_residual']+=2
-                    return scaled_residual(hidden,module.ff(normalized),module.scale2)
+                    return scaled_residual(hidden,module.ff(norm_hidden),module.scale2)
             elif isinstance(module,MiniMaxH3VideoAttention):
                 def forward(module,hidden,rotary_emb=None):
                     q=module.to_q(hidden).unflatten(2,(module.heads,-1))
                     k=module.to_k(hidden).unflatten(2,(module.heads,-1))
                     v=module.to_v(hidden).unflatten(2,(module.heads,-1))
-                    q=cast(module.norm_q(cast(q,torch.float32)),q.dtype)
-                    k=cast(module.norm_k(cast(k,torch.float32)),k.dtype)
+                    q=normalized(module.norm_q,q,q.dtype)
+                    k=normalized(module.norm_k,k,k.dtype)
                     if rotary_emb is not None:
                         q=apply_rotary(q,rotary_emb)
                         k=apply_rotary(k,rotary_emb)

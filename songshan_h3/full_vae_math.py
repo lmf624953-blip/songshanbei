@@ -3,13 +3,13 @@ from contextlib import ExitStack
 
 
 class FullVaeMath:
-    def __init__(self,components):
+    def __init__(self,components,*,optimized_decoder=False):
         from .video_vae_math import VideoVAEMath
         from .audio_decoder_math import AudioDecoderMath
         from .pipeline_math import PipelineMath
         self._stack=ExitStack()
         try:
-            self.video=self._stack.enter_context(VideoVAEMath(components.vae))
+            self.video=self._stack.enter_context(VideoVAEMath(components.vae,optimized_decoder=optimized_decoder))
             self.audio=self._stack.enter_context(AudioDecoderMath(components.audio_vae))
             self.pipeline=self._stack.enter_context(PipelineMath(components))
         except Exception:
