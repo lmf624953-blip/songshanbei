@@ -9,7 +9,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/public/home/zhanghengyu2/songshan/logs/build-cpu-%j.log
 set -eo pipefail
-cd /public/home/zhanghengyu2/songshan
+cd "${H3_BUILD_ROOT:-/public/home/zhanghengyu2/songshan}"
 export CUDA_VISIBLE_DEVICES=""
 export HIP_VISIBLE_DEVICES=""
 export ROCR_VISIBLE_DEVICES=""
