@@ -1,0 +1,101 @@
+{
+  "completed": true,
+  "scope": "Node resource precondition observation; not model generation acceptance",
+  "failed_job": "1244761",
+  "failed_node": "f11r2n18",
+  "error": "Device allocation failed at RankWorker initialization",
+  "model_generation_executed": false,
+  "first_inference_process_sample": {
+    "card0": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "56470"
+    },
+    "card1": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "56728"
+    },
+    "card2": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "56726"
+    },
+    "card3": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "55580"
+    },
+    "card4": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "55580"
+    },
+    "card5": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "55582"
+    },
+    "card6": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "55592"
+    },
+    "card7": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "56198"
+    }
+  },
+  "probe_job": "1245976",
+  "probe_log": "/public/home/zhanghengyu2/songshan/logs/node-memory-probe-1245976.log",
+  "probe_log_sha256": "3251a538a2edb65b1658df078ac79fbc1263395f6396f73ae31ee35888d25b23",
+  "probe_observation": "High memory use and separate GPU PIDs remained after the failed job ended",
+  "retry_job": "1245975",
+  "retry_node": "f14r3n08",
+  "retry_initial_driver_usage": {
+    "card0": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card1": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card2": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card3": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card4": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card5": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card6": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    },
+    "card7": {
+      "HCU use (%)": "0.0",
+      "vram Total Memory (MiB)": "65520",
+      "vram Total Used Memory (MiB)": "2"
+    }
+  },
+  "retry_initial_resource_file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/artifacts/node-memory-1245975.json",
+  "source_or_native_libraries_changed": false,
+  "retry_generation_validation_completed": false
+}
