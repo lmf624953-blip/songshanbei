@@ -1,0 +1,682 @@
+{
+  "scope": "Local numerical operator checks; full generation and formal acceptance are separate",
+  "formal_acceptance_passed": false,
+  "reports": {
+    "attention-candidate-device.json": {
+      "device_execution_passed": true,
+      "inference_passed": false,
+      "devices": {
+        "0": [
+          {
+            "kind": "dense",
+            "nq": 4,
+            "nk": 4,
+            "q_heads": 2,
+            "kv_heads": 2,
+            "head_dim": 128,
+            "causal": false,
+            "strided": false,
+            "max_abs_error": 0.0078125
+          },
+          {
+            "kind": "dense",
+            "nq": 67,
+            "nk": 73,
+            "q_heads": 4,
+            "kv_heads": 2,
+            "head_dim": 128,
+            "causal": false,
+            "strided": true,
+            "max_abs_error": 0.0078125
+          },
+          {
+            "kind": "dense",
+            "nq": 65,
+            "nk": 65,
+            "q_heads": 2,
+            "kv_heads": 2,
+            "head_dim": 128,
+            "causal": true,
+            "strided": false,
+            "max_abs_error": 0.0078125
+          },
+          {
+            "kind": "dense",
+            "nq": 7,
+            "nk": 71,
+            "q_heads": 4,
+            "kv_heads": 2,
+            "head_dim": 128,
+            "causal": true,
+            "strided": true,
+            "max_abs_error": 0.00390625
+          },
+          {
+            "kind": "dense",
+            "nq": 67,
+            "nk": 67,
+            "q_heads": 2,
+            "kv_heads": 2,
+            "head_dim": 72,
+            "causal": false,
+            "strided": false,
+            "max_abs_error": 0.00390625
+          },
+          {
+            "kind": "varlen",
+            "sequence_lengths": [
+              5,
+              7
+            ],
+            "causal": true
+          },
+          {
+            "kind": "video_vae",
+            "batch_size": 2,
+            "head_dim": 64,
+            "max_abs_error": 0.00390625
+          },
+          {
+            "kind": "main_candidate",
+            "length": 16385,
+            "heads": 2,
+            "strided": false,
+            "dtype": "torch.bfloat16",
+            "relative_l2_error": 0.0024864831939339638,
+            "max_abs_error": 0.000244140625
+          },
+          {
+            "kind": "main_candidate",
+            "length": 40653,
+            "heads": 7,
+            "strided": true,
+            "dtype": "torch.bfloat16",
+            "relative_l2_error": 0.0024872987996786833,
+            "max_abs_error": 0.0001220703125
+          },
+          {
+            "kind": "main_candidate",
+            "length": 16403,
+            "heads": 2,
+            "strided": false,
+            "dtype": "torch.float16",
+            "relative_l2_error": 0.00031969245173968375,
+            "max_abs_error": 3.0517578125e-05
+          }
+        ]
+      },
+      "attention_policy": "score-fp32-kpack2"
+    },
+    "rotary-cache-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "length": 1,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float32",
+          "max_abs_error": 1.722574234008789e-05
+        },
+        {
+          "length": 1,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.bfloat16",
+          "max_abs_error": 0.0
+        },
+        {
+          "length": 1,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float16",
+          "max_abs_error": 0.000244140625
+        },
+        {
+          "length": 33,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float32",
+          "max_abs_error": 3.93986701965332e-05
+        },
+        {
+          "length": 33,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.bfloat16",
+          "max_abs_error": 0.001953125
+        },
+        {
+          "length": 33,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float16",
+          "max_abs_error": 0.00048828125
+        },
+        {
+          "length": 40653,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float32",
+          "max_abs_error": 7.588416337966919e-05
+        },
+        {
+          "length": 40653,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.bfloat16",
+          "max_abs_error": 0.00390625
+        },
+        {
+          "length": 40653,
+          "dimension": 16,
+          "theta": 10000.0,
+          "integer_positions": false,
+          "dtype": "torch.float16",
+          "max_abs_error": 0.00048828125
+        },
+        {
+          "length": 127,
+          "dimension": 8,
+          "theta": 10000.0,
+          "integer_positions": true,
+          "dtype": "torch.float32",
+          "max_abs_error": 3.0390918254852295e-05
+        },
+        {
+          "length": 127,
+          "dimension": 8,
+          "theta": 10000.0,
+          "integer_positions": true,
+          "dtype": "torch.bfloat16",
+          "max_abs_error": 0.001953125
+        },
+        {
+          "length": 127,
+          "dimension": 8,
+          "theta": 10000.0,
+          "integer_positions": true,
+          "dtype": "torch.float16",
+          "max_abs_error": 0.00048828125
+        },
+        {
+          "length": 65,
+          "dimension": 32,
+          "theta": 1000.0,
+          "integer_positions": false,
+          "dtype": "torch.float32",
+          "max_abs_error": 5.996227264404297e-05
+        },
+        {
+          "length": 65,
+          "dimension": 32,
+          "theta": 1000.0,
+          "integer_positions": false,
+          "dtype": "torch.bfloat16",
+          "max_abs_error": 0.00390625
+        },
+        {
+          "length": 65,
+          "dimension": 32,
+          "theta": 1000.0,
+          "integer_positions": false,
+          "dtype": "torch.float16",
+          "max_abs_error": 0.00048828125
+        }
+      ],
+      "installed_in_inference": false,
+      "oracle": "Pinned InfiniLM minimax_h3_rotary_cache Torch expression"
+    },
+    "scheduler-kernel-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.float32",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.float32",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.bfloat16",
+          "velocity_dtype": "torch.float32",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.bfloat16",
+          "velocity_dtype": "torch.float32",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.bfloat16",
+          "velocity_dtype": "torch.bfloat16",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.bfloat16",
+          "velocity_dtype": "torch.bfloat16",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float16",
+          "velocity_dtype": "torch.float32",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float16",
+          "velocity_dtype": "torch.float32",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float16",
+          "velocity_dtype": "torch.float16",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float16",
+          "velocity_dtype": "torch.float16",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.bfloat16",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.bfloat16",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.float16",
+          "shift": 12.0,
+          "steps": 49,
+          "strided": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "dtype": "torch.float32",
+          "velocity_dtype": "torch.float16",
+          "shift": 3.0,
+          "steps": 49,
+          "strided": false,
+          "max_abs_error": 0.0
+        }
+      ],
+      "pipeline_block": {
+        "steps": 49,
+        "max_abs_error": 0.0,
+        "conditioning_rows_preserved": true
+      },
+      "installed_in_inference": false,
+      "oracle": "Unmodified pinned MiniMaxH3Scheduler.step, stochastic_sampling=False"
+    },
+    "conv3d-kernel-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            1,
+            3,
+            3,
+            9,
+            11
+          ],
+          "filter_shape": [
+            8,
+            3,
+            1,
+            1,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "bias": true,
+          "strided": false,
+          "relative_l2_error": 0.00101495161652565,
+          "max_abs_error": 0.015625
+        },
+        {
+          "shape": [
+            2,
+            8,
+            5,
+            11,
+            13
+          ],
+          "filter_shape": [
+            16,
+            8,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1,
+            2,
+            2
+          ],
+          "padding": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "bias": true,
+          "strided": true,
+          "relative_l2_error": 0.0024986464995890856,
+          "max_abs_error": 0.03125
+        },
+        {
+          "shape": [
+            1,
+            8,
+            7,
+            11,
+            13
+          ],
+          "filter_shape": [
+            8,
+            8,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "dilation": [
+            1,
+            2,
+            2
+          ],
+          "bias": false,
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            3,
+            3,
+            9,
+            11
+          ],
+          "filter_shape": [
+            8,
+            3,
+            1,
+            1,
+            1
+          ],
+          "dtype": "torch.float16",
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "bias": true,
+          "strided": false,
+          "relative_l2_error": 0.00016799849981907755,
+          "max_abs_error": 0.001953125
+        },
+        {
+          "shape": [
+            2,
+            8,
+            5,
+            11,
+            13
+          ],
+          "filter_shape": [
+            16,
+            8,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.float16",
+          "stride": [
+            1,
+            2,
+            2
+          ],
+          "padding": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "bias": true,
+          "strided": true,
+          "relative_l2_error": 0.0003932057588826865,
+          "max_abs_error": 0.00390625
+        },
+        {
+          "shape": [
+            1,
+            8,
+            7,
+            11,
+            13
+          ],
+          "filter_shape": [
+            8,
+            8,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.float16",
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "dilation": [
+            1,
+            2,
+            2
+          ],
+          "bias": false,
+          "strided": false,
+          "relative_l2_error": 2.3503266888269536e-08,
+          "max_abs_error": 1.9073486328125e-06
+        }
+      ],
+      "installed_in_inference": false,
+      "limitations": [
+        "groups=1 only",
+        "zero padding only; reflected spatial padding not implemented"
+      ]
+    },
+    "ninetoothed-compiler-options-check.json": {
+      "passed": true,
+      "checks": [
+        {
+          "head_dim": 64,
+          "default_source_identical": true,
+          "forwarded_options": {
+            "enable_fp_fusion": false,
+            "kpack": 2,
+            "matrix_instr_nonkdim": 32,
+            "schedule_hint": "attention",
+            "waves_per_eu": 2
+          }
+        },
+        {
+          "head_dim": 128,
+          "default_source_identical": true,
+          "forwarded_options": {
+            "enable_fp_fusion": false,
+            "kpack": 2,
+            "matrix_instr_nonkdim": 32,
+            "schedule_hint": "attention",
+            "waves_per_eu": 2
+          }
+        }
+      ],
+      "invalid_option_cases_rejected": 8,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/__init__.py",
+      "device_execution_pending": true
+    }
+  },
+  "source_sha256": {
+    "songshan_h3/attention_kernel.py": "a9b500ff7abefe63e75174f0ccac75ba3f3f1e1ca82012843491af490e879f60",
+    "songshan_h3/attention_variants.py": "1c9c1b08753027f026b99a0d2eb42868fb82391f80f7b8ee885699650973503c",
+    "songshan_h3/attention_policy.py": "a7fa916dd76931567788f9039043731b325f26b770b2162ae7c8e7ed4b14efbf",
+    "songshan_h3/rotary_cache.py": "a51cb9f08a47f71fea6ee740aa9abdcf014a6c2dc67ccafb3c93bf08cbcb1f73",
+    "songshan_h3/scheduler_kernel.py": "6c8f188d30ceeede5b5319ad9caff8a98a202ad4e1601b2e292ac8e3e6b44d46",
+    "songshan_h3/conv3d_kernel.py": "538b7425f3fba5ece202342d872fea9ff71dc9aa4ae355d4ac976d137b12cac7",
+    "songshan_h3/auxiliary_adapters.py": "7afffea7937f29d4e24e0d3ca817391c59ea042d09b311e1c88884e46ce25e51",
+    "patches/ninetoothed/0001-hip-jit-compiler-options.patch": "23b8ca4a08cc20ea3521b81b7bf1eced472244db3df04f585f5a898422900e4a"
+  }
+}

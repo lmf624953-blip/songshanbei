@@ -1,0 +1,1779 @@
+{
+  "scope": "Synthetic operator-only experiments, including overlap with independent reference model loading",
+  "end_to_end_speedup_verified": false,
+  "sweeps": {
+    "attention-tuning-1219265.json": {
+      "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6261-3537-6131-316134306131, pci_bus_id=85, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "results": [
+        {
+          "workload": "main",
+          "configuration": {
+            "name": "restored_baseline"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.51686096191406,
+          "timing_samples_ms": [
+            152.60948181152344,
+            152.51686096191406,
+            152.470458984375,
+            152.59078979492188,
+            152.62757873535156,
+            152.5015106201172,
+            152.46981811523438
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.45797729492188,
+          "timing_samples_ms": [
+            152.43670654296875,
+            152.43878173828125,
+            152.45797729492188,
+            152.59158325195312,
+            152.45079040527344,
+            152.47702026367188,
+            152.5198974609375
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 271.9863586425781,
+          "timing_samples_ms": [
+            271.926513671875,
+            271.3106994628906,
+            272.2671813964844,
+            271.9863586425781,
+            272.0004577636719,
+            271.7261962890625,
+            272.0007629394531
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 272.3961181640625,
+          "timing_samples_ms": [
+            272.0071716308594,
+            272.908935546875,
+            272.21453857421875,
+            272.9580383300781,
+            272.3961181640625,
+            272.0262145996094,
+            272.57867431640625
+          ],
+          "sampled_relative_l2_error": 0.0030579203739762306,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 302.44317626953125,
+          "timing_samples_ms": [
+            302.6189880371094,
+            302.2329406738281,
+            302.44317626953125,
+            302.53692626953125,
+            302.4150085449219,
+            302.36187744140625,
+            302.7185363769531
+          ],
+          "sampled_relative_l2_error": 0.0030579203739762306,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 32,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 202.61297607421875,
+          "timing_samples_ms": [
+            202.55938720703125,
+            202.61297607421875,
+            202.5987548828125,
+            202.6710662841797,
+            202.62098693847656,
+            202.63027954101562,
+            202.5553741455078
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 32,
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 178.45172119140625,
+          "timing_samples_ms": [
+            178.38516235351562,
+            178.4053192138672,
+            178.4102783203125,
+            178.5362091064453,
+            178.51541137695312,
+            178.50164794921875,
+            178.45172119140625
+          ],
+          "sampled_relative_l2_error": 0.00305227842181921,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 319.1682434082031,
+          "timing_samples_ms": [
+            319.1682434082031,
+            318.81097412109375,
+            319.34600830078125,
+            319.72216796875,
+            318.9791259765625,
+            319.0652160644531,
+            319.4480895996094
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 285.1233215332031,
+          "timing_samples_ms": [
+            285.0145263671875,
+            285.1233215332031,
+            284.9454040527344,
+            285.0830078125,
+            285.1370849609375,
+            285.7090759277344,
+            285.1302185058594
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 366.9839172363281,
+          "timing_samples_ms": [
+            367.0322265625,
+            367.0784606933594,
+            367.64166259765625,
+            366.08294677734375,
+            366.6090087890625,
+            366.9839172363281,
+            366.97894287109375
+          ],
+          "sampled_relative_l2_error": 0.0030579203739762306,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 128,
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 409.7560729980469,
+          "timing_samples_ms": [
+            409.0821533203125,
+            409.7560729980469,
+            408.9693298339844,
+            409.7803649902344,
+            409.1296691894531,
+            409.80853271484375,
+            410.0250244140625
+          ],
+          "sampled_relative_l2_error": 0.0030579203739762306,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 596.8760986328125,
+          "timing_samples_ms": [
+            596.217041015625,
+            598.2232666015625,
+            596.8760986328125,
+            596.7286987304688,
+            599.5596313476562,
+            596.3965454101562,
+            597.7283935546875
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 2
+          },
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 93, in main\n    record.update(run_case(function, shape, args.repeats), passed=True)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 27, in run_case\n    function(q, k, v, causal, scale, output)\n  File \"/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/ninetoothed/src/ninetoothed/compiler/runtime.py\", line 106, in __call__\n    return self._launch(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/ninetoothed/src/ninetoothed/compiler/runtime.py\", line 1063, in verified\n    return prepared.invoker(\n           ^^^^^^^^^^^^^^^^^\n  File \"/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/ninetoothed/src/ninetoothed/compiler/runtime.py\", line 1219, in invoke\n    result = invocation_plan(values, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/ninetoothed/src/ninetoothed/backends/materializers/triton.py\", line 309, in __call__\n    self.call(args, kwargs)\n  File \"<ninetoothed-triton-invocation>\", line 2, in invoke\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 419, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 756, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 490, in launch_metadata\n    self._init_handles()\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 464, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 456, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 81920, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\n"
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.40054321289062,
+          "timing_samples_ms": [
+            144.34518432617188,
+            144.54150390625,
+            144.2752685546875,
+            144.40054321289062,
+            144.49398803710938,
+            144.63909912109375,
+            144.36102294921875
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 266.343994140625,
+          "timing_samples_ms": [
+            266.343994140625,
+            266.3433532714844,
+            266.683349609375,
+            266.324951171875,
+            266.5697326660156,
+            266.5567932128906,
+            266.2003173828125
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "compact_head": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.49095153808594,
+          "timing_samples_ms": [
+            152.5533447265625,
+            152.4189453125,
+            152.53350830078125,
+            152.49095153808594,
+            152.52662658691406,
+            152.4896697998047,
+            152.45494079589844
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        }
+      ],
+      "benchmark_kind": "operator experiment; not end-to-end generation"
+    },
+    "attention-expanded-overlap-1218994.json": {
+      "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6264-6430-3664-643031393231, pci_bus_id=245, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "results": [
+        {
+          "workload": "main",
+          "configuration": {
+            "name": "restored_baseline"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.57225036621094,
+          "timing_samples_ms": [
+            152.60682678222656,
+            152.45465087890625,
+            152.4876251220703,
+            152.57371520996094,
+            152.57225036621094,
+            152.47274780273438,
+            152.57803344726562
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.596435546875,
+          "timing_samples_ms": [
+            144.60874938964844,
+            144.58169555664062,
+            144.45547485351562,
+            144.7213897705078,
+            144.6458740234375,
+            144.3207550048828,
+            144.596435546875
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 2,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 310.7257995605469,
+          "timing_samples_ms": [
+            311.0476989746094,
+            310.2649841308594,
+            310.29315185546875,
+            310.7257995605469,
+            311.0816345214844,
+            310.0709228515625,
+            310.73956298828125
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 1,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 865.936767578125,
+          "timing_samples_ms": [
+            864.645263671875,
+            865.936767578125,
+            866.267822265625,
+            867.1985473632812,
+            865.2828979492188,
+            863.0023803710938,
+            867.1005859375
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 2,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 381.1363220214844,
+          "timing_samples_ms": [
+            381.21136474609375,
+            380.06256103515625,
+            381.089599609375,
+            381.1803283691406,
+            381.2095947265625,
+            381.1363220214844,
+            381.0492858886719
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 3,
+            "score_scaling": true
+          },
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 121, in main\n    record.update(run_case(function, shape, args.repeats), passed=True)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 28, in run_case\n    function(q, k, v, causal, scale, output)\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 106, in __call__\n    return self._launch(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 1063, in verified\n    return prepared.invoker(\n           ^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 1219, in invoke\n    result = invocation_plan(values, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/backends/materializers/triton.py\", line 309, in __call__\n    self.call(args, kwargs)\n  File \"<ninetoothed-triton-invocation>\", line 2, in invoke\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 419, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 756, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 490, in launch_metadata\n    self._init_handles()\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 464, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 456, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 106496, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\n"
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 2,
+            "num_stages": 2,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 1097.108154296875,
+          "timing_samples_ms": [
+            1099.2471923828125,
+            1100.7147216796875,
+            1095.0537109375,
+            1093.9052734375,
+            1102.9725341796875,
+            1097.108154296875,
+            1091.9876708984375
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 32,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 243.70101928710938,
+          "timing_samples_ms": [
+            243.85142517089844,
+            243.42005920410156,
+            243.70101928710938,
+            243.347900390625,
+            243.6235809326172,
+            243.8690185546875,
+            243.83990478515625
+          ],
+          "sampled_relative_l2_error": 0.0024859157856553793,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 32,
+            "block_n": 128,
+            "num_warps": 2,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 531.72314453125,
+          "timing_samples_ms": [
+            533.6441040039062,
+            529.0834350585938,
+            531.4232788085938,
+            532.397705078125,
+            531.72314453125,
+            530.32666015625,
+            531.76904296875
+          ],
+          "sampled_relative_l2_error": 0.0024859157856553793,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 32,
+            "block_n": 64,
+            "num_warps": 2,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 159.18505859375,
+          "timing_samples_ms": [
+            159.46266174316406,
+            159.2039337158203,
+            159.36746215820312,
+            159.18505859375,
+            159.11080932617188,
+            159.01242065429688,
+            158.9039306640625
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 2,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 585.3845825195312,
+          "timing_samples_ms": [
+            586.2600708007812,
+            584.6951293945312,
+            585.8092041015625,
+            585.331787109375,
+            585.29541015625,
+            586.56005859375,
+            585.3845825195312
+          ],
+          "sampled_relative_l2_error": 0.0024859157856553793,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 2,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 651.34375,
+          "timing_samples_ms": [
+            649.4419555664062,
+            653.5046997070312,
+            651.34375,
+            649.5213623046875,
+            653.5109252929688,
+            653.1227416992188,
+            650.9749145507812
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 32,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 150.7200927734375,
+          "timing_samples_ms": [
+            150.78233337402344,
+            150.6352996826172,
+            150.76170349121094,
+            150.68905639648438,
+            150.7200927734375,
+            150.9180145263672,
+            150.68698120117188
+          ],
+          "sampled_relative_l2_error": 0.002463684417307377,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 256,
+            "block_n": 32,
+            "num_warps": 8,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 546.8810424804688,
+          "timing_samples_ms": [
+            547.3259887695312,
+            547.632080078125,
+            546.8810424804688,
+            547.1231079101562,
+            546.6759033203125,
+            546.84423828125,
+            546.6346435546875
+          ],
+          "sampled_relative_l2_error": 0.002463684417307377,
+          "sampled_max_abs_error": 0.0001220703125
+        }
+      ],
+      "suite": "expanded",
+      "slurm_job_id": "1218994",
+      "visible_devices": "7",
+      "benchmark_kind": "operator experiment; not end-to-end generation"
+    },
+    "attention-compiler-overlap-1218994.json": {
+      "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6264-6430-3664-643031393231, pci_bus_id=245, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "results": [
+        {
+          "workload": "main",
+          "configuration": {
+            "name": "restored_baseline"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.6337127685547,
+          "timing_samples_ms": [
+            152.5231475830078,
+            152.75067138671875,
+            152.6500244140625,
+            152.6337127685547,
+            159.81146240234375,
+            152.58010864257812,
+            152.62667846679688
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.37754821777344,
+          "timing_samples_ms": [
+            144.64251708984375,
+            144.7172393798828,
+            144.48699951171875,
+            144.18667602539062,
+            144.37754821777344,
+            144.27467346191406,
+            144.3663787841797
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 1
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.46043395996094,
+          "timing_samples_ms": [
+            144.42843627929688,
+            144.52027893066406,
+            144.50970458984375,
+            144.40362548828125,
+            144.46043395996094,
+            144.32763671875,
+            144.6573944091797
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 287.3582763671875,
+          "timing_samples_ms": [
+            288.1448669433594,
+            287.45989990234375,
+            287.1568603515625,
+            287.0522155761719,
+            287.3582763671875,
+            286.77703857421875,
+            287.6984558105469
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 3
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 438.7980651855469,
+          "timing_samples_ms": [
+            436.3680114746094,
+            439.0310363769531,
+            439.0443115234375,
+            437.14910888671875,
+            439.24127197265625,
+            437.3646545410156,
+            438.7980651855469
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 4
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 603.4534912109375,
+          "timing_samples_ms": [
+            604.085205078125,
+            602.2207641601562,
+            603.4534912109375,
+            603.6182861328125,
+            603.8386840820312,
+            601.7161254882812,
+            603.3587646484375
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 8
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 1448.2791748046875,
+          "timing_samples_ms": [
+            1447.8936767578125,
+            1449.2578125,
+            1448.2498779296875,
+            1448.6353759765625,
+            1448.03271484375,
+            1449.826171875,
+            1448.2791748046875
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "schedule_hint": "attention"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.42568969726562,
+          "timing_samples_ms": [
+            144.48345947265625,
+            144.4936981201172,
+            144.5484161376953,
+            144.30889892578125,
+            144.42568969726562,
+            144.40089416503906,
+            144.2559356689453
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 138.4189910888672,
+          "timing_samples_ms": [
+            138.5426788330078,
+            138.4189910888672,
+            138.407958984375,
+            138.44747924804688,
+            138.44906616210938,
+            138.41146850585938,
+            138.37339782714844
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "kpack": 4
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 151.57913208007812,
+          "timing_samples_ms": [
+            151.56777954101562,
+            151.57913208007812,
+            151.54873657226562,
+            151.619140625,
+            151.6072998046875,
+            151.61048889160156,
+            151.56568908691406
+          ],
+          "sampled_relative_l2_error": 0.0024694190360605717,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "matrix_instr_nonkdim": 16
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.58665466308594,
+          "timing_samples_ms": [
+            144.66505432128906,
+            144.39993286132812,
+            144.58665466308594,
+            144.61721801757812,
+            144.6400909423828,
+            144.3853759765625,
+            144.54296875
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "matrix_instr_nonkdim": 32
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 6705.85888671875,
+          "timing_samples_ms": [
+            6708.240234375,
+            6705.14013671875,
+            6705.85888671875,
+            6704.0439453125,
+            6703.072265625,
+            6706.943359375,
+            6707.140625
+          ],
+          "sampled_relative_l2_error": 0.0024690923746675253,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 2,
+            "schedule_hint": "attention"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 287.318115234375,
+          "timing_samples_ms": [
+            287.33746337890625,
+            288.2358703613281,
+            287.1965026855469,
+            287.318115234375,
+            286.8531494140625,
+            286.9065856933594,
+            287.6222839355469
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "waves_per_eu": 2,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 285.8715515136719,
+          "timing_samples_ms": [
+            285.70098876953125,
+            286.62274169921875,
+            285.7011413574219,
+            285.90594482421875,
+            285.8715515136719,
+            286.3896179199219,
+            285.5528259277344
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "matrix_instr_nonkdim": 32,
+            "kpack": 2
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 6707.087890625,
+          "timing_samples_ms": [
+            6707.087890625,
+            6707.53076171875,
+            6708.11328125,
+            6708.89013671875,
+            6704.03515625,
+            6703.97412109375,
+            6706.09912109375
+          ],
+          "sampled_relative_l2_error": 0.0024690923746675253,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "score_scaling": true,
+            "matrix_instr_nonkdim": 32,
+            "schedule_hint": "attention"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 6706.26123046875,
+          "timing_samples_ms": [
+            6705.7158203125,
+            6706.4208984375,
+            6705.32080078125,
+            6706.88232421875,
+            6712.5234375,
+            6706.26123046875,
+            6704.74267578125
+          ],
+          "sampled_relative_l2_error": 0.0024690923746675253,
+          "sampled_max_abs_error": 0.0001220703125
+        }
+      ],
+      "suite": "compiler",
+      "slurm_job_id": "1218994",
+      "visible_devices": "7",
+      "benchmark_kind": "operator experiment; not end-to-end generation"
+    },
+    "attention-specialized-overlap-1218994.json": {
+      "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6330-3532-3366-643432393231, pci_bus_id=119, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "results": [
+        {
+          "workload": "main",
+          "configuration": {
+            "name": "restored_baseline"
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 152.5084686279297,
+          "timing_samples_ms": [
+            152.49453735351562,
+            152.5209503173828,
+            152.5084686279297,
+            152.4611053466797,
+            152.5342254638672,
+            152.4359893798828,
+            152.5673370361328
+          ],
+          "sampled_relative_l2_error": 0.003056241199374199,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 1,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 144.61997985839844,
+          "timing_samples_ms": [
+            144.6351776123047,
+            144.61903381347656,
+            144.616943359375,
+            144.60768127441406,
+            144.63279724121094,
+            144.6268768310547,
+            144.61997985839844
+          ],
+          "sampled_relative_l2_error": 0.002472990658134222,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 137.4886474609375,
+          "timing_samples_ms": [
+            137.59120178222656,
+            137.51568603515625,
+            137.4783935546875,
+            137.48095703125,
+            137.4886474609375,
+            137.48240661621094,
+            137.55728149414062
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 264.1297302246094,
+          "timing_samples_ms": [
+            262.8572692871094,
+            264.0593566894531,
+            265.20159912109375,
+            264.1724548339844,
+            263.5927734375,
+            265.1796875,
+            264.1297302246094
+          ],
+          "sampled_relative_l2_error": 0.002490295097231865,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 237.4713592529297,
+          "timing_samples_ms": [
+            237.4663848876953,
+            237.4713592529297,
+            237.2372589111328,
+            237.4875030517578,
+            236.99118041992188,
+            237.87693786621094,
+            237.6710205078125
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 274.5966491699219,
+          "timing_samples_ms": [
+            274.6580810546875,
+            274.0777587890625,
+            274.9457702636719,
+            274.5966491699219,
+            275.31793212890625,
+            273.8425598144531,
+            273.72064208984375
+          ],
+          "sampled_relative_l2_error": 0.002490295097231865,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 2,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 336.3691101074219,
+          "timing_samples_ms": [
+            336.3513488769531,
+            336.3675231933594,
+            336.3691101074219,
+            336.382080078125,
+            336.3841552734375,
+            336.31744384765625,
+            336.4923095703125
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 64,
+            "block_n": 128,
+            "num_warps": 4,
+            "num_stages": 2,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 132, in main\n    record.update(run_case(function, shape, args.repeats), passed=True)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/scripts/benchmark_attention.py\", line 28, in run_case\n    function(q, k, v, causal, scale, output)\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 106, in __call__\n    return self._launch(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 1063, in verified\n    return prepared.invoker(\n           ^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/compiler/runtime.py\", line 1219, in invoke\n    result = invocation_plan(values, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/backends/materializers/triton.py\", line 309, in __call__\n    self.call(args, kwargs)\n  File \"<ninetoothed-triton-invocation>\", line 2, in invoke\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 419, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/runtime/jit.py\", line 756, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 490, in launch_metadata\n    self._init_handles()\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 464, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"/public/home/zhanghengyu2/songshan/.venv/lib/python3.11/site-packages/triton/compiler/compiler.py\", line 456, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 81920, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\n"
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 128,
+            "block_n": 64,
+            "num_warps": 8,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 287.67919921875,
+          "timing_samples_ms": [
+            287.67919921875,
+            286.5987243652344,
+            287.8636779785156,
+            287.91375732421875,
+            288.2596740722656,
+            287.24591064453125,
+            286.4587097167969
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        },
+        {
+          "workload": "main",
+          "configuration": {
+            "block_m": 32,
+            "block_n": 64,
+            "num_warps": 4,
+            "num_stages": 1,
+            "kpack": 2,
+            "score_scaling": true,
+            "specialize_shape": true
+          },
+          "passed": true,
+          "shape": [
+            1,
+            40653,
+            40653,
+            7,
+            7,
+            128,
+            false
+          ],
+          "milliseconds": 176.8982391357422,
+          "timing_samples_ms": [
+            176.9147186279297,
+            176.8982391357422,
+            176.87088012695312,
+            176.92095947265625,
+            176.9060821533203,
+            176.89280700683594,
+            176.88543701171875
+          ],
+          "sampled_relative_l2_error": 0.002469973871484399,
+          "sampled_max_abs_error": 0.0001220703125
+        }
+      ],
+      "suite": "specialized",
+      "slurm_job_id": "1218994",
+      "visible_devices": "3",
+      "benchmark_kind": "operator experiment; not end-to-end generation"
+    }
+  }
+}

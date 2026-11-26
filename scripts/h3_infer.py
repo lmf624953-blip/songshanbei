@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compatible FL2VA inference and sequential requests with resident weights."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -85,6 +86,23 @@ def main():
                 report['requests'].append(result)
                 report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
                 print(json.dumps(result,ensure_ascii=False), flush=True)
+        # Compare repeated identical requests after full execution. This checks
+        # state reuse; generation always ran independently for every request.
+        if args.command == 'batch':
+            from compare_outputs import compare
+            seen={}
+            report['repeated_request_comparisons']=[]
+            for index,result in enumerate(report['requests']):
+                signature=dict(configuration=result['configuration'],images=result['input_image_sha256'])
+                fingerprint=hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
+                if fingerprint in seen:
+                    previous=seen[fingerprint]
+                    path=report_path.parent/f'comparison-{previous:04d}-{index:04d}.json'
+                    metrics=compare(report['requests'][previous]['output'],result['output'],path)
+                    report['repeated_request_comparisons'].append(
+                        dict(previous=previous,current=index,report=str(path),video=metrics['video']))
+                else:
+                    seen[fingerprint]=index
         report['completed'] = True
         return 0
     except Exception:

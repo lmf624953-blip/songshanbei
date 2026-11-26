@@ -93,15 +93,21 @@ class H3Session:
             configure(attention_policy)
             from .auxiliary_adapters import configure as configure_auxiliary
             configure_auxiliary(auxiliary_math_policy)
+            modules=None
             if trace_attention:
                 start_trace()
+                from .module_trace import ModuleTrace
+                modules=ModuleTrace(dict(video_vae=self.pipe.vae,audio_vae=self.pipe.audio_vae))
             try:
                 report = self._generate(request, validate_media=validate_media,
                                         attention_policy=attention_policy)
             finally:
                 trace = finish_trace() if trace_attention else []
+                if modules is not None:
+                    modules.close()
             if trace_attention:
                 report['attention_shape_trace'] = trace
+                report['vae_module_trace'] = modules.report()
             report['auxiliary_math_policy'] = auxiliary_math_policy
             return report
 
@@ -154,6 +160,9 @@ class H3Session:
                           model_weights_resident=True, weights_reused=self._request_count > 0,
                           generated_results_reused=False)
             report['requested_dimensions'] = dict(height=args.height, width=args.width)
+            report['input_image_sha256'] = {
+                name:hashlib.sha256(Path(getattr(args,name)).read_bytes()).hexdigest()
+                for name in ('first_frame','last_frame') if getattr(args,name) is not None}
             report['configuration'].update(height=height, width=width, fps=self.entry.FPS,
                                            gpus=list(self.gpus))
             if validate_media:
