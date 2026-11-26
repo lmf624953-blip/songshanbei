@@ -1,0 +1,1670 @@
+{
+  "scope": "Real decoder/component experiments on card 0 overlapping independent reference allocation",
+  "end_to_end_speedup_verified": false,
+  "organizer_acceptance_passed": false,
+  "checks": {
+    "decoder-qkv-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            17,
+            64
+          ],
+          "strided": true,
+          "bias": true,
+          "relative_l2_errors": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "milliseconds": {
+            "separate": 1.376359025016427,
+            "packed": 0.3207121044397354
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "strided": false,
+          "bias": true,
+          "relative_l2_errors": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "milliseconds": {
+            "separate": 1.6917809844017029,
+            "packed": 0.7038239855319262
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "strided": true,
+          "bias": false,
+          "relative_l2_errors": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "milliseconds": {
+            "separate": 2.539744833484292,
+            "packed": 2.333234064280987
+          }
+        }
+      ],
+      "overlaps_reference_allocation": true,
+      "performance_claim": false,
+      "installed_in_inference": false
+    },
+    "decoder-norm-rope-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            20,
+            4,
+            64
+          ],
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 0.5616000294685364,
+            "fused": 0.3134399950504303
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "strided": false,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 1.0062400102615356,
+            "fused": 0.8865600228309631
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "strided": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 1.020799994468689,
+            "fused": 0.8854399919509888
+          }
+        }
+      ],
+      "performance_claim": false,
+      "installed_in_inference": false,
+      "overlaps_reference_allocation": true
+    },
+    "vision-processor-math-check": {
+      "passed": true,
+      "checks": [
+        {
+          "image_sizes": [
+            [
+              1920,
+              1080
+            ]
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "bf16_conditioner_input_exact": true,
+          "adapter_calls": {
+            "vision_pixel_affine": 1
+          },
+          "operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.to.device": 1,
+            "aten.view.default": 2,
+            "aten.permute.default": 2,
+            "aten.stack.default": 2,
+            "aten.reshape.default": 5,
+            "aten._upsample_bicubic2d_aa.vec": 1,
+            "aten.select.int": 2,
+            "aten.to.dtype_layout": 2,
+            "aten.detach_.default": 3,
+            "aten.empty.memory_format": 1,
+            "aten.as_strided.default": 4,
+            "aten.unsqueeze.default": 1,
+            "aten.expand.default": 1,
+            "aten.cat.default": 1
+          }
+        },
+        {
+          "image_sizes": [
+            [
+              160,
+              96
+            ]
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "bf16_conditioner_input_exact": true,
+          "adapter_calls": {
+            "vision_pixel_affine": 1
+          },
+          "operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.to.device": 1,
+            "aten.view.default": 2,
+            "aten.permute.default": 2,
+            "aten.stack.default": 2,
+            "aten.reshape.default": 5,
+            "aten._upsample_bicubic2d_aa.vec": 1,
+            "aten.select.int": 2,
+            "aten.to.dtype_layout": 2,
+            "aten.detach_.default": 3,
+            "aten.empty.memory_format": 1,
+            "aten.as_strided.default": 4,
+            "aten.unsqueeze.default": 1,
+            "aten.expand.default": 1,
+            "aten.cat.default": 1
+          }
+        },
+        {
+          "image_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              160,
+              96
+            ]
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "bf16_conditioner_input_exact": true,
+          "adapter_calls": {
+            "vision_pixel_affine": 2
+          },
+          "operator_calls": {
+            "aten.lift_fresh.default": 7,
+            "aten.to.device": 2,
+            "aten.view.default": 4,
+            "aten.permute.default": 4,
+            "aten.stack.default": 4,
+            "aten.reshape.default": 10,
+            "aten._upsample_bicubic2d_aa.vec": 2,
+            "aten.select.int": 4,
+            "aten.to.dtype_layout": 4,
+            "aten.detach_.default": 5,
+            "aten.empty.memory_format": 2,
+            "aten.unsqueeze.default": 2,
+            "aten.expand.default": 2,
+            "aten.cat.default": 1
+          }
+        }
+      ],
+      "source_sha256": "c076608520083d79236654fef5ef4efac2406be4fb486e25f872e873ae16cf72",
+      "full_generation_verified": false
+    },
+    "full-vae-vision-composition-check": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "video_decode",
+          "output_shape": [
+            1,
+            22,
+            3,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.0036964190658181906,
+          "max_abs_error": 0.021468758583068848,
+          "candidate_including_jit_seconds": 12.81196122081019,
+          "adapters": {
+            "video": {
+              "post_quant_conv": 1
+            },
+            "video_encoder": {},
+            "video_decoder": {
+              "linear": 110,
+              "rotary_cache": 1,
+              "fused_rms_norm": 72,
+              "packed_qkv": 36,
+              "fused_norm_rotary": 72,
+              "attention": 36,
+              "scaled_residual": 72,
+              "swiglu": 36,
+              "fused_layer_norm": 1
+            },
+            "audio": {},
+            "pipeline": {
+              "video_decode_affine": 1
+            },
+            "vision_processor": {}
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 228,
+            "aten.empty.memory_format": 224,
+            "aten.view.default": 223,
+            "aten.as_strided.default": 978,
+            "aten.alias.default": 2,
+            "aten.permute.default": 147,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 6,
+            "aten.empty_like.default": 217,
+            "aten.cat.default": 4,
+            "aten.chunk.default": 72,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1,
+            "aten.select.int": 1,
+            "aten.stack.default": 1
+          }
+        },
+        {
+          "operation": "vision_condition",
+          "output_shape": [
+            8160,
+            1536
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "candidate_including_jit_seconds": 0.7064950820058584,
+          "adapters": {
+            "video": {},
+            "video_encoder": {},
+            "video_decoder": {},
+            "audio": {},
+            "pipeline": {},
+            "vision_processor": {
+              "vision_pixel_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.to.device": 1,
+            "aten.view.default": 2,
+            "aten.permute.default": 2,
+            "aten.stack.default": 2,
+            "aten.reshape.default": 5,
+            "aten._upsample_bicubic2d_aa.vec": 1,
+            "aten.select.int": 2,
+            "aten.to.dtype_layout": 2,
+            "aten.detach_.default": 3,
+            "aten.empty.memory_format": 1,
+            "aten.as_strided.default": 4,
+            "aten.unsqueeze.default": 1,
+            "aten.expand.default": 1,
+            "aten.cat.default": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/full_vae_math.py": "2ba761c81c9460d9a53cd12ec9673543dec5c53e44db5332ffd48c4b7f043a74",
+        "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+        "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+        "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+        "songshan_h3/video_decoder_math.py": "db5635f39d254e5ae095053cdffc9f7db3f0fe190e641a5aacc0d5b523b92a47",
+        "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/vision_processor_math.py": "c076608520083d79236654fef5ef4efac2406be4fb486e25f872e873ae16cf72",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e"
+      },
+      "full_generation_verified": false,
+      "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+      "performance_claim": false,
+      "random_inputs": "Unmodified reference generators, seeds and draw order",
+      "optimized_decoder": true,
+      "operations": [
+        "video_decode",
+        "vision_condition"
+      ],
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py"
+    },
+    "decoder-swiglu-linear-check": {
+      "results": [
+        {
+          "shape": [
+            1,
+            34,
+            64
+          ],
+          "outputs": 128,
+          "layout": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 0.6013829261064529,
+            "fused": 0.3604430239647627
+          }
+        },
+        {
+          "shape": [
+            1,
+            34,
+            64
+          ],
+          "outputs": 128,
+          "layout": [
+            64,
+            128,
+            32,
+            4,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 0.5778840277343988,
+            "fused": 0.3572918940335512
+          }
+        },
+        {
+          "shape": [
+            1,
+            34,
+            64
+          ],
+          "outputs": 128,
+          "layout": [
+            128,
+            128,
+            32,
+            8,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 0.5844240076839924,
+            "fused": 0.3537018783390522
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "outputs": 8192,
+          "layout": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 2.108221873641014,
+            "fused": 3.6007121670991182
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "outputs": 8192,
+          "layout": [
+            64,
+            128,
+            32,
+            4,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 2.105293096974492,
+            "fused": 2.6039457879960537
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            2048
+          ],
+          "outputs": 8192,
+          "layout": [
+            128,
+            128,
+            32,
+            8,
+            2
+          ],
+          "passed": true,
+          "relative_l2_error": 0.0,
+          "milliseconds": {
+            "separate": 2.1093632094562054,
+            "fused": 1.5927290078252554
+          }
+        }
+      ],
+      "end_to_end_speedup_verified": false,
+      "overlaps_reference_allocation": true
+    },
+    "video-decoder-gated-projection-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0020386632531881332,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 14.005826479988173,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002152586355805397,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 1.1616763258352876,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0018512712558731437,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 5.691180502995849,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.15987188392318785,
+              "samples_seconds": [
+                0.15863992692902684,
+                0.16093115089461207,
+                0.15987188392318785
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.1640473990701139,
+              "samples_seconds": [
+                0.17139534302987158,
+                0.1640473990701139,
+                0.16322521399706602
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "0ac24db4a3b49bdc0ce14a88a573033a8fd4ebd84be3ba3099be37bccf178369",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f"
+      },
+      "optimized": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py",
+      "load_seconds": 42.21790411998518,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "full-vae-gated-projection-check": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "video_decode",
+          "output_shape": [
+            1,
+            22,
+            3,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.0036964190658181906,
+          "max_abs_error": 0.021468758583068848,
+          "candidate_including_jit_seconds": 17.851588514866307,
+          "adapters": {
+            "video": {
+              "post_quant_conv": 1
+            },
+            "video_encoder": {},
+            "video_decoder": {
+              "linear": 74,
+              "rotary_cache": 1,
+              "fused_rms_norm": 72,
+              "packed_qkv": 36,
+              "fused_norm_rotary": 72,
+              "attention": 36,
+              "scaled_residual": 72,
+              "fused_linear_swiglu": 36,
+              "fused_layer_norm": 1
+            },
+            "audio": {},
+            "pipeline": {
+              "video_decode_affine": 1
+            },
+            "vision_processor": {}
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 228,
+            "aten.empty.memory_format": 224,
+            "aten.view.default": 223,
+            "aten.as_strided.default": 1540,
+            "aten.alias.default": 2,
+            "aten.permute.default": 147,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 6,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 4,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1,
+            "aten.select.int": 1,
+            "aten.stack.default": 1
+          }
+        },
+        {
+          "operation": "vision_condition",
+          "output_shape": [
+            8160,
+            1536
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "candidate_including_jit_seconds": 0.948304272023961,
+          "adapters": {
+            "video": {},
+            "video_encoder": {},
+            "video_decoder": {},
+            "audio": {},
+            "pipeline": {},
+            "vision_processor": {
+              "vision_pixel_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.to.device": 1,
+            "aten.view.default": 2,
+            "aten.permute.default": 2,
+            "aten.stack.default": 2,
+            "aten.reshape.default": 5,
+            "aten._upsample_bicubic2d_aa.vec": 1,
+            "aten.select.int": 2,
+            "aten.to.dtype_layout": 2,
+            "aten.detach_.default": 3,
+            "aten.empty.memory_format": 1,
+            "aten.as_strided.default": 4,
+            "aten.unsqueeze.default": 1,
+            "aten.expand.default": 1,
+            "aten.cat.default": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/full_vae_math.py": "2ba761c81c9460d9a53cd12ec9673543dec5c53e44db5332ffd48c4b7f043a74",
+        "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+        "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+        "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+        "songshan_h3/video_decoder_math.py": "0ac24db4a3b49bdc0ce14a88a573033a8fd4ebd84be3ba3099be37bccf178369",
+        "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/vision_processor_math.py": "c076608520083d79236654fef5ef4efac2406be4fb486e25f872e873ae16cf72",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f"
+      },
+      "full_generation_verified": false,
+      "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+      "performance_claim": false,
+      "random_inputs": "Unmodified reference generators, seeds and draw order",
+      "optimized_decoder": true,
+      "operations": [
+        "video_decode",
+        "vision_condition"
+      ],
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/__init__.py"
+    },
+    "decoder-grouped-norm-check": {
+      "results": [
+        {
+          "shape": [
+            2,
+            13,
+            7,
+            64
+          ],
+          "rows": 4,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 4,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.29308092780411243,
+            "grouped": 0.2538010012358427
+          }
+        },
+        {
+          "shape": [
+            2,
+            13,
+            7,
+            64
+          ],
+          "rows": 8,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 8,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.2748318947851658,
+            "grouped": 0.25381194427609444
+          }
+        },
+        {
+          "shape": [
+            2,
+            13,
+            7,
+            64
+          ],
+          "rows": 16,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 16,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.2705319784581661,
+            "grouped": 0.2459611278027296
+          }
+        },
+        {
+          "shape": [
+            2,
+            13,
+            7,
+            64
+          ],
+          "rows": 32,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 32,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.2695620059967041,
+            "grouped": 0.2518219407647848
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 4,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 4,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.45772199518978596,
+            "grouped": 0.27836114168167114
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 8,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 8,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.46584196388721466,
+            "grouped": 0.25428086519241333
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 16,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 16,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.46243309043347836,
+            "grouped": 0.24976092390716076
+          },
+          "norm_rotary_milliseconds": {
+            "fused_norm_rotary": 0.7467749528586864,
+            "grouped_then_rotary": 0.6558638997375965
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 32,
+          "strided": false,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 32,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.47742296010255814,
+            "grouped": 0.24897209368646145
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 4,
+          "strided": true,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 4,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.5127440672367811,
+            "grouped": 0.317912083119154
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 8,
+          "strided": true,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 8,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.5001029931008816,
+            "grouped": 0.2768919803202152
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 16,
+          "strided": true,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 16,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.46200212091207504,
+            "grouped": 0.27618114836513996
+          },
+          "norm_rotary_milliseconds": {
+            "fused_norm_rotary": 0.6937840953469276,
+            "grouped_then_rotary": 0.6671440787613392
+          }
+        },
+        {
+          "shape": [
+            1,
+            1797,
+            32,
+            64
+          ],
+          "rows": 32,
+          "strided": true,
+          "passed": true,
+          "schedule": {
+            "enabled": true,
+            "rows": 32,
+            "reason": "bounded straight-line reduction graph",
+            "groups_per_tile": 1,
+            "max_block_elements": 4096,
+            "max_total_elements": 32768,
+            "mapping": "block-vector"
+          },
+          "milliseconds": {
+            "original": 0.4597320221364498,
+            "grouped": 0.27925195172429085
+          }
+        }
+      ],
+      "end_to_end_speedup_verified": false,
+      "overlaps_reference_allocation": true
+    },
+    "video-decoder-grouped-heads-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002084776060655713,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 21.883855076041073,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 293,
+            "aten.empty.memory_format": 364,
+            "aten.view.default": 292,
+            "aten.as_strided.default": 826,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "grouped_head_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0024689200799912214,
+          "max_abs_error": 0.05078125,
+          "candidate_including_jit_seconds": 8.309021777939051,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 293,
+            "aten.empty.memory_format": 364,
+            "aten.view.default": 292,
+            "aten.as_strided.default": 826,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "grouped_head_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.001841436023823917,
+          "max_abs_error": 0.0625,
+          "candidate_including_jit_seconds": 6.149795786011964,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 293,
+            "aten.empty.memory_format": 364,
+            "aten.view.default": 292,
+            "aten.as_strided.default": 826,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "grouped_head_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.15959391091018915,
+              "samples_seconds": [
+                0.159537510946393,
+                0.16107264999300241,
+                0.15959391091018915
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.18106725090183318,
+              "samples_seconds": [
+                0.18101564003154635,
+                0.18106725090183318,
+                0.18319349293597043
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+        "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3"
+      },
+      "optimized": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py",
+      "grouped_heads": true,
+      "load_seconds": 47.09945770399645,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "video-decoder-final-component-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0020386632531881332,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 8.975259732920676,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002152586355805397,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 0.603754207957536,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0018512712558731437,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 1.5770813329145312,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 823,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.1594485209789127,
+              "samples_seconds": [
+                0.1594485209789127,
+                0.15900618792511523,
+                0.15960824210196733
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.162833530921489,
+              "samples_seconds": [
+                0.16379361716099083,
+                0.16182941594161093,
+                0.162833530921489
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+        "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3"
+      },
+      "optimized": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache/src/ninetoothed/__init__.py",
+      "grouped_heads": false,
+      "load_seconds": 40.39391955896281,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "full-vae-final-component-check": {
+      "passed": true,
+      "checks": [
+        {
+          "operation": "video_decode",
+          "output_shape": [
+            1,
+            22,
+            3,
+            64,
+            96
+          ],
+          "relative_l2_error": 0.0036964190658181906,
+          "max_abs_error": 0.021468758583068848,
+          "candidate_including_jit_seconds": 12.452834720024839,
+          "adapters": {
+            "video": {
+              "post_quant_conv": 1
+            },
+            "video_encoder": {},
+            "video_decoder": {
+              "linear": 74,
+              "rotary_cache": 1,
+              "fused_rms_norm": 72,
+              "packed_qkv": 36,
+              "fused_norm_rotary": 72,
+              "attention": 36,
+              "scaled_residual": 72,
+              "fused_linear_swiglu": 36,
+              "fused_layer_norm": 1
+            },
+            "audio": {},
+            "pipeline": {
+              "video_decode_affine": 1
+            },
+            "vision_processor": {}
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.reshape.default": 228,
+            "aten.empty.memory_format": 224,
+            "aten.view.default": 223,
+            "aten.as_strided.default": 1540,
+            "aten.alias.default": 2,
+            "aten.permute.default": 147,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 6,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 4,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1,
+            "aten.select.int": 1,
+            "aten.stack.default": 1
+          }
+        },
+        {
+          "operation": "vision_condition",
+          "output_shape": [
+            8160,
+            1536
+          ],
+          "relative_l2_error": 0.0,
+          "max_abs_error": 0.0,
+          "candidate_including_jit_seconds": 0.23141719098202884,
+          "adapters": {
+            "video": {},
+            "video_encoder": {},
+            "video_decoder": {},
+            "audio": {},
+            "pipeline": {},
+            "vision_processor": {
+              "vision_pixel_affine": 1
+            }
+          },
+          "candidate_operator_calls": {
+            "aten.lift_fresh.default": 4,
+            "aten.to.device": 1,
+            "aten.view.default": 2,
+            "aten.permute.default": 2,
+            "aten.stack.default": 2,
+            "aten.reshape.default": 5,
+            "aten._upsample_bicubic2d_aa.vec": 1,
+            "aten.select.int": 2,
+            "aten.to.dtype_layout": 2,
+            "aten.detach_.default": 3,
+            "aten.empty.memory_format": 1,
+            "aten.as_strided.default": 4,
+            "aten.unsqueeze.default": 1,
+            "aten.expand.default": 1,
+            "aten.cat.default": 1
+          }
+        }
+      ],
+      "source_sha256": {
+        "songshan_h3/full_vae_math.py": "2ba761c81c9460d9a53cd12ec9673543dec5c53e44db5332ffd48c4b7f043a74",
+        "songshan_h3/pipeline_math.py": "212d64bb71db4b8bd58897cd337ce09e94a253ffe27fb2a390d2885c4df72e13",
+        "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+        "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+        "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+        "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+        "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+        "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+        "songshan_h3/vision_processor_math.py": "c076608520083d79236654fef5ef4efac2406be4fb486e25f872e873ae16cf72",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f"
+      },
+      "full_generation_verified": false,
+      "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+      "performance_claim": false,
+      "random_inputs": "Unmodified reference generators, seeds and draw order",
+      "optimized_decoder": true,
+      "operations": [
+        "video_decode",
+        "vision_condition"
+      ],
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/__init__.py"
+    }
+  },
+  "profile_before_gated_projection_fusion": {
+    "scope": "One full transformer prediction during a complete generated request",
+    "performance_claim": false,
+    "profile_overhead_included": true,
+    "device_events_captured": true,
+    "device_kernel_events": [
+      {
+        "device": 0,
+        "name": "linear_application_kernel",
+        "calls": 146,
+        "total_device_time_us": 83986.88399999993
+      },
+      {
+        "device": 0,
+        "name": "h3_attention_d64_m128_n64_w4_s1_dpad64_score0_kpack2_kernel",
+        "calls": 36,
+        "total_device_time_us": 36490.201999999976
+      },
+      {
+        "device": 0,
+        "name": "application_kernel",
+        "calls": 72,
+        "total_device_time_us": 28381.688000000013
+      },
+      {
+        "device": 0,
+        "name": "swiglu_application_kernel",
+        "calls": 36,
+        "total_device_time_us": 20506.20299999997
+      },
+      {
+        "device": 0,
+        "name": "residual_application_kernel",
+        "calls": 72,
+        "total_device_time_us": 10135.128000000015
+      },
+      {
+        "device": 0,
+        "name": "affine_application_kernel",
+        "calls": 72,
+        "total_device_time_us": 2064.7270000001026
+      },
+      {
+        "device": 0,
+        "name": "layer_affine_application_kernel",
+        "calls": 1,
+        "total_device_time_us": 72.79899999999907
+      },
+      {
+        "device": 0,
+        "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+        "calls": 1,
+        "total_device_time_us": 58.2390000000014
+      },
+      {
+        "device": 0,
+        "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "calls": 1,
+        "total_device_time_us": 34.39899999999943
+      },
+      {
+        "device": 0,
+        "name": "rotary_application_kernel",
+        "calls": 1,
+        "total_device_time_us": 10.398999999999432
+      },
+      {
+        "device": 0,
+        "name": "zero_application_kernel",
+        "calls": 1,
+        "total_device_time_us": 2.559000000001106
+      }
+    ]
+  },
+  "invalidated_attempt": {
+    "report": "artifacts/video-decoder-packed-qkv-stale-import.json",
+    "reason": "Source hash changed while loaded code counters showed no packed QKV; fresh bytecode namespace and dispatch assertions used for the successful retry"
+  },
+  "grouped_heads_default_enabled": false,
+  "grouped_heads_decision": "Narrow head checks pass, but complete real decoder is slower; affine/wide probe rejected and excluded",
+  "queued_full_regressions": [
+    "1225801",
+    "1226247"
+  ]
+}

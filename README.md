@@ -112,7 +112,7 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 
 `--vae-math-policy=ninetoothed-video-encoder` 显式开启视频编码器候选。它保留 FP32 及帧间独立的分组统计，
 首帧因果卷积会消除与已知零填充相乘的滤波器平面；帧数、步数及模型参数不变。
-当前默认仍为 `restored`；视频解码器、音频 VAE 和其余管线的迁移尚未完成，不能视为正式提交版本。
+当前默认仍为 `restored`；完整视频质量与剩余算子边界审计尚未完成，不能视为正式提交版本。
 
 完整预热还会记录 Python 可见的 ATen 操作元数据，不记录张量数值。
 交替性能作业默认在两次排除计时的预热中各分析一次完整主干预测，输出驱动层内核事件；
@@ -122,6 +122,18 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 `--auxiliary-math-policy=ninetoothed-aux --vae-math-policy=ninetoothed-fl2va-vae`。
 真实权重下的实际条件编码及视频/音频输出模块检查通过，记录见
 `benchmarks/vae-decoder-validation-20261126.json`。输入噪声保留参考实现的宿主随机生成器、种子和抽样顺序。
+
+`--vae-math-policy=ninetoothed-fl2va-vae-optimized` 进一步选择向量归一化、实际矩阵尺寸的投影分块及
+64 维紧凑注意力、QKV 合并投影及投影/SwiGLU 融合，仍需同时指定 `--auxiliary-math-policy=ninetoothed-aux`。
+实际解码几何与 FL2VA 输出块的组件数值验证已通过；完整 124 帧 A/B/A 作业为 `1225801`。
+目前候选解码器组件仍慢于恢复版，尚无完整生成加速结论。
+使用隔离调用缓存的最新组件约为 163 ms，恢复版约为 159 ms，证据见 `benchmarks/decoder-fusion-validation-20261126.json`。
+完整 VAE 策略同时迁移视觉图像处理器的像素归一化；图像缩放及其他宿主路径仍在边界审计中。
+
+宿主调用计划缓存保存在 `experiments/ninetoothed/`，没有改变默认九齿源码。
+可执行 `python scripts/prepare_metadata_cache_experiment.py --destination=/新的实验目录`，
+再将该目录的 `src` 加到 `PYTHONPATH` 前端复现。此缓存只保留可重绑的调用结构和标量元数据，
+不保存生成激活或历史输出。验证与平台 AOT 限制见 `benchmarks/decoder-runtime-optimization-20261126.json`。
 组合候选尚未完成完整视频验收；性能调优及剩余执行路径审计继续进行。
 
 离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。

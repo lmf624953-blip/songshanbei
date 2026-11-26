@@ -12,6 +12,7 @@ from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import torch
+import ninetoothed
 from songshan_h3.diffusers_attention import install_video_attention
 from songshan_h3.full_vae_math import FullVaeMath
 from songshan_h3.operator_trace import OperatorTrace
@@ -30,21 +31,26 @@ def main():
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/full-vae-math-check.json')
     parser.add_argument('--optimized-decoder',action='store_true')
-    parser.add_argument('--operations',nargs='+',choices=('visual_condition','video_decode','audio_decode'),
-                        default=('visual_condition','video_decode','audio_decode'))
+    parser.add_argument('--operations',nargs='+',choices=('visual_condition','video_decode','audio_decode','vision_condition'),
+                        default=('visual_condition','video_decode','audio_decode','vision_condition'))
     args=parser.parse_args()
     files=('songshan_h3/full_vae_math.py','songshan_h3/pipeline_math.py','songshan_h3/tensor_copy.py',
            'songshan_h3/video_vae_math.py','songshan_h3/video_decoder_math.py','songshan_h3/posterior_sampling.py',
-           'songshan_h3/audio_decoder_math.py','songshan_h3/audio_kernels.py')
+           'songshan_h3/audio_decoder_math.py','songshan_h3/audio_kernels.py',
+           'songshan_h3/vision_processor_math.py','songshan_h3/decoder_qkv.py','songshan_h3/decoder_norm_rope.py',
+           'songshan_h3/decoder_swiglu_linear.py')
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
     report=dict(passed=False,checks=[],source_sha256=hashes,full_generation_verified=False,
                 scope='Real weights; actual visual encode helper and video/audio decoder blocks at small geometry',
                 performance_claim=False,random_inputs='Unmodified reference generators, seeds and draw order',
-                optimized_decoder=args.optimized_decoder)
+                optimized_decoder=args.optimized_decoder,operations=args.operations,
+                ninetoothed_source=ninetoothed.__file__)
     try:
         from diffusers import AutoencoderKLMiniMaxH3,AutoencoderKLMiniMaxH3Audio,MiniMaxH3Scheduler
         from diffusers.video_processor import VideoProcessor
         from diffusers.modular_pipelines.minimax_h3 import encoders,decoders
+        from transformers import AutoImageProcessor
+        from PIL import Image
         torch.manual_seed(179)
         install_video_attention()
         vae=AutoencoderKLMiniMaxH3.from_pretrained(args.model_path/'vae',torch_dtype=torch.bfloat16,
@@ -54,6 +60,9 @@ def main():
         components=SimpleNamespace(vae=vae,audio_vae=audio,scheduler=MiniMaxH3Scheduler(),
             video_processor=VideoProcessor(vae_scale_factor=16,do_normalize=False),_execution_device=torch.device('cuda'),
             pixel_mean=(0.485,0.456,0.406),pixel_std=(0.229,0.224,0.225),audio_sampling_rate=32000)
+        components.processor=SimpleNamespace(image_processor=AutoImageProcessor.from_pretrained(
+            args.model_path/'processor',local_files_only=True))
+        first_frame=Image.open(ROOT/'samples/minimax_h3_public/first_frame.png').convert('RGB')
         pixels=torch.randint(0,256,(1,3,1,64,96),device='cuda',dtype=torch.uint8)
         video_latents=torch.randn(1,24,7,4,6,device='cuda')
         audio_latents=torch.randn(2,32,2,device='cuda')
@@ -67,9 +76,11 @@ def main():
             state=SimpleNamespace(audio_latents=audio_latents)
             decoders.MiniMaxH3AudioDecodeStep.__call__(Block(),components,state)
             return state.audio
+        def vision_condition():
+            return components.processor.image_processor(images=[first_frame],return_tensors='pt')['pixel_values']
         with torch.inference_mode():
             for name,function,limit in (('visual_condition',encode,0.002),('video_decode',video_decode,0.01),
-                                        ('audio_decode',audio_decode,0.002)):
+                                        ('audio_decode',audio_decode,0.002),('vision_condition',vision_condition,1e-6)):
                 if name not in args.operations:
                     continue
                 expected=function()
@@ -92,6 +103,9 @@ def main():
                 assert decoders.MiniMaxH3VideoDecodeStep.__call__ is original_video_call
                 assert decoders.MiniMaxH3AudioDecodeStep.__call__ is original_audio_call
                 assert error<limit and bool(torch.isfinite(actual).all())
+                if name=='vision_condition':
+                    assert adapter.report()['vision_processor']['vision_pixel_affine']>0
+                    assert torch.equal(actual,expected)
                 torch.testing.assert_close(actual,expected,rtol=0.06,atol=0.02)
                 prohibited=('aten.linear.','aten.addmm.','aten.matmul.','aten.mm.','aten.rms_norm.',
                     'aten.layer_norm.','aten.group_norm.','aten.mean.','aten.pow.','aten.rsqrt.',

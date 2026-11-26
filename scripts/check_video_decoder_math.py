@@ -8,10 +8,12 @@ import sys
 import time
 import traceback
 import statistics
+import cProfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import torch
+import ninetoothed
 from songshan_h3.diffusers_attention import install_video_attention
 from songshan_h3.operator_trace import OperatorTrace
 from songshan_h3.video_decoder_math import VideoDecoderMath
@@ -23,12 +25,17 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/video-decoder-math-check.json')
     parser.add_argument('--optimized',action='store_true')
     parser.add_argument('--actual-shape',action='store_true',help='Also check observed 1797-token decoder geometry')
+    parser.add_argument('--profile-directory',type=Path)
+    parser.add_argument('--grouped-heads',action='store_true')
     args=parser.parse_args()
     files=('songshan_h3/video_decoder_math.py','songshan_h3/video_decoder_kernels.py','songshan_h3/vae_kernels.py',
-           'songshan_h3/linear_variants.py','songshan_h3/decoder_fused_norm.py','songshan_h3/attention_variants.py')
+           'songshan_h3/linear_variants.py','songshan_h3/decoder_fused_norm.py','songshan_h3/attention_variants.py',
+           'songshan_h3/decoder_norm_rope.py','songshan_h3/decoder_qkv.py','songshan_h3/decoder_swiglu_linear.py',
+           'songshan_h3/decoder_grouped_norm.py')
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
     report=dict(passed=False,checks=[],scope='Real mixed precision 36-layer video decoder; small component inputs',
-                full_video_validated=False,performance_claim=False,source_sha256=hashes,optimized=args.optimized)
+                full_video_validated=False,performance_claim=False,source_sha256=hashes,optimized=args.optimized,
+                ninetoothed_source=ninetoothed.__file__,grouped_heads=args.grouped_heads)
     try:
         from diffusers import AutoencoderKLMiniMaxH3
         torch.manual_seed(149)
@@ -54,7 +61,7 @@ def main():
                 candidate=OperatorTrace()
                 started=time.perf_counter()
                 with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
-                                      optimized=args.optimized) as adapter,candidate:
+                                      optimized=args.optimized,grouped_heads=args.grouped_heads) as adapter,candidate:
                     actual=vae.decoder(input)
                 torch.cuda.synchronize()
                 error=float(torch.linalg.vector_norm(actual.float()-expected.float()) /
@@ -65,6 +72,11 @@ def main():
                     candidate_operator_calls=candidate.report()['operator_calls'],adapter_calls=dict(adapter.calls))
                 report['checks'].append(record)
                 print(json.dumps(record),flush=True)
+                if args.optimized:
+                    assert record['adapter_calls'].get('packed_qkv')==len(vae.decoder.transformer_blocks),record
+                    key='grouped_head_norm_rotary' if args.grouped_heads else 'fused_norm_rotary'
+                    assert record['adapter_calls'].get(key)==2*len(vae.decoder.transformer_blocks),record
+                    assert record['adapter_calls'].get('fused_linear_swiglu')==len(vae.decoder.transformer_blocks),record
                 assert all(module.__dict__.get('forward') is original_methods[name]
                            for name,module in vae.decoder.named_modules())
                 assert error<0.01 and bool(torch.isfinite(actual).all())
@@ -87,10 +99,25 @@ def main():
                         return dict(median_seconds=statistics.median(samples),samples_seconds=samples)
                     timings['restored']=measure()
                     with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
-                                          optimized=args.optimized):
+                                          optimized=args.optimized,grouped_heads=args.grouped_heads):
                         timings['candidate']=measure()
                     record['component_timings_overlapping_reference']=timings
                     print(json.dumps(dict(shape=shape,timings=timings)),flush=True)
+                    if args.profile_directory is not None:
+                        from songshan_h3.kernel_profile import FirstForwardProfile
+                        with VideoDecoderMath(vae.decoder,rope_theta=vae.config.decoder_rope_theta,
+                                              optimized=args.optimized,grouped_heads=args.grouped_heads):
+                            tracer=FirstForwardProfile(vae.decoder,(0,),args.profile_directory)
+                            host=cProfile.Profile()
+                            try:
+                                vae.decoder(input)
+                                host.enable()
+                                for _ in range(3):vae.decoder(input)
+                                torch.cuda.synchronize()
+                                host.disable()
+                            finally:
+                                tracer.close()
+                            host.dump_stats(str(args.profile_directory/'host.prof'))
         assert hashes=={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
         report['passed']=True
         return 0

@@ -8,7 +8,7 @@ from types import MethodType
 
 
 class VideoDecoderMath:
-    def __init__(self,decoder,*,rope_theta,optimized=False):
+    def __init__(self,decoder,*,rope_theta,optimized=False,grouped_heads=False):
         import torch
         from diffusers.models.autoencoders.autoencoder_kl_minimax_h3 import (
             MiniMaxH3VideoAttention,MiniMaxH3VideoTransformerBlock,MiniMaxH3VideoViTDecoder3d)
@@ -20,6 +20,10 @@ class VideoDecoderMath:
         if optimized:
             from .linear_variants import linear
             from .decoder_fused_norm import rms_to,layer_to
+            from .decoder_norm_rope import norm_rotary
+            from .decoder_qkv import PackedQKV
+            from .decoder_swiglu_linear import linear_swiglu
+            from .decoder_grouped_norm import rms_to as grouped_rms_to
             from .attention_variants import make_variant
             def video_attention(q,k,v):
                 output=torch.empty_like(q)
@@ -40,9 +44,12 @@ class VideoDecoderMath:
         if not isinstance(decoder,MiniMaxH3VideoViTDecoder3d):
             raise ValueError('Expected the released MiniMax-H3 video decoder')
         self._saved=[]
+        self._packed={}
         self.calls=Counter()
         modules=list(decoder.named_modules())
         for name,module in modules:
+            if optimized and isinstance(module,MiniMaxH3VideoAttention):
+                self._packed[module]=PackedQKV(module.to_q,module.to_k,module.to_v)
             if isinstance(module,MiniMaxH3VideoTransformerBlock):
                 if module.scale1.dtype!=torch.float32 or module.scale2.dtype!=torch.float32:
                     raise ValueError(f'Layer scales must stay FP32: {name}')
@@ -81,12 +88,28 @@ class VideoDecoderMath:
                     return scaled_residual(hidden,module.ff(norm_hidden),module.scale2)
             elif isinstance(module,MiniMaxH3VideoAttention):
                 def forward(module,hidden,rotary_emb=None):
-                    q=module.to_q(hidden).unflatten(2,(module.heads,-1))
-                    k=module.to_k(hidden).unflatten(2,(module.heads,-1))
-                    v=module.to_v(hidden).unflatten(2,(module.heads,-1))
-                    q=normalized(module.norm_q,q,q.dtype)
-                    k=normalized(module.norm_k,k,k.dtype)
-                    if rotary_emb is not None:
+                    if optimized:
+                        q,k,v=(part.unflatten(2,(module.heads,-1)) for part in self._packed[module](hidden))
+                        self.calls['packed_qkv']+=1
+                    else:
+                        q=module.to_q(hidden).unflatten(2,(module.heads,-1))
+                        k=module.to_k(hidden).unflatten(2,(module.heads,-1))
+                        v=module.to_v(hidden).unflatten(2,(module.heads,-1))
+                    if optimized and rotary_emb is not None:
+                        if module.norm_q.weight is not None or module.norm_k.weight is not None:
+                            raise ValueError('Fused head norm/RoPE requires non-affine normalization')
+                        if grouped_heads:
+                            q=apply_rotary(grouped_rms_to(q,None,module.norm_q.eps,q.dtype),rotary_emb)
+                            k=apply_rotary(grouped_rms_to(k,None,module.norm_k.eps,k.dtype),rotary_emb)
+                            self.calls['grouped_head_norm_rotary']+=2
+                        else:
+                            q=norm_rotary(q,rotary_emb,module.norm_q.eps)
+                            k=norm_rotary(k,rotary_emb,module.norm_k.eps)
+                            self.calls['fused_norm_rotary']+=2
+                    else:
+                        q=normalized(module.norm_q,q,q.dtype)
+                        k=normalized(module.norm_k,k,k.dtype)
+                    if rotary_emb is not None and not optimized:
                         q=apply_rotary(q,rotary_emb)
                         k=apply_rotary(k,rotary_emb)
                         self.calls['apply_rotary']+=2
@@ -95,6 +118,9 @@ class VideoDecoderMath:
                     return module.to_out[0](output)
             elif isinstance(module,SwiGLU):
                 def forward(module,hidden):
+                    if optimized:
+                        self.calls['fused_linear_swiglu']+=1
+                        return linear_swiglu(hidden,module.proj.weight,module.proj.bias,layout=(128,128,32,8,2))
                     up,gate=module.proj(hidden).chunk(2,dim=-1)
                     self.calls['swiglu']+=1
                     return swiglu(up,gate)
@@ -122,6 +148,7 @@ class VideoDecoderMath:
             else:
                 module.forward=original
         self._saved.clear()
+        self._packed.clear()
 
     def __enter__(self):
         return self

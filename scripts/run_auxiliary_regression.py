@@ -6,9 +6,14 @@ from pathlib import Path
 import subprocess
 import sys
 import traceback
+import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+# Compute nodes share source and historical bytecode over the cluster filesystem.
+# Give every regression process a fresh bytecode namespace before project imports.
+_python_cache=tempfile.TemporaryDirectory(prefix='h3-regression-python-')
+sys.pycache_prefix=_python_cache.name
 from songshan_h3.session import H3Session
 from compare_outputs import compare
 
@@ -46,6 +51,14 @@ def main():
                                            'ninetoothed-aux' if args.component=='full-vae' and policy!='restored' else 'restored'),
                     vae_math_policy=policy if args.component!='auxiliary' else 'restored',
                     trace_attention=args.component=='full-vae' and policy!='restored')
+                if args.component=='full-vae' and args.optimized_decoder and policy!='restored':
+                    calls=result['vae_adapter_calls']
+                    decoder=calls['video_decoder']
+                    count=decoder['attention']
+                    assert count>0 and decoder['packed_qkv']==count
+                    assert decoder['fused_norm_rotary']==2*count and decoder['fused_linear_swiglu']==count
+                    assert calls['vision_processor']['vision_pixel_affine']>0
+                    result['optimized_vae_dispatch_verified']=True
                 report['requests'].append(result)
                 (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')
         report['comparisons']={}

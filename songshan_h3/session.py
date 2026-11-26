@@ -95,6 +95,12 @@ class H3Session:
             fused_modulation_supported=bool(getattr(_infinilm,'h3_fused_modulation_supported',False)),
             ninetoothed_source=str(Path(ninetoothed.__file__).resolve()),
             torch_version=self._torch.__version__,cxx11_abi=int(self._torch._C._GLIBCXX_USE_CXX11_ABI))
+        self.runtime_identity['project_python_sha256']={str(path.relative_to(ROOT)):
+            hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((ROOT/'songshan_h3').glob('*.py'))}
+        nt_root=Path(ninetoothed.__file__).resolve().parent
+        self.runtime_identity['ninetoothed_runtime_sha256']={name:
+            hashlib.sha256((nt_root/name).read_bytes()).hexdigest() for name in (
+                'compiler/runtime.py','backends/materializers/triton.py','backends/emitters/triton.py')}
 
     def generate(self, request, *, validate_media=True, attention_policy='restored',
                  trace_attention=False, auxiliary_math_policy='restored',modulation_policy='restored',
@@ -122,8 +128,7 @@ class H3Session:
                 from .module_trace import ModuleTrace
                 modules=ModuleTrace(dict(video_vae=self.pipe.vae,audio_vae=self.pipe.audio_vae))
                 from .operator_trace import OperatorTrace
-                operations=OperatorTrace()
-            prepared=time.perf_counter()
+                operations=OperatorTrace(record_numeric_origins=vae_math_policy.startswith('ninetoothed-fl2va-vae'))
             vae_adapter=None
             try:
                 if vae_math_policy=='ninetoothed-video-encoder':
@@ -133,6 +138,7 @@ class H3Session:
                 elif vae_math_policy.startswith('ninetoothed-fl2va-vae'):
                     from .full_vae_math import FullVaeMath
                     vae_adapter=FullVaeMath(self.pipe,optimized_decoder=vae_math_policy.endswith('-optimized'))
+                prepared=time.perf_counter()
                 with (operations if operations is not None else nullcontext()):
                     report = self._generate(request, validate_media=validate_media,
                                             attention_policy=attention_policy,

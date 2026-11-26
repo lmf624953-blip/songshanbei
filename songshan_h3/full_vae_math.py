@@ -7,11 +7,16 @@ class FullVaeMath:
         from .video_vae_math import VideoVAEMath
         from .audio_decoder_math import AudioDecoderMath
         from .pipeline_math import PipelineMath
+        from .vision_processor_math import VisionProcessorMath
         self._stack=ExitStack()
+        self.vision=None
         try:
             self.video=self._stack.enter_context(VideoVAEMath(components.vae,optimized_decoder=optimized_decoder))
             self.audio=self._stack.enter_context(AudioDecoderMath(components.audio_vae))
             self.pipeline=self._stack.enter_context(PipelineMath(components))
+            if hasattr(components,'processor'):
+                self.vision=self._stack.enter_context(VisionProcessorMath(components.processor.image_processor,
+                    device=next(components.vae.parameters()).device))
         except Exception:
             self._stack.close()
             raise
@@ -19,7 +24,7 @@ class FullVaeMath:
     def report(self):
         return dict(video=dict(self.video.calls),video_encoder=dict(self.video.encoder.calls),
                     video_decoder=dict(self.video.decoder.calls),audio=dict(self.audio.calls),
-                    pipeline=dict(self.pipeline.calls))
+                    pipeline=dict(self.pipeline.calls),vision_processor=(dict(self.vision.calls) if self.vision else None))
 
     def close(self):
         self._stack.close()

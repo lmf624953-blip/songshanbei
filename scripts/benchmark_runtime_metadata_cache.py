@@ -28,6 +28,7 @@ def main():
             for index,epsilon in enumerate((1e-5,0.1,1e-4)):
                 input=inputs[index]
                 stream=torch.cuda.Stream()
+                stream.wait_stream(torch.cuda.current_stream())
                 with torch.cuda.stream(stream):
                     actual=rms_to(input,weight,epsilon,torch.bfloat16)
                     expected=(input.float()*torch.rsqrt(input.float().square().mean(-1,keepdim=True)+epsilon)*weight).bfloat16()
