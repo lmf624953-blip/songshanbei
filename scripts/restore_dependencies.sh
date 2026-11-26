@@ -33,8 +33,9 @@ for name, pin in json.loads((root / 'env/source-pins.json').read_text()).items()
     if actual != pin['commit']:
         raise SystemExit(f'{name}: source revision mismatch; retained for inspection')
 PY
+python scripts/prepare_ninetoothed.py
 python -m pip install --no-build-isolation -c env/inference-constraints.txt \
-    -e "$SONGSHAN_STORAGE/sources/ninetoothed" \
+    -e "$project_root/sources/ninetoothed-build" \
     -e "$SONGSHAN_STORAGE/sources/ntops" \
     -e "$SONGSHAN_STORAGE/sources/diffusers"
 python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu \

@@ -12,4 +12,5 @@ set -eo pipefail
 cd /public/home/zhanghengyu2/songshan
 source scripts/activate.sh
 python -u scripts/benchmark_attention.py --shape="${H3_ATTENTION_WORKLOAD:-main}" \
+    --suite="${H3_ATTENTION_SUITE:-initial}" \
     --output="artifacts/attention-tuning-${SLURM_JOB_ID}.json"

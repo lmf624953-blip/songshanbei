@@ -54,7 +54,9 @@ def score_scaled_application(query, key, value, is_causal, scale, output):
 
 @cache
 def make_variant(head_dim, block_m=64, block_n=64, num_warps=4,
-                 num_stages=1, compact_head=False, score_scaling=False):
+                 num_stages=1, compact_head=False, score_scaling=False,
+                 waves_per_eu=None, matrix_instr_nonkdim=None, kpack=None,
+                 schedule_hint=None):
     from .compiler_compat import configure_hygon_compiler
     configure_hygon_compiler()
     tile = (1 << (head_dim - 1).bit_length()) if compact_head else 128
@@ -63,7 +65,12 @@ def make_variant(head_dim, block_m=64, block_n=64, num_warps=4,
     tensors = definition(head_dim=head_dim)[2]
     name = (f'h3_attention_d{head_dim}_m{block_m}_n{block_n}_w{num_warps}'
             f'_s{num_stages}_dpad{tile}_score{int(score_scaling)}')
+    options = {key:value for key,value in dict(waves_per_eu=waves_per_eu,
+               matrix_instr_nonkdim=matrix_instr_nonkdim,kpack=kpack,
+               schedule_hint=schedule_hint).items() if value is not None}
+    if options:
+        name += '_' + '_'.join(f'{key}{value}' for key,value in sorted(options.items()))
     return ninetoothed.make(
         layout, application, tensors, backend='triton', platform='hygon-bw1000',
         kernel_name=name, num_warps=num_warps, num_stages=num_stages,
-        max_num_configs=1)
+        max_num_configs=1, **options)

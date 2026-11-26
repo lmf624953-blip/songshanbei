@@ -2,6 +2,7 @@
 """Compare NineToothed variants on representative H3 shapes and math oracles."""
 import argparse
 import json
+import os
 from pathlib import Path
 import statistics
 import sys
@@ -60,6 +61,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--shape', choices=('main', 'vision', 'text', 'vae', 'all'), default='main')
     parser.add_argument('--repeats', type=int, default=7)
+    parser.add_argument('--suite', choices=('initial', 'expanded', 'compiler'), default='initial')
     args = parser.parse_args()
     torch.manual_seed(42)
     from triton.runtime import driver
@@ -80,7 +82,33 @@ def main():
         dict(block_m=64,block_n=64,num_warps=4,num_stages=1,score_scaling=True),
         dict(block_m=128,block_n=64,num_warps=4,num_stages=1,score_scaling=True),
         dict(block_m=64,block_n=64,num_warps=4,num_stages=1,compact_head=True)])
+    if args.suite == 'expanded':
+        configurations = [dict(name='restored_baseline')]
+        for block_m,block_n,warps,stages in (
+                (64,64,4,1), (64,64,2,1), (64,64,1,1),
+                (64,64,4,2), (64,64,4,3), (64,64,2,2),
+                (32,128,4,1), (32,128,2,1), (32,64,2,1),
+                (64,128,2,1), (128,64,2,1), (128,32,4,1), (256,32,8,1)):
+            configurations.append(dict(block_m=block_m,block_n=block_n,num_warps=warps,
+                                       num_stages=stages,score_scaling=True))
+    if args.suite == 'compiler':
+        configurations = [dict(name='restored_baseline')]
+        base = dict(block_m=64, block_n=64, num_warps=4, num_stages=1,
+                    score_scaling=True)
+        configurations.append(base)
+        for options in (
+                dict(waves_per_eu=1), dict(waves_per_eu=2), dict(waves_per_eu=3),
+                dict(waves_per_eu=4), dict(waves_per_eu=8),
+                dict(schedule_hint='attention'), dict(kpack=2), dict(kpack=4),
+                dict(matrix_instr_nonkdim=16), dict(matrix_instr_nonkdim=32),
+                dict(waves_per_eu=2, schedule_hint='attention'),
+                dict(waves_per_eu=2, kpack=2),
+                dict(matrix_instr_nonkdim=32, kpack=2),
+                dict(matrix_instr_nonkdim=32, schedule_hint='attention')):
+            configurations.append(dict(base, **options))
     report = dict(device=str(torch.cuda.get_device_properties(0)), results=[],
+                  suite=args.suite, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
+                  visible_devices=os.environ.get('HIP_VISIBLE_DEVICES'),
                   benchmark_kind='operator experiment; not end-to-end generation')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with torch.inference_mode():
