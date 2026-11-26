@@ -61,7 +61,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--shape', choices=('main', 'vision', 'text', 'vae', 'all'), default='main')
     parser.add_argument('--repeats', type=int, default=7)
-    parser.add_argument('--suite', choices=('initial', 'expanded', 'compiler'), default='initial')
+    parser.add_argument('--suite', choices=('initial', 'expanded', 'compiler', 'specialized'), default='initial')
     args = parser.parse_args()
     torch.manual_seed(42)
     from triton.runtime import driver
@@ -106,6 +106,15 @@ def main():
                 dict(matrix_instr_nonkdim=32, kpack=2),
                 dict(matrix_instr_nonkdim=32, schedule_hint='attention')):
             configurations.append(dict(base, **options))
+    if args.suite == 'specialized':
+        configurations = [dict(name='restored_baseline')]
+        for block_m,block_n,warps,stages,kpack in (
+                (64,64,4,1,1),(64,64,4,1,2),(64,128,4,1,2),
+                (128,64,4,1,2),(128,128,4,1,2),(64,64,4,2,2),
+                (64,128,4,2,2),(128,64,8,1,2),(32,64,4,1,2)):
+            configurations.append(dict(block_m=block_m,block_n=block_n,num_warps=warps,
+                                       num_stages=stages,kpack=kpack,score_scaling=True,
+                                       specialize_shape=True))
     report = dict(device=str(torch.cuda.get_device_properties(0)), results=[],
                   suite=args.suite, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
                   visible_devices=os.environ.get('HIP_VISIBLE_DEVICES'),
@@ -117,6 +126,8 @@ def main():
                 record = dict(workload=label, configuration=configuration, passed=False)
                 try:
                     options = {k:v for k,v in configuration.items() if k != 'name'}
+                    if options.get('specialize_shape'):
+                        options['specialize_shape'] = shape
                     function = kernel() if configuration.get('name') else make_variant(shape[5], **options)
                     record.update(run_case(function, shape, args.repeats), passed=True)
                     print(label, configuration, record['milliseconds'], 'ms', flush=True)

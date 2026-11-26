@@ -2,6 +2,7 @@
 import torch
 
 from .attention_kernel import kernel
+from .attention_policy import select
 
 
 def _validate(out, q, k, v):
@@ -26,7 +27,7 @@ def _launch(out, q, k, v, scale, causal):
     _validate(out, q, k, v)
     q, k, v, out = (t.permute(0, 2, 1, 3) for t in (q, k, v, out))
     with torch.cuda.device(q.device):
-        kernel()(q, k, v, causal, scale, out)
+        select(q, k, causal)(q, k, v, causal, scale, out)
 
 
 def dense(out, q, k, v, scale, causal, stream):

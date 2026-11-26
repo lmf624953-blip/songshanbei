@@ -56,7 +56,7 @@ def score_scaled_application(query, key, value, is_causal, scale, output):
 def make_variant(head_dim, block_m=64, block_n=64, num_warps=4,
                  num_stages=1, compact_head=False, score_scaling=False,
                  waves_per_eu=None, matrix_instr_nonkdim=None, kpack=None,
-                 schedule_hint=None):
+                 schedule_hint=None, specialize_shape=None):
     from .compiler_compat import configure_hygon_compiler
     configure_hygon_compiler()
     tile = (1 << (head_dim - 1).bit_length()) if compact_head else 128
@@ -65,6 +65,15 @@ def make_variant(head_dim, block_m=64, block_n=64, num_warps=4,
     tensors = definition(head_dim=head_dim)[2]
     name = (f'h3_attention_d{head_dim}_m{block_m}_n{block_n}_w{num_warps}'
             f'_s{num_stages}_dpad{tile}_score{int(score_scaling)}')
+    if specialize_shape is not None:
+        batch,nq,nk,hq,hk,dimension,causal = specialize_shape
+        if dimension != head_dim:
+            raise ValueError('Specialized shape head dimension differs')
+        for tensor, shape in zip((tensors[0],tensors[1],tensors[2],tensors[5]),
+                                 ((batch,hq,nq,dimension),(batch,hk,nk,dimension),
+                                  (batch,hk,nk,dimension),(batch,hq,nq,dimension))):
+            tensor.shape = shape
+        name += '_shape' + 'x'.join(map(str,specialize_shape[:6]))
     options = {key:value for key,value in dict(waves_per_eu=waves_per_eu,
                matrix_instr_nonkdim=matrix_instr_nonkdim,kpack=kpack,
                schedule_hint=schedule_hint).items() if value is not None}

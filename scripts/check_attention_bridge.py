@@ -86,20 +86,61 @@ def check_device(device_id):
     return checks
 
 
+def check_main_candidate(device_id):
+    import infinicore as ic
+    import torch
+    ic.set_device(ic.device('cuda',device_id))
+    checks = []
+    for length,heads,strided,dtype in ((16385,2,False,torch.bfloat16),
+                                       (40653,7,True,torch.bfloat16),
+                                       (16403,2,False,torch.float16)):
+        q,k,v = (torch.randn(1,length,heads,256 if strided else 128,
+                             dtype=dtype,device=f'cuda:{device_id}')[...,::2 if strided else 1]
+                 for _ in range(3))
+        output = torch.empty_like(q)
+        def wrap(tensor):
+            return ic.strided_from_blob(tensor.data_ptr(),list(tensor.shape),list(tensor.stride()),
+                                        dtype=ic.bfloat16 if dtype==torch.bfloat16 else ic.float16,
+                                        device=ic.device('cuda',device_id))
+        torch.cuda.synchronize(device_id)
+        ic.mha(*(wrap(t) for t in (q,k,v)),scale=128**-0.5,is_causal=False,out=wrap(output))
+        ic.sync_device()
+        rows=torch.linspace(0,length-1,17,device=q.device).long()
+        expected = math_attention_reference(q.index_select(1,rows).permute(0,2,1,3),
+                                            k.permute(0,2,1,3),v.permute(0,2,1,3)).permute(0,2,1,3)
+        actual = output.index_select(1,rows)
+        torch.testing.assert_close(actual,expected,rtol=0.04,atol=0.03)
+        error=float(torch.linalg.vector_norm(actual.float()-expected.float()) /
+                    torch.linalg.vector_norm(expected.float()).clamp_min(1e-12))
+        assert error < 0.02 and bool(torch.isfinite(output).all())
+        checks.append(dict(kind='main_candidate',length=length,heads=heads,strided=strided,
+                           dtype=str(dtype),relative_l2_error=error,
+                           max_abs_error=float((actual.float()-expected.float()).abs().max())))
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--devices', default='0,1,2,3,4,5,6,7')
+    parser.add_argument('--policy', choices=('restored','score-fp32','score-fp32-kpack2'), default='restored')
+    parser.add_argument('--output', type=Path, default=ROOT/'artifacts/attention-bridge-device.json')
     args = parser.parse_args()
     report = dict(device_execution_passed=False, inference_passed=False, devices={})
     try:
         import torch
+        torch.manual_seed(42)
         devices = [int(item) for item in args.devices.split(',')]
         if not devices or min(devices) < 0 or max(devices) >= torch.cuda.device_count():
             raise RuntimeError(f'Requested {devices}; this session exposes {torch.cuda.device_count()} devices')
         from songshan_h3.attention_bridge import install
+        from songshan_h3.attention_policy import configure
+        configure(args.policy)
         install()
+        report['attention_policy'] = args.policy
         for device_id in devices:
             report['devices'][str(device_id)] = check_device(device_id)
+            if args.policy != 'restored':
+                report['devices'][str(device_id)].extend(check_main_candidate(device_id))
             print(f'Device {device_id}: dense, grouped, strided and varlen attention passed', flush=True)
         report['device_execution_passed'] = True
         return 0
@@ -108,7 +149,8 @@ def main():
         print(report['error'], flush=True)
         return 1
     finally:
-        path = ROOT / 'artifacts/attention-bridge-device.json'
+        path = args.output
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(report, indent=2) + '\n')
         print('Report: ' + str(path))
 

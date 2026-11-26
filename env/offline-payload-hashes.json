@@ -1,6 +1,81 @@
 {
   "files": [
     {
+      "path": "downloads/native/msgpack-c-3.3.0/libmsgpackc.so.2.0.0",
+      "bytes": 38664,
+      "sha256": "6ef9c7fa3c770096ba036eb44a159eb2346c6edd3cda0a4b439bf1b8e2ac7109"
+    },
+    {
+      "path": "downloads/native/msgpack-c-3.3.0/licenses/LICENSE_1_0.txt",
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags.h",
+      "bytes": 30637,
+      "sha256": "85da64b9b68783bed566be69916223aa0285f747930c7491dfb3882b0b14dc31"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_completions.h",
+      "bytes": 5761,
+      "sha256": "824f96e57d0099e654834786347aa44f5d01ca42820380502cb654dc5e233988"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_declare.h",
+      "bytes": 5366,
+      "sha256": "d101c69d005e42b832b85cb5f66acaee96f5c02e0fb131c6962e5edf8a039a86"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_gflags.h",
+      "bytes": 4071,
+      "sha256": "6040845c7dd3b491c9f9ea39d7ef0ce38144206558ba95fee21b91205d3599fa"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/log_severity.h",
+      "bytes": 3376,
+      "sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/logging.h",
+      "bytes": 65821,
+      "sha256": "95010e0ab5d0e2ba04722f99bdb7653893e0b324f45edf99afb2fa649ba7ad7e"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/raw_logging.h",
+      "bytes": 6937,
+      "sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/stl_logging.h",
+      "bytes": 7856,
+      "sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/vlog_is_on.h",
+      "bytes": 6038,
+      "sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/licenses/gflags-COPYING.txt",
+      "bytes": 1479,
+      "sha256": "90d1f3701813c3cd65eee2dc736746fe46b465918f3f7d6d31463a2018b33fa5"
+    },
+    {
+      "path": "downloads/native/torch-build-headers/licenses/glog-COPYING",
+      "bytes": 3215,
+      "sha256": "0fc497129c5c69ff6f22da6933c7e4aaef082fde8437fd57680c2780100772a4"
+    },
+    {
+      "path": "downloads/vendor/torch-2.9.0+das.opt1.dtk2604-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "bytes": 1006807209,
+      "sha256": "2073e439137e8007d632a22d3b51873336c24dff20e1a7a0f75551a66f0ceb87"
+    },
+    {
+      "path": "downloads/vendor/triton-3.5.1+das.opt1.dtk2604.torch290-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "bytes": 105484167,
+      "sha256": "e397b16365da22508353ce44a45f5be82f8ee58e49853a3df06aa8f6f83d5581"
+    },
+    {
       "path": "downloads/wheelhouse/accelerate-1.15.0-py3-none-any.whl",
       "bytes": 394295,
       "sha256": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec"
@@ -324,26 +399,6 @@
       "path": "downloads/wheelhouse/zipp-4.1.2-py3-none-any.whl",
       "bytes": 10581,
       "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d"
-    },
-    {
-      "path": "downloads/vendor/torch-2.9.0+das.opt1.dtk2604-cp311-cp311-manylinux_2_28_x86_64.whl",
-      "bytes": 1006807209,
-      "sha256": "2073e439137e8007d632a22d3b51873336c24dff20e1a7a0f75551a66f0ceb87"
-    },
-    {
-      "path": "downloads/vendor/triton-3.5.1+das.opt1.dtk2604.torch290-cp311-cp311-manylinux_2_28_x86_64.whl",
-      "bytes": 105484167,
-      "sha256": "e397b16365da22508353ce44a45f5be82f8ee58e49853a3df06aa8f6f83d5581"
-    },
-    {
-      "path": "downloads/native/msgpack-c-3.3.0/libmsgpackc.so.2.0.0",
-      "bytes": 38664,
-      "sha256": "6ef9c7fa3c770096ba036eb44a159eb2346c6edd3cda0a4b439bf1b8e2ac7109"
-    },
-    {
-      "path": "downloads/native/msgpack-c-3.3.0/licenses/LICENSE_1_0.txt",
-      "bytes": 1338,
-      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
     }
   ]
 }

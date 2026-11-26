@@ -16,6 +16,7 @@ fi
 export PIP_CACHE_DIR="$project_root/.cache/pip"
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 .venv/bin/python scripts/prepare_native_runtime.py
+.venv/bin/python scripts/prepare_native_headers.py
 .venv/bin/python -m pip install -c env/inference-constraints.txt \
     -r env/deployment-requirements.txt \
     ./downloads/vendor/torch-2.9.0+das.opt1.dtk2604-cp311-cp311-manylinux_2_28_x86_64.whl \

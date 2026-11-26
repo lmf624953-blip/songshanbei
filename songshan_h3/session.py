@@ -84,7 +84,25 @@ class H3Session:
             legacy_text_devices=[], legacy_transformer_devices=[], legacy_memory_fraction=0.82)
         self.startup_seconds = time.perf_counter() - started
 
-    def generate(self, request, *, validate_media=True):
+    def generate(self, request, *, validate_media=True, attention_policy='restored',
+                 trace_attention=False):
+        # The native callback uses process-wide dispatch. Serialize across all
+        # H3Session instances so a policy cannot change under another request.
+        from .attention_policy import configure, policy_lock, start_trace, finish_trace
+        with policy_lock:
+            configure(attention_policy)
+            if trace_attention:
+                start_trace()
+            try:
+                report = self._generate(request, validate_media=validate_media,
+                                        attention_policy=attention_policy)
+            finally:
+                trace = finish_trace() if trace_attention else []
+            if trace_attention:
+                report['attention_shape_trace'] = trace
+            return report
+
+    def _generate(self, request, *, validate_media, attention_policy):
         received = time.perf_counter()
         with self._lock:
             if self._closed:
@@ -121,6 +139,7 @@ class H3Session:
             timings.synchronize()
             generation_seconds = time.perf_counter() - started
             report = dict(output=str(destination), model_path=str(self.model_path),
+                          attention_policy=attention_policy,
                           request_index=self._request_count, queue_seconds=started-received,
                           generation_and_encode_seconds=generation_seconds,
                           configuration={name:getattr(args,name) for name in

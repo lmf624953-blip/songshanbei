@@ -21,6 +21,7 @@ if not library.is_file():
 command = [os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-shared', '-fPIC',
            '-DENABLE_ATEN', f'-D_GLIBCXX_USE_CXX11_ABI={int(torch._C._GLIBCXX_USE_CXX11_ABI)}',
            '-I' + pybind11.get_include(), '-I' + sysconfig.get_paths()['include'],
+           '-I' + str(ROOT / '.local/include'),
            '-I' + str(torch_root / 'include'),
            '-I' + str(torch_root / 'include/torch/csrc/api/include'),
            '-I' + str(core_root / 'include'), str(source),

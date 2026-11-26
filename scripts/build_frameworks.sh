@@ -5,6 +5,8 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$project_root/scripts/activate.sh"
 export SONGSHAN_ROOT
 set -u
+python "$project_root/scripts/prepare_native_headers.py"
+export CPATH="$project_root/.local/include${CPATH:+:$CPATH}"
 
 mode=build
 case "${1:-}" in

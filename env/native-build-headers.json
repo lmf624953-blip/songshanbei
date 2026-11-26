@@ -1,0 +1,77 @@
+{
+  "purpose": "Build headers required by vendor Torch C10_USE_GFLAGS/C10_USE_GLOG; no replacement runtime libraries",
+  "source_node": "f13r3n17",
+  "packages": [
+    "gflags-devel-2.2.2-1.sga8.x86_64",
+    "glog-devel-0.3.5-6.0.1.sga8.x86_64"
+  ],
+  "rpm_header_verification_passed": true,
+  "files": [
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags.h",
+      "sha256": "85da64b9b68783bed566be69916223aa0285f747930c7491dfb3882b0b14dc31",
+      "source": "/usr/include/gflags/gflags.h",
+      "bytes": 30637
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_completions.h",
+      "sha256": "824f96e57d0099e654834786347aa44f5d01ca42820380502cb654dc5e233988",
+      "source": "/usr/include/gflags/gflags_completions.h",
+      "bytes": 5761
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_declare.h",
+      "sha256": "d101c69d005e42b832b85cb5f66acaee96f5c02e0fb131c6962e5edf8a039a86",
+      "source": "/usr/include/gflags/gflags_declare.h",
+      "bytes": 5366
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/gflags/gflags_gflags.h",
+      "sha256": "6040845c7dd3b491c9f9ea39d7ef0ce38144206558ba95fee21b91205d3599fa",
+      "source": "/usr/include/gflags/gflags_gflags.h",
+      "bytes": 4071
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/log_severity.h",
+      "sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6",
+      "source": "/usr/include/glog/log_severity.h",
+      "bytes": 3376
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/logging.h",
+      "sha256": "95010e0ab5d0e2ba04722f99bdb7653893e0b324f45edf99afb2fa649ba7ad7e",
+      "source": "/usr/include/glog/logging.h",
+      "bytes": 65821
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/raw_logging.h",
+      "sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e",
+      "source": "/usr/include/glog/raw_logging.h",
+      "bytes": 6937
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/stl_logging.h",
+      "sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda",
+      "source": "/usr/include/glog/stl_logging.h",
+      "bytes": 7856
+    },
+    {
+      "path": "downloads/native/torch-build-headers/include/glog/vlog_is_on.h",
+      "sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a",
+      "source": "/usr/include/glog/vlog_is_on.h",
+      "bytes": 6038
+    },
+    {
+      "path": "downloads/native/torch-build-headers/licenses/gflags-COPYING.txt",
+      "sha256": "90d1f3701813c3cd65eee2dc736746fe46b465918f3f7d6d31463a2018b33fa5",
+      "source": "/usr/share/licenses/gflags/COPYING.txt",
+      "bytes": 1479
+    },
+    {
+      "path": "downloads/native/torch-build-headers/licenses/glog-COPYING",
+      "sha256": "0fc497129c5c69ff6f22da6933c7e4aaef082fde8437fd57680c2780100772a4",
+      "source": "/usr/share/doc/glog/COPYING",
+      "bytes": 3215
+    }
+  ]
+}
