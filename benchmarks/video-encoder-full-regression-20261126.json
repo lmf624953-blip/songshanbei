@@ -1,0 +1,118 @@
+{
+  "completed": true,
+  "source": "outputs/video_encoder_regression/1223878/regression.json",
+  "requests": [
+    {
+      "policy": "restored",
+      "wall_seconds": 662.9951609326527,
+      "timings_seconds": {
+        "input.files_and_references": 0.1112180957570672,
+        "input.arguments": 7.331091910600662e-05,
+        "compute.condition_encoder": 4.627055374905467,
+        "input.video_vae_encode": 3.5107269594445825,
+        "compute.h3_transformer": 613.5019867541268,
+        "output.video_vae_decode": 32.28527016751468,
+        "output.audio_vae_decode": 1.6917853988707066,
+        "generation.pipeline_total": 660.8142862403765,
+        "output.media_encode": 1.8285805974155664
+      },
+      "video_specs_passed": true
+    },
+    {
+      "policy": "ninetoothed-video-encoder",
+      "wall_seconds": 814.3178959684446,
+      "timings_seconds": {
+        "input.files_and_references": 0.07191426586359739,
+        "input.arguments": 7.253047078847885e-05,
+        "compute.condition_encoder": 0.5170370535925031,
+        "input.video_vae_encode": 163.7892045751214,
+        "compute.h3_transformer": 611.6627921750769,
+        "output.video_vae_decode": 31.22959095798433,
+        "output.audio_vae_decode": 0.24051908124238253,
+        "generation.pipeline_total": 812.2445408962667,
+        "output.media_encode": 1.8595491256564856
+      },
+      "video_specs_passed": true
+    },
+    {
+      "policy": "restored",
+      "wall_seconds": 652.3680340703577,
+      "timings_seconds": {
+        "input.files_and_references": 0.07034122664481401,
+        "input.arguments": 5.1421113312244415e-05,
+        "compute.condition_encoder": 0.5134545378386974,
+        "input.video_vae_encode": 1.1584990452975035,
+        "compute.h3_transformer": 612.5066251438111,
+        "output.video_vae_decode": 31.13710833992809,
+        "output.audio_vae_decode": 0.24117950443178415,
+        "generation.pipeline_total": 650.4167677760124,
+        "output.media_encode": 1.7638871734961867
+      },
+      "video_specs_passed": true
+    }
+  ],
+  "comparisons": {
+    "restored_repeat": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 263938633,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 234,
+      "mean_absolute_difference": 2.0518128707112253,
+      "ssim_match_percent": 97.86707566021677,
+      "ssim_min_percent": 94.72122089632887,
+      "ssim_max_percent": 99.53636774148542,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "restored_vs_auxiliary": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 264217714,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 231,
+      "mean_absolute_difference": 1.9484095419606855,
+      "ssim_match_percent": 98.24433761560081,
+      "ssim_min_percent": 96.54528059974209,
+      "ssim_max_percent": 99.54544814611059,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    }
+  },
+  "performance_claim": false,
+  "organizer_acceptance_passed": false
+}

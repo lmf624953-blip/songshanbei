@@ -6,7 +6,9 @@ from pathlib import Path
 
 
 class FirstForwardProfile:
-    def __init__(self,module,devices,destination):
+    def __init__(self,module,devices,destination,*,warmup_forwards=0):
+        if type(warmup_forwards) is not int or warmup_forwards<0:
+            raise ValueError('warmup_forwards must be a nonnegative integer')
         self.module=module
         self.devices=tuple(devices)
         self.destination=Path(destination)
@@ -14,6 +16,7 @@ class FirstForwardProfile:
         original=module.forward
         self.captured=False
         self.report=None
+        self._warmup_remaining=warmup_forwards
         def checkpoint(phase):
             self.destination.mkdir(parents=True,exist_ok=True)
             (self.destination/'status.json').write_text(json.dumps(dict(
@@ -21,6 +24,10 @@ class FirstForwardProfile:
         @wraps(original)
         def forward(*args,**kwargs):
             if self.captured:
+                return original(*args,**kwargs)
+            if self._warmup_remaining:
+                self._warmup_remaining-=1
+                checkpoint('unprofiled_warmup_prediction')
                 return original(*args,**kwargs)
             import torch
             checkpoint('synchronizing_before_profile')

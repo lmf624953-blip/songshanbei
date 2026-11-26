@@ -53,6 +53,7 @@ def main():
         while not stop.is_set():
             sample=dict(utc=datetime.now(timezone.utc).isoformat(),unix_seconds=time.time(),
                         monotonic_seconds=time.monotonic(),slurm_job_id=os.getenv('SLURM_JOB_ID'),
+                        requested_interval_seconds=args.interval,
                         host_memory=host_memory(args.pid))
             try:
                 result=subprocess.run(['rocm-smi','--showmeminfo','vram','--showuse','--json'],

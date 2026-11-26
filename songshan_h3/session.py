@@ -198,7 +198,8 @@ class H3Session:
             try:
                 if profile_transformer_path is not None:
                     from .kernel_profile import FirstForwardProfile
-                    kernel_profiler=FirstForwardProfile(self.transformer,self.gpus,profile_transformer_path)
+                    kernel_profiler=FirstForwardProfile(self.transformer,self.gpus,profile_transformer_path,
+                                                        warmup_forwards=1)
                 with self._torch.inference_mode(), timings.measure('generation.pipeline_total', synchronize=True):
                     result = self.pipe(**kwargs)
             finally:

@@ -29,7 +29,10 @@ def main():
     args=parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report=dict(completed=False,requests=[],purpose=f'{args.component} operator quality/state regression',
-                performance_claim=False,organizer_acceptance_passed=False)
+                performance_claim=False,organizer_acceptance_passed=False,phase='preflight')
+    (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')
+    monitor=subprocess.Popen([sys.executable,str(ROOT/'scripts/monitor_devices.py'),
+                              '--output='+str(args.output_dir/'device-samples.jsonl')])
     try:
         for script in (() if args.component!='auxiliary' else ('check_rotary_cache.py','check_scheduler_kernel.py')):
             subprocess.run([sys.executable,str(ROOT/'scripts'/script),
@@ -37,6 +40,8 @@ def main():
         case=dict(text=(ROOT/'samples/minimax_h3_public/prompt.txt').read_text(),
                   first_frame=str(ROOT/'samples/minimax_h3_public/first_frame.png'),
                   height=768,width=1344,num_frames=124,steps=50,seed=42)
+        report['phase']='loading_weights'
+        (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')
         with H3Session(args.model_path,range(8)) as session:
             report['runtime_identity']=session.runtime_identity
             report['model_startup_seconds']=session.startup_seconds
@@ -55,6 +60,8 @@ def main():
                     raise ValueError('--stream-video requires --resize-vision')
                 candidate='ninetoothed-fl2va-vae-streaming'
             for index,policy in enumerate(('restored',candidate,'restored')):
+                report.update(phase='generating',active_request=dict(index=index,policy=policy))
+                (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')
                 request=dict(case,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 result=session.generate(request,
                     auxiliary_math_policy=(policy if args.component=='auxiliary' else
@@ -82,12 +89,24 @@ def main():
                          args.output_dir/f'{label}.json')
             report['comparisons'][label]=item['video']
         report['completed']=True
+        report['phase']='completed'
         return 0
     except Exception:
         report['error']=traceback.format_exc()
         print(report['error'],flush=True)
         return 1
     finally:
+        monitor.terminate()
+        try:
+            monitor.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            monitor.kill()
+            monitor.wait()
+        try:
+            from songshan_h3.memory_telemetry import summarize_memory
+            report['device_memory']=summarize_memory(args.output_dir/'device-samples.jsonl',report['requests'])
+        except Exception as error:
+            report['device_memory_summary_error']=str(error)
         (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')
 
 

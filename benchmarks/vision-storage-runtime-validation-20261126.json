@@ -1343,5 +1343,220 @@
     "end_to_end_speedup_verified": false,
     "scope": "Operator precision/performance tradeoff; unchanged Q/K/V and weights",
     "decision": "Do not promote: representative main latency and error are worse than the probability-compensated candidate, which itself remains slower than score-fp32-kpack2."
+  },
+  "streaming_output_boundary": {
+    "passed": true,
+    "checks": [
+      {
+        "operation": "video_decode",
+        "output_shape": [
+          1,
+          22,
+          3,
+          64,
+          96
+        ],
+        "relative_l2_error": 0.0036964190658181906,
+        "max_abs_error": 0.021468758583068848,
+        "candidate_including_jit_seconds": 13.900037339000846,
+        "adapters": {
+          "video": {
+            "post_quant_conv": 1
+          },
+          "video_encoder": {},
+          "video_decoder": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "audio": {},
+          "pipeline": {
+            "video_decode_streaming": 1,
+            "streamed_video_frames": 22,
+            "video_decode_affine": 1
+          },
+          "vision_processor": {}
+        },
+        "candidate_operator_calls": {
+          "aten.lift_fresh.default": 6,
+          "aten.reshape.default": 231,
+          "aten.empty.memory_format": 225,
+          "aten.view.default": 224,
+          "aten.as_strided.default": 1544,
+          "aten.alias.default": 2,
+          "aten.permute.default": 147,
+          "aten.expand.default": 1,
+          "aten.slice.Tensor": 6,
+          "aten.empty_like.default": 181,
+          "aten.cat.default": 4,
+          "aten.chunk.default": 108,
+          "aten.unflatten.int": 108,
+          "aten.flatten.using_ints": 36,
+          "aten.dropout.default": 36,
+          "aten.contiguous.default": 1,
+          "aten.to.dtype_layout": 2,
+          "aten.clone.default": 1,
+          "aten.select.int": 1,
+          "aten.stack.default": 1
+        },
+        "streaming_matches_same_math_original_storage": true
+      },
+      {
+        "operation": "vision_condition",
+        "output_shape": [
+          8160,
+          1536
+        ],
+        "relative_l2_error": 0.0,
+        "max_abs_error": 0.0,
+        "candidate_including_jit_seconds": 3.973272638002527,
+        "adapters": {
+          "video": {},
+          "video_encoder": {},
+          "video_decoder": {},
+          "audio": {},
+          "pipeline": {},
+          "vision_processor": {
+            "vision_resize": 1,
+            "vision_pixel_affine": 1
+          }
+        },
+        "candidate_operator_calls": {
+          "aten.lift_fresh.default": 4,
+          "aten.to.device": 1,
+          "aten.view.default": 2,
+          "aten.permute.default": 2,
+          "aten.stack.default": 2,
+          "aten.to.dtype_layout": 4,
+          "aten.empty.memory_format": 6,
+          "aten.as_strided.default": 15,
+          "aten.select.int": 2,
+          "aten.detach_.default": 3,
+          "aten.reshape.default": 3,
+          "aten.unsqueeze.default": 1,
+          "aten.expand.default": 1,
+          "aten.cat.default": 1
+        }
+      }
+    ],
+    "source_sha256": {
+      "songshan_h3/full_vae_math.py": "02ae0c548d825531647d7fd5f15c216f141ada68374526a2e065fb8815fde0fc",
+      "songshan_h3/pipeline_math.py": "837c0cc93ae577194cd37fb1d886184db04279519092c2ff81d025bb3b418dbd",
+      "songshan_h3/tensor_copy.py": "26c967814351c2b999c7120786b6681f2922e4b4b6f293118ee071c816f5b7d5",
+      "songshan_h3/video_vae_math.py": "3af019fc0b9855eca6a4e00095d2926366cc570dcecfa7e9e1981d9ac93efae8",
+      "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+      "songshan_h3/posterior_sampling.py": "c84a21b7561c39abcb824de67edbf59a17f62188f3c5460161a1a7810b03d1e9",
+      "songshan_h3/audio_decoder_math.py": "6ec372533ba3fd112ecc2b3d6e4fbeecf2a5461401e60069a1424c8035e26534",
+      "songshan_h3/audio_kernels.py": "e0a2cdeb9c81399db4410d7c6a31d12748b028d006052a1d60dee47503a15199",
+      "songshan_h3/vision_processor_math.py": "b449dbb5f840f832ba7b92f558941923e8a5d5957b06e61a63dc5d29627307c5",
+      "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+      "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+      "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+      "songshan_h3/vision_resize_math.py": "a1a2481cd9d3a8174603a5e9daf4812a80f004017dd64cea2141381bfaeb305d",
+      "songshan_h3/streaming_video_decode.py": "bd52a3b7f5485d617613458f6ccc147dc7f980408eae5ee01cec7c7b3a81d734"
+    },
+    "full_generation_verified": false,
+    "scope": "Real weights; actual visual encode helper and video/audio decoder blocks at small geometry",
+    "performance_claim": false,
+    "random_inputs": "Unmodified reference generators, seeds and draw order",
+    "optimized_decoder": true,
+    "operations": [
+      "video_decode",
+      "vision_condition"
+    ],
+    "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-lifetime/src/ninetoothed/__init__.py"
+  },
+  "video_encoder_actual_canvas": {
+    "completed": true,
+    "results": [
+      {
+        "policy": "restored",
+        "warmup": true,
+        "wall_seconds": 5.445585740002571,
+        "relative_l2_error": 0.0,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      },
+      {
+        "policy": "ninetoothed",
+        "warmup": true,
+        "wall_seconds": 130.79504632600583,
+        "relative_l2_error": 8.759885190556815e-07,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      },
+      {
+        "policy": "restored",
+        "warmup": false,
+        "wall_seconds": 1.1540689120010938,
+        "relative_l2_error": 1.1639421870768274e-07,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      },
+      {
+        "policy": "ninetoothed",
+        "warmup": false,
+        "wall_seconds": 2.28010546900623,
+        "relative_l2_error": 8.759885190556815e-07,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      },
+      {
+        "policy": "restored",
+        "warmup": false,
+        "wall_seconds": 1.1540179820003686,
+        "relative_l2_error": 1.1718439196783947e-07,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      },
+      {
+        "policy": "ninetoothed",
+        "warmup": false,
+        "wall_seconds": 2.2766788660082966,
+        "relative_l2_error": 8.759885190556815e-07,
+        "output_shape": [
+          1,
+          48,
+          1,
+          48,
+          84
+        ]
+      }
+    ],
+    "scope": "Actual public-canvas video encoder component only",
+    "end_to_end_speedup_verified": false,
+    "full_generation_verified": false,
+    "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-lifetime/src/ninetoothed/__init__.py"
   }
 }

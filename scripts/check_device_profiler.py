@@ -55,3 +55,17 @@ finally:
     wrapper.close()
 assert 'forward' not in module.__dict__
 print('First-forward wrapper: device events captured once, outputs checked, method restored',flush=True)
+
+profile_path=output/f'warmed-wrapper-{time.time_ns()}'
+wrapper=FirstForwardProfile(module,[0],profile_path,warmup_forwards=1)
+try:
+    first=module(input)
+    assert not wrapper.captured and not (profile_path/'kernels.json').exists()
+    second=module(input)
+    assert wrapper.captured and wrapper.report['device_events_captured']
+    torch.testing.assert_close(first,expected)
+    torch.testing.assert_close(second,expected)
+finally:
+    wrapper.close()
+assert 'forward' not in module.__dict__
+print('Warmup wrapper: first call unprofiled, second captured, outputs checked',flush=True)

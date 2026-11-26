@@ -146,3 +146,7 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 `benchmarks/vision-storage-runtime-validation-20261126.json`。
 生命周期补丁可用 `python scripts/prepare_metadata_cache_experiment.py --destination=/新目录 --lifetime-only`
 独立重放；也可用 `--release-dry-run-tensors` 与现有元数据缓存实验组合。
+
+`--vae-math-policy=ninetoothed-fl2va-vae-streaming` 同时开启优化解码、九齿视觉缩放和时间块输出搬运。
+它在 GPU 完成所有神经网络计算、混合和像素变换，再同步搬到 CPU；没有缓存输出或减少生成工作。
+真实 VAE 组件峰值约节省 1.43 GiB，完整系统回归仍待完成。证据见上述组件报告。
