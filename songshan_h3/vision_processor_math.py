@@ -31,7 +31,7 @@ def kernel():
 
 
 class VisionProcessorMath:
-    def __init__(self,processor,*,device):
+    def __init__(self,processor,*,device,resize_math=False):
         import torch
         if not callable(getattr(processor,'rescale_and_normalize',None)):
             raise ValueError('Expected the released Torchvision Qwen image processor')
@@ -39,6 +39,8 @@ class VisionProcessorMath:
         self.processor=processor
         self._present='rescale_and_normalize' in processor.__dict__
         self._original=processor.__dict__.get('rescale_and_normalize')
+        self._resize_present='resize' in processor.__dict__
+        self._original_resize=processor.__dict__.get('resize')
         def rescale_and_normalize(module,images,do_rescale,rescale_factor,do_normalize,image_mean,image_std):
             if (not do_rescale or not do_normalize or rescale_factor<=0 or images.ndim!=4
                     or images.shape[1]!=3 or images.dtype not in (torch.uint8,torch.float32)):
@@ -56,12 +58,30 @@ class VisionProcessorMath:
             self.calls['vision_pixel_affine']+=1
             return output.to(device=source_device)
         processor.rescale_and_normalize=MethodType(rescale_and_normalize,processor)
+        if resize_math:
+            from PIL import Image
+            from torchvision.transforms import InterpolationMode
+            from .vision_resize_math import resize_uint8
+            def resize(module,image,size,resample=None,antialias=True,**kwargs):
+                if (image.ndim!=4 or image.dtype!=torch.uint8 or not antialias
+                        or resample not in (Image.Resampling.BICUBIC,InterpolationMode.BICUBIC)
+                        or not size.height or not size.width or kwargs):
+                    raise ValueError('NineToothed vision resize expects uint8 NCHW antialiased bicubic and explicit canvas')
+                source_device=image.device
+                output=resize_uint8(image.to(device=device),(size.height,size.width))
+                self.calls['vision_resize']+=1
+                return output.to(source_device)
+            processor.resize=MethodType(resize,processor)
 
     def close(self):
         if self._present:
             self.processor.rescale_and_normalize=self._original
         else:
             self.processor.__dict__.pop('rescale_and_normalize',None)
+        if self._resize_present:
+            self.processor.resize=self._original_resize
+        else:
+            self.processor.__dict__.pop('resize',None)
 
     def __enter__(self):
         return self

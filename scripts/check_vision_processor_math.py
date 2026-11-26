@@ -18,6 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/vision-processor-math-check.json')
+    parser.add_argument('--resize-math',action='store_true')
     args=parser.parse_args()
     source=ROOT/'songshan_h3/vision_processor_math.py'
     fingerprint=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -34,7 +35,7 @@ def main():
                 expected=processor(images=batch,return_tensors='pt')
                 original=processor.__dict__.get('rescale_and_normalize')
                 trace=OperatorTrace()
-                with VisionProcessorMath(processor,device=torch.device('cuda:0')) as adapter,trace:
+                with VisionProcessorMath(processor,device=torch.device('cuda:0'),resize_math=args.resize_math) as adapter,trace:
                     actual=processor(images=batch,return_tensors='pt')
                 assert processor.__dict__.get('rescale_and_normalize') is original
                 assert torch.equal(actual['image_grid_thw'],expected['image_grid_thw'])
@@ -43,9 +44,13 @@ def main():
                 error=float(torch.linalg.vector_norm(left-right)/torch.linalg.vector_norm(right).clamp_min(1e-12))
                 bf16_exact=torch.equal(left.bfloat16(),right.bfloat16())
                 assert bf16_exact and adapter.calls['vision_pixel_affine']>0
+                if args.resize_math:
+                    assert adapter.calls['vision_resize']>0
                 operators=trace.report()['operator_calls']
                 assert not any(name.startswith(('aten.add.','aten.sub.','aten.mul.','aten.div.','aten.div_.'))
                                for name in operators),operators
+                if args.resize_math:
+                    assert not any('upsample' in name for name in operators),operators
                 record=dict(image_sizes=[image.size for image in batch],relative_l2_error=error,
                     max_abs_error=float((left-right).abs().max()),bf16_conditioner_input_exact=bf16_exact,
                     adapter_calls=dict(adapter.calls),operator_calls=operators)

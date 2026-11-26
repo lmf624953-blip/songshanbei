@@ -12,12 +12,13 @@ sys.path.insert(0,str(ROOT/'scripts'))
 import torch
 from benchmark_attention import run_case
 from songshan_h3.attention_variants import make_variant
-from attention_compensated_precision import kernel
+from attention_compensated_precision import kernel,scaled_fp16_kernel
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--fp16-scaled',action='store_true')
     args=parser.parse_args()
     report=dict(completed=False,results=[],registered_in_inference=False,full_generation_verified=False,
         end_to_end_speedup_verified=False,scope='Operator precision/performance tradeoff; unchanged Q/K/V and weights')
@@ -27,12 +28,14 @@ def main():
     try:
         with torch.inference_mode():
             for index,shape in enumerate(shapes):
-                for label in ('score_fp32_kpack2','probability_compensated'):
+                for label in (('score_fp32_kpack2','probability_compensated','probability_fp16_scaled')
+                              if args.fp16_scaled else ('score_fp32_kpack2','probability_compensated')):
                     record=dict(variant=label,shape=shape,passed=False)
                     try:
                         torch.manual_seed(231+index)
                         function=(make_variant(shape[-2],score_scaling=True,kpack=2,compact_head=True)
-                                  if label=='score_fp32_kpack2' else kernel(shape[-2]))
+                                  if label=='score_fp32_kpack2' else scaled_fp16_kernel(shape[-2])
+                                  if label=='probability_fp16_scaled' else kernel(shape[-2]))
                         result=run_case(function,shape,7)
                         record.update(result,passed=True)
                     except Exception:

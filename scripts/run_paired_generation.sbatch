@@ -15,7 +15,7 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 model_path="$(python -c 'import json; print(json.load(open("artifacts/model-download.json"))["model_path"])')"
 profile_arguments=()
-if [[ "${H3_PROFILE_KERNELS:-1}" == 1 ]]; then
+if [[ "${H3_PROFILE_KERNELS:-0}" == 1 ]]; then
     profile_arguments+=(--profile-kernels)
 fi
 python -u scripts/run_paired_generation.py --model-path="$model_path" \

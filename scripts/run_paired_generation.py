@@ -11,9 +11,12 @@ import subprocess
 import sys
 import time
 import traceback
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+_python_cache=tempfile.TemporaryDirectory(prefix='h3-paired-python-')
+sys.pycache_prefix=_python_cache.name
 from songshan_h3.session import H3Session
 
 
@@ -52,8 +55,8 @@ def main():
     parser.add_argument('--candidate', choices=('score-fp32','score-fp32-kpack2','score-fp32-kpack2-causal'), default='score-fp32-kpack2')
     parser.add_argument('--candidate-modulation',choices=('restored','ninetoothed-fused'),default='restored')
     parser.add_argument('--profile-kernels',action='store_true',
-                        default=os.environ.get('H3_PROFILE_KERNELS','1')=='1',
-                        help='Profile one full prediction in each excluded warmup (enabled by default)')
+                        default=os.environ.get('H3_PROFILE_KERNELS','0')=='1',
+                        help='Profile one full prediction in each excluded warmup (opt in)')
     parser.add_argument('--no-profile-kernels',dest='profile_kernels',action='store_false')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
@@ -64,6 +67,11 @@ def main():
     report = dict(completed=False,requests=[],input=request,node=socket.gethostname(),
                   timed_scope='synchronous resident request including policy preparation and media validation; excludes weight loading',
                   generated_results_reused=False,reduced_work=False,reference_similarity_passed=False)
+    def checkpoint(phase, **values):
+        report.update(phase=phase,updated_unix_seconds=time.time(),**values)
+        report_path.write_text(json.dumps(report,indent=2)+'\n')
+        print(f'Paired phase: {phase}',flush=True)
+    checkpoint('preflight',kernel_profiling_enabled=args.profile_kernels)
     monitor = subprocess.Popen([sys.executable,str(ROOT/'scripts/monitor_devices.py'),
                                 '--output='+str(args.output_dir/'device-samples.jsonl')])
     try:
@@ -87,12 +95,14 @@ def main():
         # First two are full warmups, then A/B/A/B measures both policies twice.
         plan = [('restored',True),(args.candidate,True),('restored',False),
                 (args.candidate,False),('restored',False),(args.candidate,False)]
+        checkpoint('loading_weights')
         with H3Session(args.model_path,range(8)) as session:
             report['runtime_identity']=session.runtime_identity
             report['model_startup_seconds'] = session.startup_seconds
             for index,(policy,warmup) in enumerate(plan):
                 case = dict(request,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 print(f'Full request {index}: {policy}, warmup={warmup}',flush=True)
+                checkpoint('generating',active_request=dict(index=index,policy=policy,warmup=warmup))
                 result = session.generate(case,attention_policy=policy,trace_attention=warmup,
                     modulation_policy=args.candidate_modulation if policy!='restored' else 'restored',
                     profile_transformer_path=args.output_dir/f'kernel-profile-{index:02d}'
@@ -119,6 +129,7 @@ def main():
                                  args.output_dir/f'{label}.json')
             report['comparisons'][label] = comparison['video']
         report['completed'] = True
+        report['phase'] = 'completed'
         return 0
     except Exception:
         report['error'] = traceback.format_exc()

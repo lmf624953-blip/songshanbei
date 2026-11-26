@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--component',choices=('auxiliary','video-encoder','full-vae'),default='auxiliary')
     parser.add_argument('--optimized-decoder',action='store_true')
+    parser.add_argument('--resize-vision',action='store_true')
+    parser.add_argument('--stream-video',action='store_true')
     args=parser.parse_args()
     args.output_dir.mkdir(parents=True,exist_ok=False)
     report=dict(completed=False,requests=[],purpose=f'{args.component} operator quality/state regression',
@@ -44,6 +46,14 @@ def main():
                 if args.component!='full-vae':
                     raise ValueError('--optimized-decoder requires --component=full-vae')
                 candidate+='-optimized'
+            if args.resize_vision:
+                if args.component!='full-vae' or not args.optimized_decoder:
+                    raise ValueError('--resize-vision requires --component=full-vae --optimized-decoder')
+                candidate+='-vision'
+            if args.stream_video:
+                if not args.resize_vision:
+                    raise ValueError('--stream-video requires --resize-vision')
+                candidate='ninetoothed-fl2va-vae-streaming'
             for index,policy in enumerate(('restored',candidate,'restored')):
                 request=dict(case,output=str(args.output_dir/f'{index:02d}-{policy}'/'video.mp4'))
                 result=session.generate(request,
@@ -58,6 +68,11 @@ def main():
                     assert count>0 and decoder['packed_qkv']==count
                     assert decoder['fused_norm_rotary']==2*count and decoder['fused_linear_swiglu']==count
                     assert calls['vision_processor']['vision_pixel_affine']>0
+                    if args.resize_vision:
+                        assert calls['vision_processor']['vision_resize']>0
+                    if args.stream_video:
+                        assert calls['pipeline']['video_decode_streaming']==1
+                        assert calls['pipeline']['streamed_video_frames']==case['num_frames']
                     result['optimized_vae_dispatch_verified']=True
                 report['requests'].append(result)
                 (args.output_dir/'regression.json').write_text(json.dumps(report,indent=2)+'\n')

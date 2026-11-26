@@ -1,0 +1,77 @@
+{
+  "source": "/public/home/zhanghengyu2/songshan/outputs/attention_precision/1228074/report.json",
+  "completed": true,
+  "registered_in_inference": false,
+  "full_generation_verified": false,
+  "comparison": [
+    {
+      "shape": [
+        2,
+        13,
+        17,
+        4,
+        4,
+        128,
+        false
+      ],
+      "original_ms": 0.14047999680042267,
+      "compensated_ms": 0.13344000279903412,
+      "latency_ratio": 0.949886146343026,
+      "error_reduction": 18.27282470794529,
+      "original_sampled_relative_l2": 0.002033754950389266,
+      "compensated_sampled_relative_l2": 0.00011129942868137732
+    },
+    {
+      "shape": [
+        2,
+        13,
+        17,
+        4,
+        1,
+        128,
+        true
+      ],
+      "original_ms": 0.16047999262809753,
+      "compensated_ms": 0.1732800006866455,
+      "latency_ratio": 1.0797607717256767,
+      "error_reduction": 11.120823543780805,
+      "original_sampled_relative_l2": 0.0019715751986950636,
+      "compensated_sampled_relative_l2": 0.00017728679813444614
+    },
+    {
+      "shape": [
+        1,
+        40653,
+        40653,
+        7,
+        7,
+        128,
+        false
+      ],
+      "original_ms": 138.45370483398438,
+      "compensated_ms": 202.80999755859375,
+      "latency_ratio": 1.4648217453030747,
+      "error_reduction": 15.018884906807166,
+      "original_sampled_relative_l2": 0.002469973871484399,
+      "compensated_sampled_relative_l2": 0.0001644578733248636
+    },
+    {
+      "shape": [
+        1,
+        1797,
+        1797,
+        32,
+        32,
+        64,
+        false
+      ],
+      "original_ms": 1.1776000261306763,
+      "compensated_ms": 1.69199800491333,
+      "latency_ratio": 1.4368189260939876,
+      "error_reduction": 41.786658808134604,
+      "original_sampled_relative_l2": 0.0023708557710051537,
+      "compensated_sampled_relative_l2": 5.673714622389525e-05
+    }
+  ],
+  "decision": "Keep probability compensation isolated: representative long-sequence latency increases about 46.5%; full generation quality remains unverified."
+}

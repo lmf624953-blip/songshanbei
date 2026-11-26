@@ -1,0 +1,34 @@
+--- a/src/ninetoothed/backends/materializers/triton.py
++++ b/src/ninetoothed/backends/materializers/triton.py
+@@ -383,16 +383,23 @@
+             target.__closure__,
+         )
+         dry_launch.__kwdefaults__ = target.__kwdefaults__
+-        functools.partial(
+-            dry_launch,
+-            *partial_args,
+-            **partial_keywords,
+-        )(*values)
+-
+-        if len(calls) != 1:
++        # KernelProxy is a local class; its class/method closure cycle can
++        # survive until cyclic GC. Empty the captured argument list before
++        # returning so those cycles never retain activation tensors.
++        try:
++            functools.partial(
++                dry_launch,
++                *partial_args,
++                **partial_keywords,
++            )(*values)
++        finally:
++            captured_calls = tuple(calls)
++            calls.clear()
++
++        if len(captured_calls) != 1:
+             return None
+ 
+-        bound_kernel, args, kwargs = calls[0]
++        bound_kernel, args, kwargs = captured_calls[0]
+         planned_args = tuple(
+             plan_value(value, values, static_values, call_sources) for value in args
+         )

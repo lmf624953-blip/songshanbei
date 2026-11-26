@@ -11,10 +11,37 @@ import threading
 import time
 
 
+def host_memory(pid):
+    """Read target process and cgroup memory without importing its runtime."""
+    result={}
+    process=Path('/proc')/str(pid)
+    try:
+        fields=('VmRSS','VmHWM','VmSize','VmSwap','Threads')
+        result['process_status']={key:value.strip() for line in (process/'status').read_text().splitlines()
+                                  if ':' in line for key,value in [line.split(':',1)] if key in fields}
+        cgroups=(process/'cgroup').read_text().splitlines()
+        roots=[]
+        for line in cgroups:
+            _,controllers,relative=line.split(':',2)
+            if controllers=='':
+                roots.append((Path('/sys/fs/cgroup')/relative.lstrip('/'),
+                              ('memory.current','memory.peak','memory.max','memory.events')))
+            elif 'memory' in controllers.split(','):
+                roots.append((Path('/sys/fs/cgroup/memory')/relative.lstrip('/'),
+                              ('memory.usage_in_bytes','memory.max_usage_in_bytes',
+                               'memory.limit_in_bytes','memory.failcnt','memory.oom_control')))
+        result['cgroup']={name:(root/name).read_text().strip()
+                          for root,names in roots for name in names if (root/name).is_file()}
+    except (OSError,ValueError) as error:
+        result['error']=str(error)
+    return result
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--interval',type=float,default=2.)
+    parser.add_argument('--pid',type=int,default=os.getppid(),help='Host process to monitor (default: parent)')
     args=parser.parse_args()
     if args.interval < 1:
         parser.error('interval must be at least one second')
@@ -25,7 +52,8 @@ def main():
     with args.output.open('w',buffering=1) as stream:
         while not stop.is_set():
             sample=dict(utc=datetime.now(timezone.utc).isoformat(),unix_seconds=time.time(),
-                        monotonic_seconds=time.monotonic(),slurm_job_id=os.getenv('SLURM_JOB_ID'))
+                        monotonic_seconds=time.monotonic(),slurm_job_id=os.getenv('SLURM_JOB_ID'),
+                        host_memory=host_memory(args.pid))
             try:
                 result=subprocess.run(['rocm-smi','--showmeminfo','vram','--showuse','--json'],
                                       capture_output=True,text=True,timeout=15)

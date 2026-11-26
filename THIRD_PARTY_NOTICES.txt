@@ -28,3 +28,11 @@ are included; no replacement gflags/glog runtime libraries are installed.
 
 Python/vendor dependency wheels retain their bundled licensing metadata.
 All packaged auxiliary files are hashed in env/offline-payload-hashes.json.
+
+PyTorch v2.9.0 uint8 bicubic resize mathematics, BSD-style license
+https://github.com/pytorch/pytorch/blob/v2.9.0/aten/src/ATen/native/cpu/UpSampleKernel.cpp
+https://github.com/pytorch/pytorch/blob/v2.9.0/aten/src/ATen/native/UpSample.h
+songshan_h3/vision_resize_math.py adapts the separable antialiased coefficient,
+adaptive fixed-point precision and uint8 rounding algorithms to NineToothed.
+No PyTorch interpolation or handwritten device kernel is called by this path.
+License copy: licenses/pytorch-LICENSE.txt

@@ -14,19 +14,26 @@ class FirstForwardProfile:
         original=module.forward
         self.captured=False
         self.report=None
+        def checkpoint(phase):
+            self.destination.mkdir(parents=True,exist_ok=True)
+            (self.destination/'status.json').write_text(json.dumps(dict(
+                phase=phase,devices=list(self.devices),performance_claim=False),indent=2)+'\n')
         @wraps(original)
         def forward(*args,**kwargs):
             if self.captured:
                 return original(*args,**kwargs)
             import torch
+            checkpoint('synchronizing_before_profile')
             for device in self.devices:
                 torch.cuda.synchronize(device)
+            checkpoint('initializing_profiler')
             with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
                                                     torch.profiler.ProfilerActivity.CUDA]) as profiler:
+                checkpoint('executing_prediction')
                 result=original(*args,**kwargs)
                 for device in self.devices:
                     torch.cuda.synchronize(device)
-            self.destination.mkdir(parents=True,exist_ok=False)
+            checkpoint('exporting_trace')
             profiler.export_chrome_trace(str(self.destination/'trace.json'))
             totals=defaultdict(lambda:dict(calls=0,total_device_time_us=0.))
             for event in profiler.events():
@@ -44,6 +51,7 @@ class FirstForwardProfile:
                                                        -item[1]['total_device_time_us'])])
             (self.destination/'kernels.json').write_text(json.dumps(self.report,indent=2)+'\n')
             self.captured=True
+            checkpoint('completed')
             return result
         module.forward=forward
 

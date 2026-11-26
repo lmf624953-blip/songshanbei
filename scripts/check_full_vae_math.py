@@ -31,6 +31,8 @@ def main():
     parser.add_argument('--model-path',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'artifacts/full-vae-math-check.json')
     parser.add_argument('--optimized-decoder',action='store_true')
+    parser.add_argument('--resize-vision',action='store_true')
+    parser.add_argument('--stream-video',action='store_true')
     parser.add_argument('--operations',nargs='+',choices=('visual_condition','video_decode','audio_decode','vision_condition'),
                         default=('visual_condition','video_decode','audio_decode','vision_condition'))
     args=parser.parse_args()
@@ -38,7 +40,8 @@ def main():
            'songshan_h3/video_vae_math.py','songshan_h3/video_decoder_math.py','songshan_h3/posterior_sampling.py',
            'songshan_h3/audio_decoder_math.py','songshan_h3/audio_kernels.py',
            'songshan_h3/vision_processor_math.py','songshan_h3/decoder_qkv.py','songshan_h3/decoder_norm_rope.py',
-           'songshan_h3/decoder_swiglu_linear.py')
+           'songshan_h3/decoder_swiglu_linear.py','songshan_h3/vision_resize_math.py',
+           'songshan_h3/streaming_video_decode.py')
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}
     report=dict(passed=False,checks=[],source_sha256=hashes,full_generation_verified=False,
                 scope='Real weights; actual visual encode helper and video/audio decoder blocks at small geometry',
@@ -89,14 +92,22 @@ def main():
                 original_audio_call=decoders.MiniMaxH3AudioDecodeStep.__call__
                 trace=OperatorTrace()
                 started=time.perf_counter()
-                with FullVaeMath(components,optimized_decoder=args.optimized_decoder) as adapter,trace:
+                with FullVaeMath(components,optimized_decoder=args.optimized_decoder,
+                                 resize_vision=args.resize_vision,stream_video=args.stream_video) as adapter,trace:
                     actual=function()
                 torch.cuda.synchronize()
-                delta=actual.float()-expected.float()
+                comparable=actual.to(expected.device)
+                delta=comparable.float()-expected.float()
                 error=float(torch.linalg.vector_norm(delta)/torch.linalg.vector_norm(expected.float()).clamp_min(1e-12))
                 record=dict(operation=name,output_shape=list(actual.shape),relative_l2_error=error,
                     max_abs_error=float(delta.abs().max()),candidate_including_jit_seconds=time.perf_counter()-started,
                     adapters=adapter.report(),candidate_operator_calls=trace.report()['operator_calls'])
+                if args.stream_video and name=='video_decode':
+                    with FullVaeMath(components,optimized_decoder=args.optimized_decoder):
+                        same_math_original_storage=function().cpu()
+                    assert torch.equal(actual.cpu(),same_math_original_storage)
+                    record['streaming_matches_same_math_original_storage']=True
+                    assert adapter.report()['pipeline']['video_decode_streaming']==1
                 report['checks'].append(record)
                 print(json.dumps(record),flush=True)
                 assert encoders.encode_vae_condition is original_helper
@@ -106,7 +117,7 @@ def main():
                 if name=='vision_condition':
                     assert adapter.report()['vision_processor']['vision_pixel_affine']>0
                     assert torch.equal(actual,expected)
-                torch.testing.assert_close(actual,expected,rtol=0.06,atol=0.02)
+                torch.testing.assert_close(comparable,expected,rtol=0.06,atol=0.02)
                 prohibited=('aten.linear.','aten.addmm.','aten.matmul.','aten.mm.','aten.rms_norm.',
                     'aten.layer_norm.','aten.group_norm.','aten.mean.','aten.pow.','aten.rsqrt.',
                     'aten.cos.','aten.sin.','aten.silu.','aten.add.','aten.mul.','aten.div.',

@@ -117,7 +117,8 @@ class H3Session:
             from .modulation_bridge import configure as configure_modulation
             configure_modulation(modulation_policy)
             if vae_math_policy not in ('restored','ninetoothed-video-encoder','ninetoothed-fl2va-vae',
-                                       'ninetoothed-fl2va-vae-optimized'):
+                                       'ninetoothed-fl2va-vae-optimized','ninetoothed-fl2va-vae-optimized-vision',
+                                       'ninetoothed-fl2va-vae-streaming'):
                 raise ValueError(f'Unknown VAE math policy: {vae_math_policy}')
             if vae_math_policy.startswith('ninetoothed-fl2va-vae') and auxiliary_math_policy!='ninetoothed-aux':
                 raise ValueError('The complete VAE candidate requires auxiliary_math_policy=ninetoothed-aux')
@@ -137,7 +138,10 @@ class H3Session:
                                                         full_math=True,prune_causal_zeros=True)
                 elif vae_math_policy.startswith('ninetoothed-fl2va-vae'):
                     from .full_vae_math import FullVaeMath
-                    vae_adapter=FullVaeMath(self.pipe,optimized_decoder=vae_math_policy.endswith('-optimized'))
+                    streaming=vae_math_policy.endswith('-streaming')
+                    vae_adapter=FullVaeMath(self.pipe,optimized_decoder='-optimized' in vae_math_policy or streaming,
+                                           resize_vision=vae_math_policy.endswith('-vision') or streaming,
+                                           stream_video=streaming)
                 prepared=time.perf_counter()
                 with (operations if operations is not None else nullcontext()):
                     report = self._generate(request, validate_media=validate_media,

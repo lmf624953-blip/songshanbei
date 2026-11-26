@@ -31,6 +31,8 @@ def record(value,label):
             compilation_cache_key=value._built_artifact.cache_key))
     elif isinstance(value,dict):
         for item in value.values():record(item,label)
+    elif isinstance(value,(tuple,list)):
+        for item in value:record(item,label)
 def scoped_factory(original,label):
     prefix='h3'+hashlib.sha256(label.encode()).hexdigest()[:8]
     assert prefix not in prefixes or prefixes[prefix]==label

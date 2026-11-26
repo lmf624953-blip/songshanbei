@@ -115,8 +115,9 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 当前默认仍为 `restored`；完整视频质量与剩余算子边界审计尚未完成，不能视为正式提交版本。
 
 完整预热还会记录 Python 可见的 ATen 操作元数据，不记录张量数值。
-交替性能作业默认在两次排除计时的预热中各分析一次完整主干预测，输出驱动层内核事件；
-可用 `H3_PROFILE_KERNELS=0` 关闭。分析器已通过设备自检，计时请求不启用该分析器。
+交替性能作业默认关闭设备分析；可用 `H3_PROFILE_KERNELS=1` 显式开启预热中的主干预测分析。
+简单设备自检通过，但首次完整八卡分析作业收到 SIGKILL，原因尚未确定。
+补跑分别记录执行阶段、宿主进程与 cgroup 内存；计时请求不启用设备分析器。
 
 视频 VAE 编解码、块混合、后验采样算术、音频解码和输入/输出仿射新增组合候选：
 `--auxiliary-math-policy=ninetoothed-aux --vae-math-policy=ninetoothed-fl2va-vae`。
@@ -138,3 +139,10 @@ JSON 数组或 JSON Lines 中每条请求支持 `text`、`first_frame`、`last_f
 
 离线包生成、配置和重建入口分别为 `scripts/assemble_release.py`、`scripts/configure_release.py`、`scripts/rebuild_offline.sh`。
 模型权重不重复打包。已补齐厂商 Torch 在构建时需要的系统 `gflags/glog` 头文件与许可，载荷哈希见 `env/native-build-headers.json`。
+
+显式 `--vae-math-policy=ninetoothed-fl2va-vae-optimized-vision` 加入九齿图像缩放；仍需指定辅助策略。
+9 组缩放及 3 组真实处理器组合检查中，像素和条件编码器输入逐元素一致。完整生成回归尚待完成。
+时间块存储和运行时临时张量释放实验尚未改变默认实现，证据和测量限制见
+`benchmarks/vision-storage-runtime-validation-20261126.json`。
+生命周期补丁可用 `python scripts/prepare_metadata_cache_experiment.py --destination=/新目录 --lifetime-only`
+独立重放；也可用 `--release-dry-run-tensors` 与现有元数据缓存实验组合。

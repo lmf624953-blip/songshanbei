@@ -89,7 +89,7 @@ def scale_noise(sample,timestep,noise):
 
 
 class PipelineMath:
-    def __init__(self,components):
+    def __init__(self,components,*,stream_video=False):
         import torch
         from diffusers.modular_pipelines.minimax_h3 import encoders,decoders
         from .tensor_copy import cast
@@ -109,8 +109,18 @@ class PipelineMath:
             if item.output_type not in ('pil','np','pt'):
                 raise ValueError('Video output must be pil, np or pt')
             latent=channel_affine(item.latents,components.vae.config.latents_mean,components.vae.config.latents_std,2)
-            video=components.vae.decode(latent,return_dict=False)[0]
-            video=channel_affine(video,components.pixel_mean,components.pixel_std,3)
+            if stream_video:
+                from .streaming_video_decode import decode_to_cpu
+                latent=cast(latent,components.vae.post_quant_conv.weight.dtype)
+                transform=lambda pixels:channel_affine(pixels,components.pixel_mean,components.pixel_std,3)
+                video=(torch.cat([decode_to_cpu(components.vae,part,transform) for part in latent.split(1)])
+                       if components.vae.use_slicing and latent.shape[0]>1 else
+                       decode_to_cpu(components.vae,latent,transform))
+                self.calls['video_decode_streaming']+=1
+                self.calls['streamed_video_frames']+=video.shape[2]
+            else:
+                video=components.vae.decode(latent,return_dict=False)[0]
+                video=channel_affine(video,components.pixel_mean,components.pixel_std,3)
             item.videos=components.video_processor.postprocess_video(video,output_type=item.output_type)
             self.calls['video_decode_affine']+=1
             block.set_block_state(state,item)

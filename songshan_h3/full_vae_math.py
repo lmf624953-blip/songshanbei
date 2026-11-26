@@ -3,7 +3,7 @@ from contextlib import ExitStack
 
 
 class FullVaeMath:
-    def __init__(self,components,*,optimized_decoder=False):
+    def __init__(self,components,*,optimized_decoder=False,resize_vision=False,stream_video=False):
         from .video_vae_math import VideoVAEMath
         from .audio_decoder_math import AudioDecoderMath
         from .pipeline_math import PipelineMath
@@ -13,10 +13,10 @@ class FullVaeMath:
         try:
             self.video=self._stack.enter_context(VideoVAEMath(components.vae,optimized_decoder=optimized_decoder))
             self.audio=self._stack.enter_context(AudioDecoderMath(components.audio_vae))
-            self.pipeline=self._stack.enter_context(PipelineMath(components))
+            self.pipeline=self._stack.enter_context(PipelineMath(components,stream_video=stream_video))
             if hasattr(components,'processor'):
                 self.vision=self._stack.enter_context(VisionProcessorMath(components.processor.image_processor,
-                    device=next(components.vae.parameters()).device))
+                    device=next(components.vae.parameters()).device,resize_math=resize_vision))
         except Exception:
             self._stack.close()
             raise

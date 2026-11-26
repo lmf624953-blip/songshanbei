@@ -1,0 +1,1347 @@
+{
+  "scope": "Component checks only; no full generation/performance acceptance",
+  "default_policy_changed": false,
+  "full_generation_verified": false,
+  "resize_operator": {
+    "passed": true,
+    "checks": [
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          32,
+          64
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 9.228935847990215
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          73,
+          117
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 6.0759976459958125
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          7,
+          11
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 6.201500725001097
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          37,
+          59
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 0.00017834099708124995
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          37,
+          13
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 3.045113577012671
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          37,
+          59
+        ],
+        "target": [
+          11,
+          59
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 3.1415328570001293
+      },
+      {
+        "input_shape": [
+          2,
+          3,
+          19,
+          30
+        ],
+        "target": [
+          13,
+          47
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 6.18068533501355
+      },
+      {
+        "input_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "target": [
+          1088,
+          1920
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 3.1734676490013953
+      },
+      {
+        "input_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "target": [
+          768,
+          1344
+        ],
+        "bit_exact": true,
+        "max_abs_error": 0,
+        "differing_pixels": 0,
+        "including_jit_seconds": 6.4901405409909785
+      }
+    ],
+    "registered_in_inference": false,
+    "full_generation_verified": false,
+    "performance_claim": false,
+    "source_sha256": "a857f07f3822ba46bf07dda1acc90697e9aa8d0a802f087a8e9e04ab3b0b9ab8"
+  },
+  "resize_processor": {
+    "passed": true,
+    "checks": [
+      {
+        "image_sizes": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "relative_l2_error": 0.0,
+        "max_abs_error": 0.0,
+        "bf16_conditioner_input_exact": true,
+        "adapter_calls": {
+          "vision_resize": 1,
+          "vision_pixel_affine": 1
+        },
+        "operator_calls": {
+          "aten.lift_fresh.default": 4,
+          "aten.to.device": 1,
+          "aten.view.default": 2,
+          "aten.permute.default": 2,
+          "aten.stack.default": 2,
+          "aten.to.dtype_layout": 4,
+          "aten.empty.memory_format": 6,
+          "aten.as_strided.default": 15,
+          "aten.select.int": 2,
+          "aten.detach_.default": 3,
+          "aten.reshape.default": 3,
+          "aten.unsqueeze.default": 1,
+          "aten.expand.default": 1,
+          "aten.cat.default": 1
+        }
+      },
+      {
+        "image_sizes": [
+          [
+            160,
+            96
+          ]
+        ],
+        "relative_l2_error": 0.0,
+        "max_abs_error": 0.0,
+        "bf16_conditioner_input_exact": true,
+        "adapter_calls": {
+          "vision_resize": 1,
+          "vision_pixel_affine": 1
+        },
+        "operator_calls": {
+          "aten.lift_fresh.default": 4,
+          "aten.to.device": 1,
+          "aten.view.default": 2,
+          "aten.permute.default": 2,
+          "aten.stack.default": 2,
+          "aten.to.dtype_layout": 4,
+          "aten.empty.memory_format": 11,
+          "aten.as_strided.default": 26,
+          "aten.select.int": 2,
+          "aten.detach_.default": 3,
+          "aten.reshape.default": 3,
+          "aten.unsqueeze.default": 1,
+          "aten.expand.default": 1,
+          "aten.cat.default": 1
+        }
+      },
+      {
+        "image_sizes": [
+          [
+            1920,
+            1080
+          ],
+          [
+            160,
+            96
+          ]
+        ],
+        "relative_l2_error": 0.0,
+        "max_abs_error": 0.0,
+        "bf16_conditioner_input_exact": true,
+        "adapter_calls": {
+          "vision_resize": 2,
+          "vision_pixel_affine": 2
+        },
+        "operator_calls": {
+          "aten.lift_fresh.default": 7,
+          "aten.to.device": 2,
+          "aten.view.default": 4,
+          "aten.permute.default": 4,
+          "aten.stack.default": 4,
+          "aten.to.dtype_layout": 8,
+          "aten.empty.memory_format": 17,
+          "aten.as_strided.default": 41,
+          "aten.select.int": 4,
+          "aten.detach_.default": 5,
+          "aten.reshape.default": 6,
+          "aten.unsqueeze.default": 2,
+          "aten.expand.default": 2,
+          "aten.cat.default": 1
+        }
+      }
+    ],
+    "source_sha256": "b449dbb5f840f832ba7b92f558941923e8a5d5957b06e61a63dc5d29627307c5",
+    "full_generation_verified": false
+  },
+  "streaming_video": {
+    "passed": true,
+    "checks": [
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 5,
+        "frames": 20,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 7,
+        "frames": 28,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 8,
+        "frames": 32,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 9,
+        "frames": 36,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 12,
+        "frames": 48,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 17,
+        "frames": 68,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 37,
+        "frames": 148,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 0,
+        "latent_tokens": 38,
+        "frames": 152,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 5,
+        "frames": 17,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 7,
+        "frames": 22,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 8,
+        "frames": 26,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 9,
+        "frames": 30,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 12,
+        "frames": 39,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 17,
+        "frames": 56,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 37,
+        "frames": 124,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.float32",
+        "token_drop": 3,
+        "latent_tokens": 38,
+        "frames": 128,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 5,
+        "frames": 20,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 7,
+        "frames": 28,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 8,
+        "frames": 32,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 9,
+        "frames": 36,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 12,
+        "frames": 48,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 17,
+        "frames": 68,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 37,
+        "frames": 148,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 0,
+        "latent_tokens": 38,
+        "frames": 152,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 5,
+        "frames": 17,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 7,
+        "frames": 22,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 8,
+        "frames": 26,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 9,
+        "frames": 30,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 12,
+        "frames": 39,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 17,
+        "frames": 56,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 37,
+        "frames": 124,
+        "bit_exact": true
+      },
+      {
+        "kind": "temporal_geometry",
+        "dtype": "torch.bfloat16",
+        "token_drop": 3,
+        "latent_tokens": 38,
+        "frames": 128,
+        "bit_exact": true
+      }
+    ],
+    "registered_in_inference": false,
+    "full_generation_verified": false,
+    "source_sha256": "bd52a3b7f5485d617613458f6ccc147dc7f980408eae5ee01cec7c7b3a81d734",
+    "upstream_reference": {
+      "path": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/models/autoencoders/autoencoder_kl_minimax_h3.py",
+      "sha256": "58e0ed47fdee8227d738eec5bb1e7a47acc21c65ee3de01aa3795c97d679d015"
+    },
+    "real_vae": [
+      {
+        "policy": "restored_storage",
+        "iteration": 0,
+        "warmup": true,
+        "wall_seconds": 83.09540365199791,
+        "torch_peak_allocated_bytes": 14058769408,
+        "torch_peak_increment_bytes": 7567260672,
+        "output_shape": [
+          1,
+          3,
+          124,
+          768,
+          1344
+        ],
+        "bit_exact": true
+      },
+      {
+        "policy": "cpu_chunks",
+        "iteration": 1,
+        "warmup": true,
+        "wall_seconds": 38.024686788994586,
+        "torch_peak_allocated_bytes": 18075609088,
+        "torch_peak_increment_bytes": 7246385152,
+        "output_shape": [
+          1,
+          3,
+          124,
+          768,
+          1344
+        ],
+        "bit_exact": true
+      },
+      {
+        "policy": "restored_storage",
+        "iteration": 2,
+        "warmup": false,
+        "wall_seconds": 38.07586859399453,
+        "torch_peak_allocated_bytes": 18645911552,
+        "torch_peak_increment_bytes": 570302464,
+        "output_shape": [
+          1,
+          3,
+          124,
+          768,
+          1344
+        ],
+        "bit_exact": true
+      },
+      {
+        "policy": "cpu_chunks",
+        "iteration": 3,
+        "warmup": false,
+        "wall_seconds": 69.29722703699372,
+        "torch_peak_allocated_bytes": 17096679424,
+        "torch_peak_increment_bytes": 2024528896,
+        "output_shape": [
+          1,
+          3,
+          124,
+          768,
+          1344
+        ],
+        "bit_exact": true,
+        "operator_calls": {
+          "aten.slice.Tensor": 1134,
+          "aten.empty.memory_format": 43324,
+          "aten.as_strided.default": 300875,
+          "aten.permute.default": 28616,
+          "aten.reshape.default": 43340,
+          "aten.view.default": 43128,
+          "aten.expand.default": 196,
+          "aten.empty_like.default": 35797,
+          "aten.cat.default": 232,
+          "aten.chunk.default": 21168,
+          "aten.unflatten.int": 21168,
+          "aten.flatten.using_ints": 7056,
+          "aten.dropout.default": 7056,
+          "aten.contiguous.default": 196,
+          "aten.lift_fresh.default": 16,
+          "aten.to.dtype_layout": 8,
+          "aten.clone.default": 7
+        }
+      }
+    ],
+    "decoder_storage_only": true,
+    "latent_shape": [
+      1,
+      24,
+      37,
+      48,
+      84
+    ],
+    "memory_performance_claim": false,
+    "measurement_limitations": "Runtime delayed activation release affected baselines, and the final candidate includes operator trace overhead. Do not infer speedup or memory savings from this first experiment."
+  },
+  "lifetime_control": {
+    "passed": true,
+    "source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-build/src/ninetoothed/__init__.py",
+    "plans": 40,
+    "tensors_retained_before_gc": 80,
+    "tensors_retained_after_gc": 0,
+    "expected_control_retention": true,
+    "new_bindings_checked": true
+  },
+  "lifetime_patched": {
+    "passed": true,
+    "source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-lifetime/src/ninetoothed/__init__.py",
+    "plans": 40,
+    "tensors_retained_before_gc": 0,
+    "tensors_retained_after_gc": 0,
+    "expected_control_retention": false,
+    "new_bindings_checked": true
+  },
+  "lifetime_upstream_runtime_tests": {
+    "passed": 24,
+    "failures": 0,
+    "source": "artifacts/lifetime-runtime-upstream.xml"
+  },
+  "lifetime_patch_reproduction": {
+    "passed": true,
+    "source_sha256": "b3090ed823cb199f085e199fcb2fe7b83bfab47013d7a1660f39f517644b3923",
+    "default_source_changed": false
+  },
+  "streaming_video_lifetime_runtime": {
+    "report": {
+      "passed": true,
+      "checks": [
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 5,
+          "frames": 20,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 7,
+          "frames": 28,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 8,
+          "frames": 32,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 9,
+          "frames": 36,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 12,
+          "frames": 48,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 17,
+          "frames": 68,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 37,
+          "frames": 148,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 0,
+          "latent_tokens": 38,
+          "frames": 152,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 5,
+          "frames": 17,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 7,
+          "frames": 22,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 8,
+          "frames": 26,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 9,
+          "frames": 30,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 12,
+          "frames": 39,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 17,
+          "frames": 56,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 37,
+          "frames": 124,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.float32",
+          "token_drop": 3,
+          "latent_tokens": 38,
+          "frames": 128,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 5,
+          "frames": 20,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 7,
+          "frames": 28,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 8,
+          "frames": 32,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 9,
+          "frames": 36,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 12,
+          "frames": 48,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 17,
+          "frames": 68,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 37,
+          "frames": 148,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 0,
+          "latent_tokens": 38,
+          "frames": 152,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 5,
+          "frames": 17,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 7,
+          "frames": 22,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 8,
+          "frames": 26,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 9,
+          "frames": 30,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 12,
+          "frames": 39,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 17,
+          "frames": 56,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 37,
+          "frames": 124,
+          "bit_exact": true
+        },
+        {
+          "kind": "temporal_geometry",
+          "dtype": "torch.bfloat16",
+          "token_drop": 3,
+          "latent_tokens": 38,
+          "frames": 128,
+          "bit_exact": true
+        }
+      ],
+      "registered_in_inference": false,
+      "full_generation_verified": false,
+      "source_sha256": "bd52a3b7f5485d617613458f6ccc147dc7f980408eae5ee01cec7c7b3a81d734",
+      "upstream_reference": {
+        "path": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/diffusers/src/diffusers/models/autoencoders/autoencoder_kl_minimax_h3.py",
+        "sha256": "58e0ed47fdee8227d738eec5bb1e7a47acc21c65ee3de01aa3795c97d679d015"
+      },
+      "real_vae": [
+        {
+          "policy": "restored_storage",
+          "iteration": 0,
+          "warmup": true,
+          "wall_seconds": 55.04001961799804,
+          "operator_trace_overhead_included": false,
+          "gc_outside_measurement": true,
+          "torch_allocated_before_gc_bytes": 6491508736,
+          "torch_allocated_baseline_bytes": 6491508736,
+          "torch_peak_allocated_bytes": 8795362304,
+          "torch_peak_increment_bytes": 2303853568,
+          "output_shape": [
+            1,
+            3,
+            124,
+            768,
+            1344
+          ],
+          "bit_exact": true
+        },
+        {
+          "policy": "cpu_chunks",
+          "iteration": 1,
+          "warmup": true,
+          "wall_seconds": 38.16313925800205,
+          "operator_trace_overhead_included": false,
+          "gc_outside_measurement": true,
+          "torch_allocated_before_gc_bytes": 6491508736,
+          "torch_allocated_baseline_bytes": 6491508736,
+          "torch_peak_allocated_bytes": 7262187520,
+          "torch_peak_increment_bytes": 770678784,
+          "output_shape": [
+            1,
+            3,
+            124,
+            768,
+            1344
+          ],
+          "bit_exact": true
+        },
+        {
+          "policy": "restored_storage",
+          "iteration": 2,
+          "warmup": false,
+          "wall_seconds": 38.16505575599149,
+          "operator_trace_overhead_included": false,
+          "gc_outside_measurement": true,
+          "torch_allocated_before_gc_bytes": 6491508736,
+          "torch_allocated_baseline_bytes": 6491508736,
+          "torch_peak_allocated_bytes": 8795362304,
+          "torch_peak_increment_bytes": 2303853568,
+          "output_shape": [
+            1,
+            3,
+            124,
+            768,
+            1344
+          ],
+          "bit_exact": true
+        },
+        {
+          "policy": "cpu_chunks",
+          "iteration": 3,
+          "warmup": false,
+          "wall_seconds": 69.74051603699627,
+          "operator_trace_overhead_included": true,
+          "gc_outside_measurement": true,
+          "torch_allocated_before_gc_bytes": 6491508736,
+          "torch_allocated_baseline_bytes": 6491508736,
+          "torch_peak_allocated_bytes": 7262187520,
+          "torch_peak_increment_bytes": 770678784,
+          "output_shape": [
+            1,
+            3,
+            124,
+            768,
+            1344
+          ],
+          "bit_exact": true,
+          "operator_calls": {
+            "aten.slice.Tensor": 1134,
+            "aten.empty.memory_format": 43324,
+            "aten.as_strided.default": 300875,
+            "aten.permute.default": 28616,
+            "aten.reshape.default": 43340,
+            "aten.view.default": 43128,
+            "aten.expand.default": 196,
+            "aten.empty_like.default": 35797,
+            "aten.cat.default": 232,
+            "aten.chunk.default": 21168,
+            "aten.unflatten.int": 21168,
+            "aten.flatten.using_ints": 7056,
+            "aten.dropout.default": 7056,
+            "aten.contiguous.default": 196,
+            "aten.lift_fresh.default": 16,
+            "aten.to.dtype_layout": 8,
+            "aten.clone.default": 7
+          }
+        }
+      ],
+      "decoder_storage_only": true,
+      "latent_shape": [
+        1,
+        24,
+        37,
+        48,
+        84
+      ]
+    },
+    "component_peak_allocated_savings_bytes": 1533174784,
+    "component_peak_allocated_reduction_fraction": 0.1743162738506786,
+    "steady_speedup_claim": false,
+    "scope": "One real VAE on one card; does not include native denoiser or end-to-end resources",
+    "trace_overhead_in_candidate_timing": true
+  },
+  "attention_fp16_scaled": {
+    "completed": true,
+    "results": [
+      {
+        "variant": "score_fp32_kpack2",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          4,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 0.14399999380111694,
+        "timing_samples_ms": [
+          0.14511999487876892,
+          0.13327999413013458,
+          0.15296000242233276,
+          0.14399999380111694,
+          0.15904000401496887,
+          0.1305599957704544,
+          0.1244800016283989
+        ],
+        "sampled_relative_l2_error": 0.002033754950389266,
+        "sampled_max_abs_error": 0.00390625
+      },
+      {
+        "variant": "probability_compensated",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          4,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 0.13072000443935394,
+        "timing_samples_ms": [
+          0.13471999764442444,
+          0.12943999469280243,
+          0.13087999820709229,
+          0.1260800063610077,
+          0.13072000443935394,
+          0.13519999384880066,
+          0.12671999633312225
+        ],
+        "sampled_relative_l2_error": 0.00011129942868137732,
+        "sampled_max_abs_error": 0.00390625
+      },
+      {
+        "variant": "probability_fp16_scaled",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          4,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 0.13327999413013458,
+        "timing_samples_ms": [
+          0.14112000167369843,
+          0.1369599997997284,
+          0.13344000279903412,
+          0.12831999361515045,
+          0.13327999413013458,
+          0.1257600039243698,
+          0.13040000200271606
+        ],
+        "sampled_relative_l2_error": 0.0007451088167726994,
+        "sampled_max_abs_error": 0.0078125
+      },
+      {
+        "variant": "score_fp32_kpack2",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          1,
+          128,
+          true
+        ],
+        "passed": true,
+        "milliseconds": 0.1555200070142746,
+        "timing_samples_ms": [
+          0.1736000031232834,
+          0.15647999942302704,
+          0.1555200070142746,
+          0.14336000382900238,
+          0.15488000214099884,
+          0.1656000018119812,
+          0.15503999590873718
+        ],
+        "sampled_relative_l2_error": 0.0019715751986950636,
+        "sampled_max_abs_error": 0.0078125
+      },
+      {
+        "variant": "probability_compensated",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          1,
+          128,
+          true
+        ],
+        "passed": true,
+        "milliseconds": 0.16832000017166138,
+        "timing_samples_ms": [
+          0.18512000143527985,
+          0.16896000504493713,
+          0.16832000017166138,
+          0.16832000017166138,
+          0.1679999977350235,
+          0.16448000073432922,
+          0.15824000537395477
+        ],
+        "sampled_relative_l2_error": 0.00017728679813444614,
+        "sampled_max_abs_error": 0.0078125
+      },
+      {
+        "variant": "probability_fp16_scaled",
+        "shape": [
+          2,
+          13,
+          17,
+          4,
+          1,
+          128,
+          true
+        ],
+        "passed": true,
+        "milliseconds": 0.17392000555992126,
+        "timing_samples_ms": [
+          0.18352000415325165,
+          0.17871999740600586,
+          0.16016000509262085,
+          0.17375999689102173,
+          0.17951999604701996,
+          0.16143999993801117,
+          0.17392000555992126
+        ],
+        "sampled_relative_l2_error": 0.0007081449730321765,
+        "sampled_max_abs_error": 0.0078125
+      },
+      {
+        "variant": "score_fp32_kpack2",
+        "shape": [
+          1,
+          40653,
+          40653,
+          7,
+          7,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 138.48497009277344,
+        "timing_samples_ms": [
+          138.48497009277344,
+          138.4667510986328,
+          138.53363037109375,
+          138.46578979492188,
+          138.42994689941406,
+          138.48611450195312,
+          138.5742645263672
+        ],
+        "sampled_relative_l2_error": 0.002469973871484399,
+        "sampled_max_abs_error": 0.0001220703125
+      },
+      {
+        "variant": "probability_compensated",
+        "shape": [
+          1,
+          40653,
+          40653,
+          7,
+          7,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 202.86595153808594,
+        "timing_samples_ms": [
+          202.87619018554688,
+          202.85971069335938,
+          202.86834716796875,
+          202.8157196044922,
+          202.86595153808594,
+          202.93043518066406,
+          202.77218627929688
+        ],
+        "sampled_relative_l2_error": 0.0001644578733248636,
+        "sampled_max_abs_error": 0.0001220703125
+      },
+      {
+        "variant": "probability_fp16_scaled",
+        "shape": [
+          1,
+          40653,
+          40653,
+          7,
+          7,
+          128,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 213.1037139892578,
+        "timing_samples_ms": [
+          213.12579345703125,
+          212.94931030273438,
+          213.0821075439453,
+          213.18978881835938,
+          213.1248321533203,
+          213.06979370117188,
+          213.1037139892578
+        ],
+        "sampled_relative_l2_error": 0.0009011986549012363,
+        "sampled_max_abs_error": 0.0001220703125
+      },
+      {
+        "variant": "score_fp32_kpack2",
+        "shape": [
+          1,
+          1797,
+          1797,
+          32,
+          32,
+          64,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 1.1732800006866455,
+        "timing_samples_ms": [
+          1.1771199703216553,
+          1.1759999990463257,
+          1.16975998878479,
+          1.1732800006866455,
+          1.1737600564956665,
+          1.166720986366272,
+          1.165120005607605
+        ],
+        "sampled_relative_l2_error": 0.0023708557710051537,
+        "sampled_max_abs_error": 0.0009765625
+      },
+      {
+        "variant": "probability_compensated",
+        "shape": [
+          1,
+          1797,
+          1797,
+          32,
+          32,
+          64,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 1.6899199485778809,
+        "timing_samples_ms": [
+          1.6904000043869019,
+          1.6892800331115723,
+          1.6891200542449951,
+          1.6868809461593628,
+          1.697119951248169,
+          1.6899199485778809,
+          1.6915199756622314
+        ],
+        "sampled_relative_l2_error": 5.673714622389525e-05,
+        "sampled_max_abs_error": 0.000244140625
+      },
+      {
+        "variant": "probability_fp16_scaled",
+        "shape": [
+          1,
+          1797,
+          1797,
+          32,
+          32,
+          64,
+          false
+        ],
+        "passed": true,
+        "milliseconds": 1.6497609615325928,
+        "timing_samples_ms": [
+          1.6576000452041626,
+          1.648800015449524,
+          1.651360034942627,
+          1.6497609615325928,
+          1.651520013809204,
+          1.646720051765442,
+          1.6433600187301636
+        ],
+        "sampled_relative_l2_error": 0.000801430142018944,
+        "sampled_max_abs_error": 0.00048828125
+      }
+    ],
+    "registered_in_inference": false,
+    "full_generation_verified": false,
+    "end_to_end_speedup_verified": false,
+    "scope": "Operator precision/performance tradeoff; unchanged Q/K/V and weights",
+    "decision": "Do not promote: representative main latency and error are worse than the probability-compensated candidate, which itself remains slower than score-fp32-kpack2."
+  }
+}
