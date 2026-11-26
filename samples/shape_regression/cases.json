@@ -2,7 +2,7 @@
   {
     "text": "A close view of hot ramen on a wooden table. Steam rises gently while a family talks in the background. The camera stays still. Soft room ambience and quiet ceramic clinks.",
     "first_frame": "../minimax_h3_public/first_frame.png",
-    "num_frames": 56,
+    "num_frames": 124,
     "steps": 50,
     "seed": 17,
     "height": 768,
@@ -11,7 +11,7 @@
   {
     "text": "A warm cinematic view of a family meal with a bowl of ramen in front. Steam drifts upward. Focus slowly shifts toward the family, with gentle acoustic music and dining sounds.",
     "first_frame": "../minimax_h3_public/first_frame.png",
-    "num_frames": 73,
+    "num_frames": 141,
     "steps": 50,
     "seed": 123,
     "height": 512,
@@ -20,7 +20,7 @@
   {
     "text": "A close view of hot ramen on a wooden table. Steam rises gently while a family talks in the background. The camera stays still. Soft room ambience and quiet ceramic clinks.",
     "first_frame": "../minimax_h3_public/first_frame.png",
-    "num_frames": 56,
+    "num_frames": 124,
     "steps": 50,
     "seed": 17,
     "height": 768,

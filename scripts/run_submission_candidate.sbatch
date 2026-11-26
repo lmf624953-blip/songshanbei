@@ -12,6 +12,7 @@
 set -eo pipefail
 cd "${H3_PROJECT_ROOT:-/public/home/zhanghengyu2/songshan}"
 source scripts/activate.sh
+if [[ -n "${H3_TRITON_CACHE_DIR:-}" ]]; then export TRITON_CACHE_DIR="$H3_TRITON_CACHE_DIR"; fi
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=4
 export PYTHONPYCACHEPREFIX="$(mktemp -d /tmp/h3-submission.XXXXXXXX)"
@@ -47,7 +48,7 @@ cleanup() {
 }
 trap cleanup EXIT
 python -u scripts/h3_optimized.py batch --model-path="$model_path" \
-    --cases=samples/session_regression/cases.json --output-dir="$output" &
+    --cases="${H3_CASES:-samples/session_regression/cases.json}" --output-dir="$output" &
 infer_pid=$!
 python scripts/monitor_devices.py --pid="$infer_pid" --output="$output/device-samples.jsonl" &
 monitor_pid=$!
@@ -64,7 +65,8 @@ sys.path.insert(0,str(Path.cwd()))
 from songshan_h3.memory_telemetry import summarize_memory
 output=Path(sys.argv[1])
 report=json.loads((output/'session.json').read_text())
-assert report['completed'] and len(report['requests'])==3
+assert report['completed'] and len(report['requests'])==len(report['input_requests'])
+assert len(report['requests'])>=3
 assert all(r['vae_adapter_calls']['pipeline']['video_decode_streaming']==1 for r in report['requests'])
 assert all(r['normalization_policy']=='ninetoothed-narrow' and r['normalization_calls']['ninetoothed']>0
            for r in report['requests'])

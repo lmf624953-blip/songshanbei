@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "scope": "CPU input contract only; no model loading or generation",
+  "frame_counts_checked": 400,
+  "accepted_request_range": [
+    108,
+    345
+  ],
+  "upstream_file": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission/source-cache/diffusers/src/diffusers/modular_pipelines/minimax_h3/modular_pipeline.py",
+  "upstream_sha256": "9d5284ac8390f97d3e5eb3e0a50eddf25e04e7a12ff7fe063409b3cbd333b0ff",
+  "invalid_duration_rejected_before_loading": true,
+  "original_frame_request_preserved": true,
+  "torch_imported": false,
+  "model_execution_ast_unchanged_from_r8": true,
+  "execution_ast_sha256": "516bbd1b2635664a40e07c3449ff1149e72e4d30b53ed8d4e1aa0fcc45583ef1",
+  "source_change": "Early input duration rejection only; H3Session class AST unchanged",
+  "invalid_extra_jobs": {
+    "failed_upstream_duration": "1243857",
+    "cancelled_before_generation": "1244213"
+  },
+  "source_sha256": {
+    "songshan_h3/session.py": "8a823047bcd689756fec3d12a8e9938b6639e1f2243255a9779f3733d13e5c9e",
+    "scripts/check_request_validation.py": "91a7d7a5ae4154ec28f0c2f8f3a6b958c27422b9151603b658d25e8ab4bbb74f"
+  }
+}

@@ -34,6 +34,12 @@ def request_arguments(model_path, gpus, request):
             raise ValueError(f'{name} must be an integer')
     if values['num_frames'] < 1 or values['steps'] < 2:
         raise ValueError('num_frames must be positive and steps must be at least two')
+    # Match the released checkpoint's upstream duration check before loading
+    # weights. Keep the original request; the pipeline performs its alignment.
+    aligned_frames=values['num_frames']+(5-values['num_frames'])%17
+    if not 120<=aligned_frames<=360:
+        raise ValueError('MiniMax-H3 requires 5–15 seconds at 24 fps after 17*n+5 frame alignment; '
+                         f'got {values["num_frames"]} frames (aligned to {aligned_frames})')
     if (values['height'] is None) != (values['width'] is None):
         raise ValueError('height and width must be specified together')
     for name in ('height', 'width'):

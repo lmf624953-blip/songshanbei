@@ -50,6 +50,7 @@ python scripts/h3_optimized.py batch \
 批量文件可用 JSON 数组或 JSONL；相对图像路径相对用例文件，输出路径相对 `--output-dir`，每个请求必须使用不同输出路径。
 `--help` 和 `--check-inputs` 不加载权重或设备。输出目录保留视频、配置、分阶段计时和失败记录。
 50 个 sigma 节点对应参考实现的 49 次主干预测；帧数按上游 `17*n+5` 规则对齐，并记录请求和实际帧数。
+对齐后的视频长度须满足上游 5–15 秒限制，例如 124 或 141 帧；无效时长在加载权重前拒绝。
 
 登录节点可通过普通推理作业入口提交相同参数，例如从主工作区调用已经重建的环境：
 
@@ -93,6 +94,7 @@ sbatch --export=ALL,H3_PROJECT_ROOT="$PWD" scripts/run_final_candidate.sbatch
 
 SLURM 脚本中的分区和日志路径按目标环境调整。完整验收依次运行实际优化 CLI 的三个完整请求，再以新进程执行两次完整预热及 A/B/A/B。
 CPU 构建成功不等于完整生成验收；以作业结束及 `outputs/final_candidate/<job_id>/validation.json` 为准。
+`experiments/run_final_entry.sbatch` 另在节点本地后端缓存上运行五个合法用例，覆盖公开规格、竖屏、方形、141 帧新提示词和重复公开规格。
 
 ## 编译缓存与可选入口
 

@@ -17,10 +17,11 @@ source scripts/activate.sh
 python scripts/verify_local_model.py "$SONGSHAN_STORAGE/models/MiniMax-H3"
 python scripts/prepare_public_sample.py --check
 python scripts/check_model_components.py
+python scripts/check_request_validation.py
 python - <<'PY'
 import json,sys
 from pathlib import Path
 Path('artifacts/offline-rebuild.json').write_text(json.dumps(dict(
     cpu_build_passed=True, model_hashes_passed=True, preprocessing_passed=True,
-    device_execution_pending=True, python=sys.version),indent=2)+'\n')
+    input_validation_passed=True,device_execution_pending=True, python=sys.version),indent=2)+'\n')
 PY
