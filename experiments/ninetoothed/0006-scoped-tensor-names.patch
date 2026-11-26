@@ -1,0 +1,51 @@
+--- a/src/ninetoothed/naming.py
++++ b/src/ninetoothed/naming.py
+@@ -1,4 +1,35 @@
+ import re
++from contextlib import contextmanager
++from contextvars import ContextVar
++
++
++_TENSOR_NAMES = ContextVar('ninetoothed_tensor_names',default=None)
++
++
++@contextmanager
++def tensor_names(prefix):
++    """Give one kernel factory reproducible anonymous tensor names.
++
++    Explicit names are preserved. Nested scopes and concurrent threads restore
++    their enclosing naming state, and ordinary construction remains unchanged.
++    The scope covers the entire factory, including its arrangement execution.
++    """
++    if type(prefix) is not str or not prefix.isidentifier():
++        raise ValueError('A tensor naming scope requires an identifier prefix')
++    token=_TENSOR_NAMES.set((prefix,0))
++    try:
++        yield
++    finally:
++        _TENSOR_NAMES.reset(token)
++
++
++def _scoped_tensor_name():
++    state=_TENSOR_NAMES.get()
++    if state is None:
++        return None
++    prefix,index=state
++    _TENSOR_NAMES.set((prefix,index+1))
++    return auto_generate(f'{prefix}_tensor_{index}')
+ 
+ 
+ def auto_generate(name):
+--- a/src/ninetoothed/tensor.py
++++ b/src/ninetoothed/tensor.py
+@@ -52,7 +52,9 @@
+         if name is not None:
+             self.name = name
+         else:
+-            self.name = naming.auto_generate(f"tensor_{type(self).num_instances}")
++            self.name = naming._scoped_tensor_name()
++            if self.name is None:
++                self.name = naming.auto_generate(f"tensor_{type(self).num_instances}")
+ 
+         assert ndim is not None or shape is not None, (
+             "Either `ndim` or `shape` must be provided."

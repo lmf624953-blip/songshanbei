@@ -13,4 +13,5 @@ logs/
 h3_adaptation_bundle/
 artifacts/
 benchmarks/reference-matrix-*.json
+benchmarks/reference-comparisons/
 *.tar.gz

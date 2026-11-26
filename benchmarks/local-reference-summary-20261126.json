@@ -1,0 +1,67 @@
+{
+  "organizer_acceptance_passed": false,
+  "reference_kind": "Independent local PyTorch MATH query-chunk reference",
+  "reference_output": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_112744_3816789_legacy/video.mp4",
+  "pristine_comparison_source_sha256": "e143c28e4b3acb885662e0aa238aa00ca17cbcc82077f465f2ce57d0f1225590",
+  "restored_first": {
+    "output": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_102426_3867553_infinilm/video.mp4",
+    "video": {
+      "exact": false,
+      "left_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 1344,
+        "height": 768,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 283192066,
+      "compared_elements": 383975424,
+      "max_absolute_difference": 232,
+      "mean_absolute_difference": 2.922401400877156,
+      "ssim_match_percent": 95.869862270781,
+      "ssim_min_percent": 92.16248911851672,
+      "ssim_max_percent": 99.35743848730021,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "same_input_and_generation_configuration_verified": true
+  },
+  "resident_requests": {
+    "outputs/session_regression/1219825/session.json#0": {
+      "output": "/public/home/zhanghengyu2/songshan/outputs/session_regression/1219825/case-0000/video.mp4",
+      "comparison": "benchmarks/reference-comparisons/ac3e61954a67e10a4727.json",
+      "ssim_match_percent": 97.07261125865963,
+      "warmup_excluded": null,
+      "attention_policy": "restored",
+      "modulation_policy": "restored",
+      "vae_math_policy": "restored",
+      "generation_and_encode_seconds": 673.1832841238938
+    },
+    "outputs/session_regression/1219825/session.json#1": {
+      "skipped": true,
+      "reason": "configuration differs: width"
+    },
+    "outputs/session_regression/1219825/session.json#2": {
+      "output": "/public/home/zhanghengyu2/songshan/outputs/session_regression/1219825/case-0002/video.mp4",
+      "comparison": "benchmarks/reference-comparisons/a6f6f727203d0de055ec.json",
+      "ssim_match_percent": 96.58530926310004,
+      "warmup_excluded": null,
+      "attention_policy": "restored",
+      "modulation_policy": "restored",
+      "vae_math_policy": "restored",
+      "generation_and_encode_seconds": 653.034515819978
+    }
+  },
+  "interpretation": "Output specifications agree; average SSIM varies across restored runs. Candidate full generations are pending, with no competition threshold inferred."
+}

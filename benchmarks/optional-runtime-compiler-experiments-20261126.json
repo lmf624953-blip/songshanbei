@@ -1,0 +1,973 @@
+{
+  "scope": "Isolated optional compiler/runtime experiments; queued inference roots unchanged",
+  "default_inference_changed": false,
+  "end_to_end_speedup_verified": false,
+  "checks": {
+    "kernel-name-stability-check": {
+      "scope": "Isolated compiler-source/cache-key experiment; no inference changes",
+      "results": [
+        {
+          "named": false,
+          "epoch": 0,
+          "source_sha256": "9b4c3aa62a1e76d5276a7bf0958f4b017704f391a5fb70086493d27eb2919364",
+          "compilation_cache_key": "a0844138db8b695d65074748eeeaf9f93e8a51fab49aba735f2e85031eb4a614",
+          "compile_seconds": 0.22257073712535203
+        },
+        {
+          "named": false,
+          "epoch": 1,
+          "source_sha256": "15f2d9b591147f6d1d1ef26723f4ffae9ca0f837040223f54dc21bf5e8635bbb",
+          "compilation_cache_key": "f31dec70afa56ad86ae0081d1058d0135d8f618dc9042663f013eae85f4c5d1a",
+          "compile_seconds": 0.12010943214409053
+        },
+        {
+          "named": true,
+          "epoch": 0,
+          "source_sha256": "20b0cbc2ca273b50679eddcf5d902c56b11e31ccdb13a882706d5efedbda9eac",
+          "compilation_cache_key": "52fb512be2e09aa5cc210561bdbdd66a232d052940562e48b94bb0a82a1db54f",
+          "compile_seconds": 0.09443510603159666
+        },
+        {
+          "named": true,
+          "epoch": 1,
+          "source_sha256": "20b0cbc2ca273b50679eddcf5d902c56b11e31ccdb13a882706d5efedbda9eac",
+          "compilation_cache_key": "52fb512be2e09aa5cc210561bdbdd66a232d052940562e48b94bb0a82a1db54f",
+          "compile_seconds": 0.08622703491710126
+        }
+      ],
+      "unnamed_stable": false,
+      "named_stable": true,
+      "device_execution_verified": false
+    },
+    "scoped-tensor-names-check": {
+      "passed": true,
+      "unscoped_source_and_key_unchanged": true,
+      "scoped_source_and_key_stable": true,
+      "nested_exception_and_thread_isolation_passed": true,
+      "checks": {
+        "unscoped": {
+          "source_sha256": "a1464348f6dcab1e985ff8ac771b3f60da7a8f9f894244a822a44bb1a187e447",
+          "compilation_cache_key": "6d8874d0bd1aff6b1edeba2d0599628c9d26bbc7e5fbc8ee1be1f4e265d31a92"
+        },
+        "scoped": {
+          "source_sha256": "f3e54e58da5ed7c99ac4d72c4f16fe490454b0da3fe25a6b26fa78fb4f498528",
+          "compilation_cache_key": "8430e684ce9f3081a567f5aef25df05cca12424e3b9df8526e673679b27c7ca5"
+        }
+      },
+      "default_inference_changed": false,
+      "device_execution_verified": false
+    },
+    "stable-factory-decoder-summary": {
+      "passed": true,
+      "scope": "Two fresh processes running the real decoder, with 500 unrelated descriptors inserted in the second process",
+      "generated_sources_and_compilation_keys_stable": true,
+      "unique_kernels": 21,
+      "whole_video_speedup_verified": false,
+      "runs": [
+        {
+          "wall_seconds": 137.4055095689837,
+          "exit_code": 0,
+          "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+          "jitter": 0,
+          "factories": {
+            "h3c42a2f02": "songshan_h3.adaln_kernel.kernel",
+            "h38b01ea40": "songshan_h3.attention_kernel.kernel",
+            "h33257dadf": "songshan_h3.attention_variants.make_variant",
+            "h332ac696c": "songshan_h3.audio_kernels.simple_kernels",
+            "h332e1754a": "songshan_h3.audio_kernels.scalar_kernel",
+            "h3ca1545b5": "songshan_h3.audio_kernels.depthwise_kernel",
+            "h38e4b4d27": "songshan_h3.audio_kernels.weight_norm_kernel",
+            "h3ccdfb882": "songshan_h3.conv3d_kernel.kernel",
+            "h3cf962f48": "songshan_h3.decoder_fused_norm.kernel",
+            "h3fda95c18": "songshan_h3.decoder_fused_norm.layer_kernel",
+            "h39b979599": "songshan_h3.decoder_grouped_norm.kernel",
+            "h3c933e172": "songshan_h3.decoder_norm_rope.kernel",
+            "h3f7866a76": "songshan_h3.decoder_swiglu_linear.kernel",
+            "h312d8efdc": "songshan_h3.encoder_pointwise.kernels",
+            "h3d67936e4": "songshan_h3.gated_residual.kernel",
+            "h321fa55d3": "songshan_h3.linear_variants.kernel",
+            "h3714a06b6": "songshan_h3.pipeline_math.affine_kernel",
+            "h357d7c88f": "songshan_h3.pipeline_math.noise_kernel",
+            "h387e1f6d1": "songshan_h3.posterior_sampling.kernel",
+            "h3536b1739": "songshan_h3.rotary_cache.kernel",
+            "h3692213ad": "songshan_h3.scheduler_kernel.kernel",
+            "h389ed5b6a": "songshan_h3.tensor_copy.kernel",
+            "h3616faad5": "songshan_h3.vae_kernels.linear_kernel",
+            "h3c87eadb2": "songshan_h3.vae_kernels.norm_kernel",
+            "h354621679": "songshan_h3.video_decoder_kernels.rotary_kernel",
+            "h3ab65efb4": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+            "h32c3a3d8c": "songshan_h3.video_group_norm.kernels",
+            "h394c391c3": "songshan_h3.video_padding.kernel",
+            "h36b2b1bcb": "songshan_h3.video_vae_math.blend_kernel",
+            "h3372ac908": "songshan_h3.video_vae_math.posterior_kernel",
+            "h3e9e770ee": "songshan_h3.vision_processor_math.kernel"
+          },
+          "compilations": [
+            {
+              "factory": "songshan_h3.attention_kernel.kernel",
+              "source_sha256": "ffc28460dd26ccc62eb859f8e6b58e50cea134694b426d0400c1e45fa1c6deee",
+              "compilation_cache_key": "a53f6cc7b0bc86c1ae3c5328f142bddf3af61774e1ab26f0a7965636591c5fc3"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "ae2f9e812323911fb840f5b49e70b2802c834f817f5d9206b58cdb4214f5d80b",
+              "compilation_cache_key": "5bca1055b18073db541eb1885a519fb3ebf3947a0f5f2b1469adb52c45fab8d0"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "b168a59dd1032654d1b3b45d3f116c5e9f8fd1f57f5ae44d3f9ae01c0f33c8d4",
+              "compilation_cache_key": "c77055d92285eae52ce127fead8187e45f6f0544927804889cbaf99ca44ed416"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "cf3c1d47dca222eabe22d70a0da54665042ec3f9ebda28c092c485e6311103d7",
+              "compilation_cache_key": "9433400bf44b147c8cee3fcdb47a7d83225490ff3e964f35034bd1a3659ebc23"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "fc2492166883445caf441ea8e7fb3bee6504b8163a42db0859c7a03deae10959",
+              "compilation_cache_key": "b1b5ea80ce2cc42b74c15379ccfadd608340e6535420719efa91dac05618a536"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "744ca0302c644de20bac65ad1782ff92c0197b413c4d206b83f7538a01b3e24f",
+              "compilation_cache_key": "558949abc1f2e899a58b9d65433ff3f641b44c31e02f3a193176681f7149a120"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "3a8512614b9e5802a7675a0495e5231658492b24d77103e9da47ae3bd22ad7f9",
+              "compilation_cache_key": "676d23b14ea954710db2925149e0b671419762e8cbf4f4df97b127350ad53b6e"
+            },
+            {
+              "factory": "songshan_h3.decoder_fused_norm.kernel",
+              "source_sha256": "23526f920c6a0d48fea6e475d05545fa1dd642f2c62f7f08c388561682a592f0",
+              "compilation_cache_key": "d7599e95f2c3ea6d769571c851c6888b555442e11a4b3ccda838361aedde9fcc"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "2ed81ec8fe917df4f3a2132a29d600f8c84f739b98472bb831badb060e33f94c",
+              "compilation_cache_key": "bfe863e63af0bbfe12d3a1dd6f7ac2f27b0a61e159fffb4576673d0d4cdc301e"
+            },
+            {
+              "factory": "songshan_h3.decoder_norm_rope.kernel",
+              "source_sha256": "bfc42ec91a7ecf51894d8c57da6ee55054f52a34951f21068b6d7cca8d6048a6",
+              "compilation_cache_key": "ce9a04876ba74ca353d6e342a430a6849f5a275d08228c406b4cf360e2c53c80"
+            },
+            {
+              "factory": "songshan_h3.attention_variants.make_variant",
+              "source_sha256": "ed4892154d506dc667a8b1dc00ec1ea7a199b7cbe952a613e0ab2e7e6763c5c5",
+              "compilation_cache_key": "37fbaba898895b21fc8e0505d6fc41030ae972cd568b961f4d7a629aef2f8bc7"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "33bf5ebabe0a58ae3c935a81dd4edd4b16974094d395407dbc1c3e0783577279",
+              "compilation_cache_key": "ee8d554af411460f45f53d4fba6d03ffe8edd0c777eaa6592b64ca15aa6d13f2"
+            },
+            {
+              "factory": "songshan_h3.decoder_swiglu_linear.kernel",
+              "source_sha256": "69910e065ca85d681456b87165ea3d67528935df55368822ee5951a4f3a3d644",
+              "compilation_cache_key": "067b7bee97a0631b5d3088c15fa8e97dd329f5a2c42ed95227b26157dc7ceb3f"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "57a0925c759b33355a181b747b9c038b91816c3de50247cdcbf8ba3e0ee0b3e2",
+              "compilation_cache_key": "156d3e8849b84a8c398599df10789e626b2c1668aa9bfaa326bfc7fb69dfd3a7"
+            },
+            {
+              "factory": "songshan_h3.decoder_fused_norm.layer_kernel",
+              "source_sha256": "d04e7877c42479ac9bca9a369ab920c2d7c7a74c4e54eb3746c5670396e7a700",
+              "compilation_cache_key": "c376881f1aecc546c5e41bf7be6baa6201a46ab91269b714e51147ba47741737"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "2a9e34686f1c47302c1723c22552996e788e6f5efbc642e554847353a3f438a8",
+              "compilation_cache_key": "1d7f350a712f7ca5e661214daeb9034cfd77f589952481631b9dfb2b77a1f7df"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "d49dc824c9ad377cde5134b349c3a792c3f6ec28b876e31845ee1829f18174f9",
+              "compilation_cache_key": "229383508eed7ce7f20b57f7ef4646a009687bba42b1c2b1c5e72ed0235c1a22"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "63fa5e3320f724257703a839b84230c929faff6ad003fa2bd66ecee824cf96f0",
+              "compilation_cache_key": "0cd5dce9021779d08c503b32377e1f01703c58b12180610e33d2cc6a71518e84"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "e53f2fd46ebabaaf6bbdd596f1f19134a609f53e2241787b9e6d7a8815ec1c81",
+              "compilation_cache_key": "65d0e44522fb9c9d62e1e00823e045f5ea7cfe7fdeeaf94f80e8b88edd2950d7"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "3aaeb653612990157819a00c829838114f1083320a0aea97e37a29f227a7f777",
+              "compilation_cache_key": "f9926c8b0148b420fc285e4b4a75b466b5564f6ad3f837e53d24d544c93b2034"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "f5380136ea6efaed8dc850bdcfe5acc93633c662679a7946f0f7e30d2d0c138c",
+              "compilation_cache_key": "261b65202be69805b98df16eb2c630c25aeeeefe611049ed199ba8a6db8bc05e"
+            }
+          ],
+          "default_inference_changed": false
+        },
+        {
+          "wall_seconds": 85.40182153903879,
+          "exit_code": 0,
+          "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+          "jitter": 500,
+          "factories": {
+            "h3c42a2f02": "songshan_h3.adaln_kernel.kernel",
+            "h38b01ea40": "songshan_h3.attention_kernel.kernel",
+            "h33257dadf": "songshan_h3.attention_variants.make_variant",
+            "h332ac696c": "songshan_h3.audio_kernels.simple_kernels",
+            "h332e1754a": "songshan_h3.audio_kernels.scalar_kernel",
+            "h3ca1545b5": "songshan_h3.audio_kernels.depthwise_kernel",
+            "h38e4b4d27": "songshan_h3.audio_kernels.weight_norm_kernel",
+            "h3ccdfb882": "songshan_h3.conv3d_kernel.kernel",
+            "h3cf962f48": "songshan_h3.decoder_fused_norm.kernel",
+            "h3fda95c18": "songshan_h3.decoder_fused_norm.layer_kernel",
+            "h39b979599": "songshan_h3.decoder_grouped_norm.kernel",
+            "h3c933e172": "songshan_h3.decoder_norm_rope.kernel",
+            "h3f7866a76": "songshan_h3.decoder_swiglu_linear.kernel",
+            "h312d8efdc": "songshan_h3.encoder_pointwise.kernels",
+            "h3d67936e4": "songshan_h3.gated_residual.kernel",
+            "h321fa55d3": "songshan_h3.linear_variants.kernel",
+            "h3714a06b6": "songshan_h3.pipeline_math.affine_kernel",
+            "h357d7c88f": "songshan_h3.pipeline_math.noise_kernel",
+            "h387e1f6d1": "songshan_h3.posterior_sampling.kernel",
+            "h3536b1739": "songshan_h3.rotary_cache.kernel",
+            "h3692213ad": "songshan_h3.scheduler_kernel.kernel",
+            "h389ed5b6a": "songshan_h3.tensor_copy.kernel",
+            "h3616faad5": "songshan_h3.vae_kernels.linear_kernel",
+            "h3c87eadb2": "songshan_h3.vae_kernels.norm_kernel",
+            "h354621679": "songshan_h3.video_decoder_kernels.rotary_kernel",
+            "h3ab65efb4": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+            "h32c3a3d8c": "songshan_h3.video_group_norm.kernels",
+            "h394c391c3": "songshan_h3.video_padding.kernel",
+            "h36b2b1bcb": "songshan_h3.video_vae_math.blend_kernel",
+            "h3372ac908": "songshan_h3.video_vae_math.posterior_kernel",
+            "h3e9e770ee": "songshan_h3.vision_processor_math.kernel"
+          },
+          "compilations": [
+            {
+              "factory": "songshan_h3.attention_kernel.kernel",
+              "source_sha256": "ffc28460dd26ccc62eb859f8e6b58e50cea134694b426d0400c1e45fa1c6deee",
+              "compilation_cache_key": "a53f6cc7b0bc86c1ae3c5328f142bddf3af61774e1ab26f0a7965636591c5fc3"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "ae2f9e812323911fb840f5b49e70b2802c834f817f5d9206b58cdb4214f5d80b",
+              "compilation_cache_key": "5bca1055b18073db541eb1885a519fb3ebf3947a0f5f2b1469adb52c45fab8d0"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "b168a59dd1032654d1b3b45d3f116c5e9f8fd1f57f5ae44d3f9ae01c0f33c8d4",
+              "compilation_cache_key": "c77055d92285eae52ce127fead8187e45f6f0544927804889cbaf99ca44ed416"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "cf3c1d47dca222eabe22d70a0da54665042ec3f9ebda28c092c485e6311103d7",
+              "compilation_cache_key": "9433400bf44b147c8cee3fcdb47a7d83225490ff3e964f35034bd1a3659ebc23"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "fc2492166883445caf441ea8e7fb3bee6504b8163a42db0859c7a03deae10959",
+              "compilation_cache_key": "b1b5ea80ce2cc42b74c15379ccfadd608340e6535420719efa91dac05618a536"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.pointwise_kernels",
+              "source_sha256": "744ca0302c644de20bac65ad1782ff92c0197b413c4d206b83f7538a01b3e24f",
+              "compilation_cache_key": "558949abc1f2e899a58b9d65433ff3f641b44c31e02f3a193176681f7149a120"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "3a8512614b9e5802a7675a0495e5231658492b24d77103e9da47ae3bd22ad7f9",
+              "compilation_cache_key": "676d23b14ea954710db2925149e0b671419762e8cbf4f4df97b127350ad53b6e"
+            },
+            {
+              "factory": "songshan_h3.decoder_fused_norm.kernel",
+              "source_sha256": "23526f920c6a0d48fea6e475d05545fa1dd642f2c62f7f08c388561682a592f0",
+              "compilation_cache_key": "d7599e95f2c3ea6d769571c851c6888b555442e11a4b3ccda838361aedde9fcc"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "2ed81ec8fe917df4f3a2132a29d600f8c84f739b98472bb831badb060e33f94c",
+              "compilation_cache_key": "bfe863e63af0bbfe12d3a1dd6f7ac2f27b0a61e159fffb4576673d0d4cdc301e"
+            },
+            {
+              "factory": "songshan_h3.decoder_norm_rope.kernel",
+              "source_sha256": "bfc42ec91a7ecf51894d8c57da6ee55054f52a34951f21068b6d7cca8d6048a6",
+              "compilation_cache_key": "ce9a04876ba74ca353d6e342a430a6849f5a275d08228c406b4cf360e2c53c80"
+            },
+            {
+              "factory": "songshan_h3.attention_variants.make_variant",
+              "source_sha256": "ed4892154d506dc667a8b1dc00ec1ea7a199b7cbe952a613e0ab2e7e6763c5c5",
+              "compilation_cache_key": "37fbaba898895b21fc8e0505d6fc41030ae972cd568b961f4d7a629aef2f8bc7"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "33bf5ebabe0a58ae3c935a81dd4edd4b16974094d395407dbc1c3e0783577279",
+              "compilation_cache_key": "ee8d554af411460f45f53d4fba6d03ffe8edd0c777eaa6592b64ca15aa6d13f2"
+            },
+            {
+              "factory": "songshan_h3.decoder_swiglu_linear.kernel",
+              "source_sha256": "69910e065ca85d681456b87165ea3d67528935df55368822ee5951a4f3a3d644",
+              "compilation_cache_key": "067b7bee97a0631b5d3088c15fa8e97dd329f5a2c42ed95227b26157dc7ceb3f"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "57a0925c759b33355a181b747b9c038b91816c3de50247cdcbf8ba3e0ee0b3e2",
+              "compilation_cache_key": "156d3e8849b84a8c398599df10789e626b2c1668aa9bfaa326bfc7fb69dfd3a7"
+            },
+            {
+              "factory": "songshan_h3.decoder_fused_norm.layer_kernel",
+              "source_sha256": "d04e7877c42479ac9bca9a369ab920c2d7c7a74c4e54eb3746c5670396e7a700",
+              "compilation_cache_key": "c376881f1aecc546c5e41bf7be6baa6201a46ab91269b714e51147ba47741737"
+            },
+            {
+              "factory": "songshan_h3.vae_kernels.linear_kernel",
+              "source_sha256": "2a9e34686f1c47302c1723c22552996e788e6f5efbc642e554847353a3f438a8",
+              "compilation_cache_key": "1d7f350a712f7ca5e661214daeb9034cfd77f589952481631b9dfb2b77a1f7df"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "d49dc824c9ad377cde5134b349c3a792c3f6ec28b876e31845ee1829f18174f9",
+              "compilation_cache_key": "229383508eed7ce7f20b57f7ef4646a009687bba42b1c2b1c5e72ed0235c1a22"
+            },
+            {
+              "factory": "songshan_h3.video_decoder_kernels.rotary_kernel",
+              "source_sha256": "63fa5e3320f724257703a839b84230c929faff6ad003fa2bd66ecee824cf96f0",
+              "compilation_cache_key": "0cd5dce9021779d08c503b32377e1f01703c58b12180610e33d2cc6a71518e84"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "e53f2fd46ebabaaf6bbdd596f1f19134a609f53e2241787b9e6d7a8815ec1c81",
+              "compilation_cache_key": "65d0e44522fb9c9d62e1e00823e045f5ea7cfe7fdeeaf94f80e8b88edd2950d7"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "3aaeb653612990157819a00c829838114f1083320a0aea97e37a29f227a7f777",
+              "compilation_cache_key": "f9926c8b0148b420fc285e4b4a75b466b5564f6ad3f837e53d24d544c93b2034"
+            },
+            {
+              "factory": "songshan_h3.linear_variants.kernel",
+              "source_sha256": "f5380136ea6efaed8dc850bdcfe5acc93633c662679a7946f0f7e30d2d0c138c",
+              "compilation_cache_key": "261b65202be69805b98df16eb2c630c25aeeeefe611049ed199ba8a6db8bc05e"
+            }
+          ],
+          "default_inference_changed": false
+        }
+      ],
+      "checks": [
+        {
+          "passed": true,
+          "checks": [
+            {
+              "shape": [
+                2,
+                24,
+                1,
+                3,
+                5
+              ],
+              "output_shape": [
+                2,
+                3,
+                4,
+                48,
+                80
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.0020386632531881332,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 26.444182561011985,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              }
+            },
+            {
+              "shape": [
+                1,
+                24,
+                3,
+                4,
+                6
+              ],
+              "output_shape": [
+                1,
+                3,
+                12,
+                64,
+                96
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.002152586355805397,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 10.008491989923641,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              }
+            },
+            {
+              "shape": [
+                1,
+                24,
+                7,
+                16,
+                16
+              ],
+              "output_shape": [
+                1,
+                3,
+                28,
+                256,
+                256
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.0018512712558731437,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 6.635716570075601,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              },
+              "component_timings_overlapping_reference": {
+                "restored": {
+                  "median_seconds": 0.1604151939973235,
+                  "samples_seconds": [
+                    0.16116406908258796,
+                    0.1604151939973235,
+                    0.1598958510439843
+                  ]
+                },
+                "candidate": {
+                  "median_seconds": 0.16205090400762856,
+                  "samples_seconds": [
+                    0.16202995390631258,
+                    0.16205090400762856,
+                    0.16229324601590633
+                  ]
+                }
+              }
+            }
+          ],
+          "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+          "full_video_validated": false,
+          "performance_claim": false,
+          "source_sha256": {
+            "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+            "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+            "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+            "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+            "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+            "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+            "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+            "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+            "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+            "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3"
+          },
+          "optimized": true,
+          "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+          "grouped_heads": false,
+          "load_seconds": 39.97043791785836,
+          "parameter_dtypes": {
+            "proj_in.weight": "torch.bfloat16",
+            "transformer_blocks.0.scale1": "torch.float32",
+            "transformer_blocks.0.norm1.weight": "torch.float32",
+            "norm_out.weight": "torch.float32",
+            "proj_out.weight": "torch.bfloat16"
+          }
+        },
+        {
+          "passed": true,
+          "checks": [
+            {
+              "shape": [
+                2,
+                24,
+                1,
+                3,
+                5
+              ],
+              "output_shape": [
+                2,
+                3,
+                4,
+                48,
+                80
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.0020386632531881332,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 8.766954678110778,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              }
+            },
+            {
+              "shape": [
+                1,
+                24,
+                3,
+                4,
+                6
+              ],
+              "output_shape": [
+                1,
+                3,
+                12,
+                64,
+                96
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.002152586355805397,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 0.6134885749779642,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              }
+            },
+            {
+              "shape": [
+                1,
+                24,
+                7,
+                16,
+                16
+              ],
+              "output_shape": [
+                1,
+                3,
+                28,
+                256,
+                256
+              ],
+              "dtype": "torch.bfloat16",
+              "relative_l2_error": 0.0018512712558731437,
+              "max_abs_error": 0.03125,
+              "candidate_including_jit_seconds": 1.3702785121276975,
+              "candidate_operator_calls": {
+                "aten.permute.default": 146,
+                "aten.reshape.default": 221,
+                "aten.empty.memory_format": 220,
+                "aten.view.default": 220,
+                "aten.as_strided.default": 53,
+                "aten.expand.default": 1,
+                "aten.slice.Tensor": 2,
+                "aten.empty_like.default": 181,
+                "aten.cat.default": 1,
+                "aten.chunk.default": 108,
+                "aten.unflatten.int": 108,
+                "aten.flatten.using_ints": 36,
+                "aten.dropout.default": 36,
+                "aten.contiguous.default": 1
+              },
+              "adapter_calls": {
+                "linear": 74,
+                "rotary_cache": 1,
+                "fused_rms_norm": 72,
+                "packed_qkv": 36,
+                "fused_norm_rotary": 72,
+                "attention": 36,
+                "scaled_residual": 72,
+                "fused_linear_swiglu": 36,
+                "fused_layer_norm": 1
+              },
+              "component_timings_overlapping_reference": {
+                "restored": {
+                  "median_seconds": 0.15936924703419209,
+                  "samples_seconds": [
+                    0.15859012305736542,
+                    0.1596614890731871,
+                    0.15936924703419209
+                  ]
+                },
+                "candidate": {
+                  "median_seconds": 0.16158606112003326,
+                  "samples_seconds": [
+                    0.16158606112003326,
+                    0.16168808192014694,
+                    0.16149695008061826
+                  ]
+                }
+              }
+            }
+          ],
+          "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+          "full_video_validated": false,
+          "performance_claim": false,
+          "source_sha256": {
+            "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+            "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+            "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+            "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+            "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+            "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+            "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+            "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+            "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+            "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3"
+          },
+          "optimized": true,
+          "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+          "grouped_heads": false,
+          "load_seconds": 40.163223560899496,
+          "parameter_dtypes": {
+            "proj_in.weight": "torch.bfloat16",
+            "transformer_blocks.0.scale1": "torch.float32",
+            "transformer_blocks.0.norm1.weight": "torch.float32",
+            "norm_out.weight": "torch.float32",
+            "proj_out.weight": "torch.bfloat16"
+          }
+        }
+      ]
+    },
+    "runtime-metadata-parameter-cpu": {
+      "passed": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+      "prepared_plans": 82,
+      "validation_calls": 102,
+      "invalid_calls_rejected": 3,
+      "tensor_lifetime_verified": true,
+      "checks": [
+        "new tensor objects",
+        "scalar changes",
+        "shape changes",
+        "keyword layout",
+        "identity aliases",
+        "strided views",
+        "signed zero",
+        "scalar tensors",
+        "validation guards",
+        "bounded eviction"
+      ]
+    },
+    "video-decoder-parameter-cache-check": {
+      "passed": true,
+      "checks": [
+        {
+          "shape": [
+            2,
+            24,
+            1,
+            3,
+            5
+          ],
+          "output_shape": [
+            2,
+            3,
+            4,
+            48,
+            80
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0020386632531881332,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 10.084257564041764,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 53,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            3,
+            4,
+            6
+          ],
+          "output_shape": [
+            1,
+            3,
+            12,
+            64,
+            96
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.002152586355805397,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 0.7072913078591228,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 53,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          }
+        },
+        {
+          "shape": [
+            1,
+            24,
+            7,
+            16,
+            16
+          ],
+          "output_shape": [
+            1,
+            3,
+            28,
+            256,
+            256
+          ],
+          "dtype": "torch.bfloat16",
+          "relative_l2_error": 0.0018512712558731437,
+          "max_abs_error": 0.03125,
+          "candidate_including_jit_seconds": 1.298892947146669,
+          "candidate_operator_calls": {
+            "aten.permute.default": 146,
+            "aten.reshape.default": 221,
+            "aten.empty.memory_format": 220,
+            "aten.view.default": 220,
+            "aten.as_strided.default": 53,
+            "aten.expand.default": 1,
+            "aten.slice.Tensor": 2,
+            "aten.empty_like.default": 181,
+            "aten.cat.default": 1,
+            "aten.chunk.default": 108,
+            "aten.unflatten.int": 108,
+            "aten.flatten.using_ints": 36,
+            "aten.dropout.default": 36,
+            "aten.contiguous.default": 1
+          },
+          "adapter_calls": {
+            "linear": 74,
+            "rotary_cache": 1,
+            "fused_rms_norm": 72,
+            "packed_qkv": 36,
+            "fused_norm_rotary": 72,
+            "attention": 36,
+            "scaled_residual": 72,
+            "fused_linear_swiglu": 36,
+            "fused_layer_norm": 1
+          },
+          "component_timings_overlapping_reference": {
+            "restored": {
+              "median_seconds": 0.1604290078394115,
+              "samples_seconds": [
+                0.160942321177572,
+                0.1604290078394115,
+                0.1600185250863433
+              ]
+            },
+            "candidate": {
+              "median_seconds": 0.16230308008380234,
+              "samples_seconds": [
+                0.16230308008380234,
+                0.1623707900289446,
+                0.16221526800654829
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Real mixed precision 36-layer video decoder; small component inputs",
+      "full_video_validated": false,
+      "performance_claim": false,
+      "source_sha256": {
+        "songshan_h3/video_decoder_math.py": "8c09ac84736be697e1615cf395ae33f8e4e65ed6875272b40dae0c2c7c93b17b",
+        "songshan_h3/video_decoder_kernels.py": "cb73568a2ddd28e07a3c1d124f88e4923228f8ec0e9dd4f4657d4fb7ba5e6af0",
+        "songshan_h3/vae_kernels.py": "e636d1ef6964aeecd59eaf63ae7a9d007b0edbb9dda7027b31c2d77de5e48be5",
+        "songshan_h3/linear_variants.py": "a03f061421f220f51a8138e24f31f729c287b7c41148c72617efd9328d3d3dd1",
+        "songshan_h3/decoder_fused_norm.py": "5d459270c8bec25c6cb7c74a70c056c96d2bbb99e71cd38ec00af60841f1d004",
+        "songshan_h3/attention_variants.py": "48f01048be413372a6d821d5842646a16d19b152e5920ec76eb43a85acacb7ef",
+        "songshan_h3/decoder_norm_rope.py": "5e881a0de036e66be36c8eea4993c215cf09f8dea7191ab5385fef6386c18f6e",
+        "songshan_h3/decoder_qkv.py": "05d739b3b5ea87e904dc3f14c1b6ebd9781e828564ce581f3afd39fd356b6ded",
+        "songshan_h3/decoder_swiglu_linear.py": "c264371bd7356287cf066dfe5b97fe7459d6b833cb82270a4ce26c4816e91d2f",
+        "songshan_h3/decoder_grouped_norm.py": "5610bf08b97271b77ff8c5e8d9095ee59179417c7b909a3b056a9bb1206a4ae3"
+      },
+      "optimized": true,
+      "ninetoothed_source": "/public/home/zhanghengyu2/songshan/sources/ninetoothed-plan-cache-v2/src/ninetoothed/__init__.py",
+      "grouped_heads": false,
+      "load_seconds": 40.77331307902932,
+      "parameter_dtypes": {
+        "proj_in.weight": "torch.bfloat16",
+        "transformer_blocks.0.scale1": "torch.float32",
+        "transformer_blocks.0.norm1.weight": "torch.float32",
+        "norm_out.weight": "torch.float32",
+        "proj_out.weight": "torch.bfloat16"
+      }
+    },
+    "ninetoothed-v2-reproduction-check": {
+      "passed": true,
+      "checks": {
+        "src/ninetoothed/compiler/runtime.py": true,
+        "src/ninetoothed/backends/materializers/triton.py": true,
+        "src/ninetoothed/naming.py": true,
+        "src/ninetoothed/tensor.py": true
+      }
+    }
+  },
+  "upstream_runtime_regression": {
+    "passed": 24,
+    "failed": 0,
+    "source": "logs/runtime-parameter-cache-check.log",
+    "files": [
+      "tests/test_compiler_cache_runtime.py"
+    ]
+  }
+}

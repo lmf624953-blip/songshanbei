@@ -1,0 +1,16 @@
+--- a/src/ninetoothed/compiler/runtime.py
++++ b/src/ninetoothed/compiler/runtime.py
+@@ -377,11 +377,11 @@
+     tensor_positions = {}
+     values = []
+     for name, value in public.items():
+-        if type(value) is torch.Tensor:
++        if type(value) in (torch.Tensor, torch.nn.Parameter):
+             if value.ndim == 0 or name in scalar_sources:
+                 return None
+             alias = tensor_positions.setdefault(id(value), len(tensor_positions))
+-            values.append((name, "tensor", tuple(value.shape), tuple(value.stride()),
++            values.append((name, "tensor", type(value), tuple(value.shape), tuple(value.stride()),
+                            value.dtype, value.device, alias))
+         elif _is_cacheable_runtime_literal(value):
+             values.append((name, type(value), _runtime_literal_key(value)))

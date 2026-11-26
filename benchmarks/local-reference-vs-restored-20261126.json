@@ -1,0 +1,40 @@
+{
+  "left": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_112744_3816789_legacy/video.mp4",
+  "right": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_102426_3867553_infinilm/video.mp4",
+  "comparison_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/InfiniLM/examples/minimax_h3_compare.py",
+  "source_sha256": "e143c28e4b3acb885662e0aa238aa00ca17cbcc82077f465f2ce57d0f1225590",
+  "local_comparison": true,
+  "organizer_acceptance_passed": false,
+  "video": {
+    "exact": false,
+    "left_metadata": {
+      "width": 1344,
+      "height": 768,
+      "declared_frames": 124,
+      "average_fps": 24.0,
+      "duration_seconds": 5.166666666666667
+    },
+    "right_metadata": {
+      "width": 1344,
+      "height": 768,
+      "declared_frames": 124,
+      "average_fps": 24.0,
+      "duration_seconds": 5.166666666666667
+    },
+    "metadata_size_match": true,
+    "decoded_length_match": true,
+    "left_frames": 124,
+    "right_frames": 124,
+    "shape_mismatches": 0,
+    "different_elements": 283192066,
+    "compared_elements": 383975424,
+    "max_absolute_difference": 232,
+    "mean_absolute_difference": 2.922401400877156,
+    "ssim_match_percent": 95.869862270781,
+    "ssim_min_percent": 92.16248911851672,
+    "ssim_max_percent": 99.35743848730021,
+    "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+  },
+  "reference_kind": "Local PyTorch MATH query-chunk reference; not organizer output",
+  "same_input_and_generation_configuration_verified": true
+}
