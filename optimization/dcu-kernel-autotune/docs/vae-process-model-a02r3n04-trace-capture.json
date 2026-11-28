@@ -1,0 +1,209 @@
+{
+  "scope": "独立VAE诊断，不是正式计时；固定诊断latent，正式Popen/GC路径和FP32 attention",
+  "complete": true,
+  "side": "all",
+  "samples": [
+    {
+      "side": "reference",
+      "begin_ns": 1795869512912985241,
+      "end_ns": 1795869528467993067,
+      "exact": true,
+      "finite": true,
+      "shape": [
+        1,
+        3,
+        124,
+        928,
+        768
+      ],
+      "diagnostic_wall_seconds": 15.555007826,
+      "pool_requests": 1,
+      "worker_samples": [],
+      "process_ids": [
+        1893076,
+        1893077,
+        1893078,
+        1893079,
+        1893080,
+        1893081,
+        1893082
+      ]
+    },
+    {
+      "side": "thread7",
+      "begin_ns": 1795869530480000267,
+      "end_ns": 1795869545461087647,
+      "exact": true,
+      "finite": true,
+      "shape": [
+        1,
+        3,
+        124,
+        928,
+        768
+      ],
+      "diagnostic_wall_seconds": 14.98108738,
+      "pool_requests": 1,
+      "worker_samples": [],
+      "process_ids": [
+        1893076,
+        1893077,
+        1893078,
+        1893079,
+        1893080,
+        1893081,
+        1893082
+      ]
+    },
+    {
+      "side": "process",
+      "begin_ns": 1795869547473789649,
+      "end_ns": 1795869551290483188,
+      "exact": true,
+      "finite": true,
+      "shape": [
+        1,
+        3,
+        124,
+        928,
+        768
+      ],
+      "diagnostic_wall_seconds": 3.816693539,
+      "pool_requests": 2,
+      "worker_samples": [
+        {
+          "rank": 0,
+          "clips": [
+            0
+          ],
+          "seconds": 3.4873324670479633,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 1,
+          "clips": [
+            1
+          ],
+          "seconds": 3.4468207690515555,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 2,
+          "clips": [
+            2
+          ],
+          "seconds": 3.337046211992856,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 3,
+          "clips": [
+            3
+          ],
+          "seconds": 3.3713580509647727,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 4,
+          "clips": [
+            4
+          ],
+          "seconds": 3.392155929992441,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 5,
+          "clips": [
+            5
+          ],
+          "seconds": 3.447407400002703,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        },
+        {
+          "rank": 6,
+          "clips": [
+            6
+          ],
+          "seconds": 3.3956395169952884,
+          "torch_peak_allocated_bytes": 7025886208,
+          "memory": {
+            "allocated_bytes": 5611481088,
+            "reserved_bytes": 7673479168,
+            "before_collection_bytes": 6406416384
+          }
+        }
+      ],
+      "process_ids": [
+        1893076,
+        1893077,
+        1893078,
+        1893079,
+        1893080,
+        1893081,
+        1893082
+      ]
+    }
+  ],
+  "latent_shape": [
+    1,
+    24,
+    37,
+    58,
+    48
+  ],
+  "source_sha256": {
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/bench.py": "baaf3ea48fd8f53e1e2a5e7ffbf8c6f6098b7fb19cc9ba55b9b6e3a37057e9b6",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/process_runtime.py": "ac744d4afe225cacf2c74026c4f156396b42d4afc1c75341a62e1c4e0374c666",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/worker-entry.py": "6131ca8a18e84708f7d69e726031a75331f6ac2824fe7bc4f797ef3818a68ca2",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/video_decode_parallel.py": "4cb62af9135b72ba69634b06e6f24fbff22b7e64148419430c27fab519db49c7",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/adaln/accurate_attention.py": "bb021259c21db89e7d7f7e0a759041f651267525267599f41806924721f1a309",
+    "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/profile-driver.py": "8eb1a65e7251db342e5db3b2c227c4694e155956f2a0ce969adcd2efb3bea7ce"
+  },
+  "runtime": {
+    "hostname": "a02r3n04",
+    "python": "3.11.16 (main, Aug 27 2026, 14:44:21) [GCC 14.3.0]",
+    "torch_version": "2.9.0",
+    "hip_version": "6.3.26093",
+    "gpu_name": "BW"
+  },
+  "worker_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "source_unchanged": true
+}

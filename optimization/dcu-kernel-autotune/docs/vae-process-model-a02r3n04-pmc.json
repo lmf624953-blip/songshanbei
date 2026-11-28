@@ -1,0 +1,338 @@
+{
+  "scope": "独立VAE原生hipprof --pmc，三路各5040次；PMC耗时不作为正式性能收益",
+  "complete": true,
+  "total_records": 15120,
+  "parent_pid": 1954712,
+  "worker_pids": [
+    1961149,
+    1961150,
+    1961151,
+    1961152,
+    1961153,
+    1961154,
+    1961155
+  ],
+  "phase_mapping": "父进程按dispatch index排序：前5040条reference、后5040条thread7；七子进程为process。逐卡次数及rank/PID交叉核对。",
+  "default_native_field_names": true,
+  "compiler_cache_optimization": false,
+  "source_sha256": {
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/bench.py": "baaf3ea48fd8f53e1e2a5e7ffbf8c6f6098b7fb19cc9ba55b9b6e3a37057e9b6",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/process_runtime.py": "ac744d4afe225cacf2c74026c4f156396b42d4afc1c75341a62e1c4e0374c666",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/worker-entry.py": "6131ca8a18e84708f7d69e726031a75331f6ac2824fe7bc4f797ef3818a68ca2",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/video_decode_parallel.py": "4cb62af9135b72ba69634b06e6f24fbff22b7e64148419430c27fab519db49c7",
+    "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/adaln/accurate_attention.py": "bb021259c21db89e7d7f7e0a759041f651267525267599f41806924721f1a309",
+    "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/profile-driver.py": "8eb1a65e7251db342e5db3b2c227c4694e155956f2a0ce969adcd2efb3bea7ce"
+  },
+  "summarizer_sha256": "74c0eda1ddd672ec17575209f7daf25144f80c2523b1b37f04caac514f13b587",
+  "raw_files": {
+    "pmc.txt": {
+      "path": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/pmc-all/pmc.txt",
+      "bytes": 18023400,
+      "sha256": "7dfdf1db3db4323b5176ebd1d0cd1e9240fb935aaa40cf5dc288bfda9ffc30b8"
+    },
+    "capture.json": {
+      "path": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/pmc-all/capture.json",
+      "bytes": 5697,
+      "sha256": "2a2c2d62099abb705e96cabdac10053aac178a360aeee924bda69235286f85fe"
+    },
+    "run.log": {
+      "path": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/pmc-all/run.log",
+      "bytes": 1767,
+      "sha256": "ac021c897ffc4fc3d000ee7ec2be8b6668b08ad4ad97d1a1d2c102f71512c800"
+    },
+    "command.txt": {
+      "path": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/pmc-all/command.txt",
+      "bytes": 608,
+      "sha256": "4f8a5fbd92c5db31a408905f389ab44b37809834b27758472ce92da2ed5e0d85"
+    }
+  },
+  "phases": {
+    "reference": {
+      "records": 5040,
+      "resource_groups": [
+        {
+          "resources": {
+            "grid size": 237568,
+            "work group size": 256,
+            "shared memory size": 16384,
+            "scratch size": 0,
+            "vgpr count": 184,
+            "sgpr count": 112
+          },
+          "records": 5040,
+          "metrics": {
+            "kernel time": {
+              "mean": 0.0012276880952380952,
+              "median": 0.001228,
+              "min": 0.001222,
+              "max": 0.001237,
+              "unit": "s"
+            },
+            "processed ALU instructions": {
+              "mean": 48.94755340697814,
+              "median": 48.9533925893,
+              "min": 48.5926501743,
+              "max": 49.1628054202,
+              "unit": "%"
+            },
+            "performance": {
+              "mean": 6349.750654048611,
+              "median": 6350.575182,
+              "min": 6302.115145,
+              "max": 6379.67956,
+              "unit": "Gflops"
+            },
+            "shared memory operation": {
+              "mean": 13778944.0,
+              "median": 13778944.0,
+              "min": 13778944.0,
+              "max": 13778944.0,
+              "unit": "count"
+            },
+            "shared memory bank conflict": {
+              "mean": 50.94548472844002,
+              "median": 50.951562253350005,
+              "min": 50.5760951275,
+              "max": 51.1695228547,
+              "unit": "%"
+            },
+            "L1 cache unit is active": {
+              "mean": 21.530033996838334,
+              "median": 21.54233539915,
+              "min": 20.6280484566,
+              "max": 22.239558239,
+              "unit": "%"
+            },
+            "L1 cache unit is stalled": {
+              "mean": 0.27206939813771824,
+              "median": 0.26994310755,
+              "min": 0.2173927035,
+              "max": 0.4109570532,
+              "unit": "%"
+            },
+            "L2 cache write unit is stalled": {
+              "mean": 0.03179484570347222,
+              "median": 0.02245568455,
+              "min": 0.0,
+              "max": 0.1047827454,
+              "unit": "%"
+            },
+            "L2 cache hit rate": {
+              "mean": 94.46724679007937,
+              "median": 94.46859599999999,
+              "min": 93.732982,
+              "max": 94.476674,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    "thread7": {
+      "records": 5040,
+      "resource_groups": [
+        {
+          "resources": {
+            "grid size": 237568,
+            "work group size": 256,
+            "shared memory size": 16384,
+            "scratch size": 0,
+            "vgpr count": 184,
+            "sgpr count": 112
+          },
+          "records": 5040,
+          "metrics": {
+            "kernel time": {
+              "mean": 0.0012281152777777779,
+              "median": 0.001228,
+              "min": 0.001221,
+              "max": 0.001237,
+              "unit": "s"
+            },
+            "processed ALU instructions": {
+              "mean": 48.90905127585754,
+              "median": 48.914639130750004,
+              "min": 48.4993296487,
+              "max": 49.1631772042,
+              "unit": "%"
+            },
+            "performance": {
+              "mean": 6347.547021753571,
+              "median": 6348.092873,
+              "min": 6302.11005,
+              "max": 6383.033223,
+              "unit": "Gflops"
+            },
+            "shared memory operation": {
+              "mean": 13778944.0,
+              "median": 13778944.0,
+              "min": 13778944.0,
+              "max": 13778944.0,
+              "unit": "count"
+            },
+            "shared memory bank conflict": {
+              "mean": 50.905411025129325,
+              "median": 50.91122696395,
+              "min": 50.4789654636,
+              "max": 51.1699098141,
+              "unit": "%"
+            },
+            "L1 cache unit is active": {
+              "mean": 21.52682931275375,
+              "median": 21.5241984065,
+              "min": 20.8188683997,
+              "max": 22.2033673358,
+              "unit": "%"
+            },
+            "L1 cache unit is stalled": {
+              "mean": 0.2714151280075,
+              "median": 0.2686000921,
+              "min": 0.2175290984,
+              "max": 0.3759720259,
+              "unit": "%"
+            },
+            "L2 cache write unit is stalled": {
+              "mean": 0.023230248798650793,
+              "median": 0.0222003026,
+              "min": 0.0181799699,
+              "max": 0.1016780375,
+              "unit": "%"
+            },
+            "L2 cache hit rate": {
+              "mean": 94.46861597361111,
+              "median": 94.46872049999999,
+              "min": 94.457248,
+              "max": 94.47605,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    "process": {
+      "records": 5040,
+      "resource_groups": [
+        {
+          "resources": {
+            "grid size": 237568,
+            "work group size": 256,
+            "shared memory size": 16384,
+            "scratch size": 0,
+            "vgpr count": 184,
+            "sgpr count": 112
+          },
+          "records": 5040,
+          "metrics": {
+            "kernel time": {
+              "mean": 0.001226544642857143,
+              "median": 0.001226,
+              "min": 0.001221,
+              "max": 0.001236,
+              "unit": "s"
+            },
+            "processed ALU instructions": {
+              "mean": 48.934445253259504,
+              "median": 48.94654773385,
+              "min": 48.4587628893,
+              "max": 49.171517266,
+              "unit": "%"
+            },
+            "performance": {
+              "mean": 6355.639168243254,
+              "median": 6356.374795,
+              "min": 6305.377534,
+              "max": 6384.695689,
+              "unit": "Gflops"
+            },
+            "shared memory operation": {
+              "mean": 13778944.0,
+              "median": 13778944.0,
+              "min": 13778944.0,
+              "max": 13778944.0,
+              "unit": "count"
+            },
+            "shared memory bank conflict": {
+              "mean": 50.93184152875663,
+              "median": 50.94443800595,
+              "min": 50.4367428585,
+              "max": 51.1785902989,
+              "unit": "%"
+            },
+            "L1 cache unit is active": {
+              "mean": 21.355150848707538,
+              "median": 21.3464930713,
+              "min": 20.5593519683,
+              "max": 22.3949352827,
+              "unit": "%"
+            },
+            "L1 cache unit is stalled": {
+              "mean": 0.2661996111238095,
+              "median": 0.26244786555,
+              "min": 0.2127680472,
+              "max": 0.5594573361,
+              "unit": "%"
+            },
+            "L2 cache write unit is stalled": {
+              "mean": 0.07890327570875,
+              "median": 0.08437568195,
+              "min": 0.0187624019,
+              "max": 0.110733788,
+              "unit": "%"
+            },
+            "L2 cache hit rate": {
+              "mean": 94.35053407281747,
+              "median": 94.46718,
+              "min": 92.970206,
+              "max": 94.476508,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "L1 cache unit is active不是L1命中率，默认TXT未提供L1 hit rate",
+    "shared memory bank conflict是原工具百分比，不等于可消除的端到端耗时比例",
+    "独立VAE诊断不代表Transformer长注意力的资源和指标"
+  ],
+  "native_examples": [
+    {
+      "record": 0,
+      "phase": "reference",
+      "resources": {
+        "grid size": 237568,
+        "work group size": 256,
+        "shared memory size": 16384,
+        "scratch size": 0,
+        "vgpr count": 184,
+        "sgpr count": 112
+      }
+    },
+    {
+      "record": 1,
+      "phase": "thread7",
+      "resources": {
+        "grid size": 237568,
+        "work group size": 256,
+        "shared memory size": 16384,
+        "scratch size": 0,
+        "vgpr count": 184,
+        "sgpr count": 112
+      }
+    },
+    {
+      "record": 2,
+      "phase": "process",
+      "resources": {
+        "grid size": 237568,
+        "work group size": 256,
+        "shared memory size": 16384,
+        "scratch size": 0,
+        "vgpr count": 184,
+        "sgpr count": 112
+      }
+    }
+  ],
+  "native_examples_sha256": "07e295c45e5e48454b9fef643869de6b393f964bc34e6f29ffd6719778c3b108"
+}

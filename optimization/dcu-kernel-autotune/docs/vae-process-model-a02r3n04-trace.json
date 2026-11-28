@@ -1,0 +1,356 @@
+{
+  "scope": "独立VAE诊断的原生GPU事件；不是正式无profiler计时，未导出HIP API调用",
+  "complete": true,
+  "database_integrity": "ok",
+  "native_export_error_bypassed": true,
+  "kernel_events": 671811,
+  "attention_events": 15120,
+  "outside_roi_kernel_events": 0,
+  "database_sha256": "68b4d09271a7f73076562566e6c6cf5afe0e538eb964aaf86984cec799839a31",
+  "capture_sha256": "cd340ebe8c71a2d9c59ef22b1c7533a7a15f3c0d795b6e5fdea2a9afdc8b7763",
+  "analyzer_sha256": "42e8de31355e10f6ab61b23bc065eb8c84bd02e58e90c4e9137579dac43dad00",
+  "coverage_note": "busy仅为kernel区间并集，不是CU占用率或硬件整体利用率；未把copy区间算入busy，首尾无kernel时间单列",
+  "family_note": "kernel名称启发式分类；卷积可能由GEMM或其他kernel实现，不用于推断算子语义占比",
+  "timestamp_note": "数据库BeginNs/EndNs已为epoch ns；先减共同origin再转微秒，未重复叠加CONFIG偏移",
+  "origin_epoch_ns": 1795869512912985241,
+  "phases": {
+    "reference": {
+      "roi_seconds": 15.555007826,
+      "counts": {
+        "kernels": 223864,
+        "attention": 5040,
+        "copies": 27
+      },
+      "kernel_events_by_pid": {
+        "1887531": 223864
+      },
+      "gpu_kernel_coverage": {
+        "0": {
+          "union_busy_seconds": 12.394304577,
+          "roi_seconds": 15.555007826,
+          "busy_percent": 79.6804779248203,
+          "idle_seconds": 3.160703249,
+          "largest_gap_seconds": 0.024772798,
+          "leading_no_kernel_seconds": 0.006589485,
+          "trailing_no_kernel_seconds": 0.000170234,
+          "largest_internal_gap_seconds": 0.024772798,
+          "internal_gaps_over_1ms": 1693,
+          "gaps_over_1ms": 1694,
+          "gaps_over_10ms": 1
+        },
+        "1": {
+          "union_busy_seconds": 9.312268833,
+          "roi_seconds": 15.555007826,
+          "busy_percent": 59.86669333225702,
+          "idle_seconds": 6.242738993,
+          "largest_gap_seconds": 3.160021848,
+          "leading_no_kernel_seconds": 0.006688861,
+          "trailing_no_kernel_seconds": 3.160021848,
+          "largest_internal_gap_seconds": 0.026314711,
+          "internal_gaps_over_1ms": 1545,
+          "gaps_over_1ms": 1547,
+          "gaps_over_10ms": 2
+        }
+      },
+      "families": {
+        "other": {
+          "calls": 40991,
+          "summed_gpu_seconds": 3.940428092
+        },
+        "communication": {
+          "calls": 220,
+          "summed_gpu_seconds": 0.087067819
+        },
+        "elementwise": {
+          "calls": 146953,
+          "summed_gpu_seconds": 5.381208419
+        },
+        "convolution": {
+          "calls": 140,
+          "summed_gpu_seconds": 0.001295039
+        },
+        "GEMM": {
+          "calls": 30520,
+          "summed_gpu_seconds": 6.11056493
+        },
+        "attention": {
+          "calls": 5040,
+          "summed_gpu_seconds": 6.18603996
+        }
+      }
+    },
+    "thread7": {
+      "roi_seconds": 14.98108738,
+      "counts": {
+        "kernels": 224417,
+        "attention": 5040,
+        "copies": 15
+      },
+      "kernel_events_by_pid": {
+        "1887531": 224417
+      },
+      "gpu_kernel_coverage": {
+        "0": {
+          "union_busy_seconds": 3.174312221,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.18879718462733,
+          "idle_seconds": 11.806775159,
+          "largest_gap_seconds": 0.764502946,
+          "leading_no_kernel_seconds": 0.005829621,
+          "trailing_no_kernel_seconds": 0.000210359,
+          "largest_internal_gap_seconds": 0.764502946,
+          "internal_gaps_over_1ms": 3704,
+          "gaps_over_1ms": 3705,
+          "gaps_over_10ms": 17
+        },
+        "1": {
+          "union_busy_seconds": 3.168556244,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.150375561056237,
+          "idle_seconds": 11.812531136,
+          "largest_gap_seconds": 0.767038797,
+          "leading_no_kernel_seconds": 0.006209921,
+          "trailing_no_kernel_seconds": 0.107725479,
+          "largest_internal_gap_seconds": 0.767038797,
+          "internal_gaps_over_1ms": 3654,
+          "gaps_over_1ms": 3656,
+          "gaps_over_10ms": 19
+        },
+        "6": {
+          "union_busy_seconds": 3.178753546,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.218443397130763,
+          "idle_seconds": 11.802333834,
+          "largest_gap_seconds": 0.770930981,
+          "leading_no_kernel_seconds": 0.006101441,
+          "trailing_no_kernel_seconds": 0.259462451,
+          "largest_internal_gap_seconds": 0.770930981,
+          "internal_gaps_over_1ms": 3610,
+          "gaps_over_1ms": 3612,
+          "gaps_over_10ms": 16
+        },
+        "5": {
+          "union_busy_seconds": 3.178667482,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.21786891279717,
+          "idle_seconds": 11.802419898,
+          "largest_gap_seconds": 0.770742175,
+          "leading_no_kernel_seconds": 0.006127928,
+          "trailing_no_kernel_seconds": 0.022994217,
+          "largest_internal_gap_seconds": 0.770742175,
+          "internal_gaps_over_1ms": 3549,
+          "gaps_over_1ms": 3551,
+          "gaps_over_10ms": 28
+        },
+        "4": {
+          "union_busy_seconds": 3.172946154,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.179678574173032,
+          "idle_seconds": 11.808141226,
+          "largest_gap_seconds": 0.76960214,
+          "leading_no_kernel_seconds": 0.006148332,
+          "trailing_no_kernel_seconds": 0.11238171,
+          "largest_internal_gap_seconds": 0.76960214,
+          "internal_gaps_over_1ms": 3542,
+          "gaps_over_1ms": 3544,
+          "gaps_over_10ms": 27
+        },
+        "3": {
+          "union_busy_seconds": 3.174843155,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.192341213084894,
+          "idle_seconds": 11.806244225,
+          "largest_gap_seconds": 0.768262538,
+          "leading_no_kernel_seconds": 0.00616735,
+          "trailing_no_kernel_seconds": 0.129050601,
+          "largest_internal_gap_seconds": 0.768262538,
+          "internal_gaps_over_1ms": 3631,
+          "gaps_over_1ms": 3633,
+          "gaps_over_10ms": 22
+        },
+        "2": {
+          "union_busy_seconds": 3.17626368,
+          "roi_seconds": 14.98108738,
+          "busy_percent": 21.201823335203056,
+          "idle_seconds": 11.8048237,
+          "largest_gap_seconds": 0.767857844,
+          "leading_no_kernel_seconds": 0.006183971,
+          "trailing_no_kernel_seconds": 0.151223156,
+          "largest_internal_gap_seconds": 0.767857844,
+          "internal_gaps_over_1ms": 3561,
+          "gaps_over_1ms": 3563,
+          "gaps_over_10ms": 22
+        }
+      },
+      "families": {
+        "other": {
+          "calls": 40991,
+          "summed_gpu_seconds": 4.017381884
+        },
+        "communication": {
+          "calls": 770,
+          "summed_gpu_seconds": 0.379024675
+        },
+        "elementwise": {
+          "calls": 146956,
+          "summed_gpu_seconds": 5.522186108
+        },
+        "convolution": {
+          "calls": 140,
+          "summed_gpu_seconds": 0.00135872
+        },
+        "GEMM": {
+          "calls": 30520,
+          "summed_gpu_seconds": 6.112486879
+        },
+        "attention": {
+          "calls": 5040,
+          "summed_gpu_seconds": 6.191923882
+        }
+      }
+    },
+    "process": {
+      "roi_seconds": 3.816693539,
+      "counts": {
+        "kernels": 223530,
+        "attention": 5040,
+        "copies": 22
+      },
+      "kernel_events_by_pid": {
+        "1887531": 62,
+        "1893080": 31924,
+        "1893081": 31924,
+        "1893076": 31924,
+        "1893082": 31924,
+        "1893077": 31924,
+        "1893079": 31924,
+        "1893078": 31924
+      },
+      "gpu_kernel_coverage": {
+        "0": {
+          "union_busy_seconds": 3.094142219,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 81.06865765834284,
+          "idle_seconds": 0.72255132,
+          "largest_gap_seconds": 0.664138454,
+          "leading_no_kernel_seconds": 0.053902206,
+          "trailing_no_kernel_seconds": 0.000247749,
+          "largest_internal_gap_seconds": 0.664138454,
+          "internal_gaps_over_1ms": 2,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "4": {
+          "union_busy_seconds": 3.093164467,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 81.04303988238024,
+          "idle_seconds": 0.723529072,
+          "largest_gap_seconds": 0.672082317,
+          "leading_no_kernel_seconds": 0.048075551,
+          "trailing_no_kernel_seconds": 0.672082317,
+          "largest_internal_gap_seconds": 0.0010896,
+          "internal_gaps_over_1ms": 1,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "5": {
+          "union_busy_seconds": 3.090129923,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 80.96353273911626,
+          "idle_seconds": 0.726563616,
+          "largest_gap_seconds": 0.675731259,
+          "leading_no_kernel_seconds": 0.047219781,
+          "trailing_no_kernel_seconds": 0.675731259,
+          "largest_internal_gap_seconds": 0.001139038,
+          "internal_gaps_over_1ms": 1,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "6": {
+          "union_busy_seconds": 3.094099371,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 81.06753501122533,
+          "idle_seconds": 0.722594168,
+          "largest_gap_seconds": 0.651384662,
+          "leading_no_kernel_seconds": 0.067334929,
+          "trailing_no_kernel_seconds": 0.651384662,
+          "largest_internal_gap_seconds": 0.00120832,
+          "internal_gaps_over_1ms": 1,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "1": {
+          "union_busy_seconds": 3.090209943,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 80.96562931824116,
+          "idle_seconds": 0.726483596,
+          "largest_gap_seconds": 0.660798602,
+          "leading_no_kernel_seconds": 0.060898584,
+          "trailing_no_kernel_seconds": 0.660798602,
+          "largest_internal_gap_seconds": 0.001401439,
+          "internal_gaps_over_1ms": 1,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "3": {
+          "union_busy_seconds": 3.091232943,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 80.9924326229746,
+          "idle_seconds": 0.725460596,
+          "largest_gap_seconds": 0.667645533,
+          "leading_no_kernel_seconds": 0.05437271,
+          "trailing_no_kernel_seconds": 0.667645533,
+          "largest_internal_gap_seconds": 0.00108656,
+          "internal_gaps_over_1ms": 1,
+          "gaps_over_1ms": 3,
+          "gaps_over_10ms": 2
+        },
+        "2": {
+          "union_busy_seconds": 3.087452409,
+          "roi_seconds": 3.816693539,
+          "busy_percent": 80.89338002780632,
+          "idle_seconds": 0.72924113,
+          "largest_gap_seconds": 0.664221679,
+          "leading_no_kernel_seconds": 0.061706043,
+          "trailing_no_kernel_seconds": 0.664221679,
+          "largest_internal_gap_seconds": 0.00096672,
+          "internal_gaps_over_1ms": 0,
+          "gaps_over_1ms": 2,
+          "gaps_over_10ms": 2
+        }
+      },
+      "families": {
+        "elementwise": {
+          "calls": 146950,
+          "summed_gpu_seconds": 5.398581319
+        },
+        "convolution": {
+          "calls": 140,
+          "summed_gpu_seconds": 0.00131744
+        },
+        "GEMM": {
+          "calls": 30520,
+          "summed_gpu_seconds": 6.112029987
+        },
+        "other": {
+          "calls": 40880,
+          "summed_gpu_seconds": 3.942085358
+        },
+        "attention": {
+          "calls": 5040,
+          "summed_gpu_seconds": 6.186453359
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "vae-gpu.json.gz": {
+      "bytes": 9806475,
+      "sha256": "b28c12a7fc6d8a29856774063a4f22c4d013c6d70c40c2852deedf1f45264a9e"
+    },
+    "vae-attention.json": {
+      "bytes": 2387696,
+      "sha256": "56e580510d63eff53aea00cb0e4c79f4cf608f468f4212edc4549da538affddd"
+    }
+  }
+}
