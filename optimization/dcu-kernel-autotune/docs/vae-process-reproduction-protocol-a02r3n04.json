@@ -1,0 +1,22 @@
+{
+  "valid_original_exact": true,
+  "negative_cases": [
+    {
+      "case": "changed-steps",
+      "rejected": true,
+      "exit_code": 1
+    },
+    {
+      "case": "wrong-comparison",
+      "rejected": true,
+      "exit_code": 1
+    }
+  ],
+  "report_source_sha256": "79e172502e2f7533d5708f74439389448aef139bb3ef063e19316614a80fe854",
+  "integrated_result_sha256": "d85766739f22e849d686ee4633eed1ce225a4316dfc83a7dd620ca3951fd595c",
+  "integrated_result": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/reproduction-integrated-check.json",
+  "wall_exact": true,
+  "all_stages_exact": true,
+  "candidate_mean": 107.27665867602143,
+  "scope": "CPU重算现有8条完整A；未生成新视频，未声称完成新发布目录回归"
+}

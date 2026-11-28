@@ -1,0 +1,88 @@
+{
+  "recorded_at": "2026-11-28T13:26:09.742170+00:00",
+  "cause": "归档诊断脚本命名为profile.py，遮蔽标准库profile；Torch Dynamo经cProfile触发循环导入",
+  "resolved_profile": "/public/home/acvduipmem/xsh/songshanbei/submission-xsh/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/profile.py",
+  "regression": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/release-regression",
+  "phase": "完成49次Transformer，VAE进程导入失败，尚无完成的A记录",
+  "no_new_performance_result": true,
+  "source_of_bug_commit": "35084f73",
+  "required_fix": "诊断脚本更名为profile-vae.py，保留历史日志；新进程导入检查先于模型回归",
+  "agent_stop": {
+    "pid": 2008735,
+    "signal": "SIGTERM",
+    "reason": "七个worker已因已确认的profile模块遮蔽而退出，父进程等待不存在的连接；结束本任务进程并保留失败记录",
+    "time": "2026-11-28T13:26:47.038091+00:00"
+  },
+  "exit_code": 143,
+  "fix": {
+    "renamed_script": "profile-vae.py",
+    "content_sha256": "8eb1a65e7251db342e5db3b2c227c4694e155956f2a0ce969adcd2efb3bea7ce",
+    "imports": {
+      "complete": true,
+      "stdlib_collisions": [],
+      "returncode": 0,
+      "stdout": "{\"profile_module\": \"/public/home/acvduipmem/miniconda3/envs/flaggem/lib/python3.11/profile.py\", \"worker_imported\": true, \"pool_imported\": true, \"vae_class\": \"AutoencoderKLMiniMaxH3\", \"cuda_initialized\": false, \"model_weights_loaded\": false}\n",
+      "stderr": "",
+      "imports": {
+        "profile_module": "/public/home/acvduipmem/miniconda3/envs/flaggem/lib/python3.11/profile.py",
+        "worker_imported": true,
+        "pool_imported": true,
+        "vae_class": "AutoencoderKLMiniMaxH3",
+        "cuda_initialized": false,
+        "model_weights_loaded": false
+      }
+    },
+    "ipc": {
+      "complete": true,
+      "scope": "CPU IPC协议检查，不是模型数值或性能结果",
+      "checks": [
+        {
+          "rank": 0,
+          "trial": 0,
+          "exact": true
+        },
+        {
+          "rank": 1,
+          "trial": 0,
+          "exact": true
+        },
+        {
+          "rank": 0,
+          "trial": 1,
+          "exact": true
+        },
+        {
+          "rank": 1,
+          "trial": 1,
+          "exact": true
+        },
+        {
+          "rank": 0,
+          "trial": 2,
+          "exact": true
+        },
+        {
+          "rank": 1,
+          "trial": 2,
+          "exact": true
+        }
+      ],
+      "worker_exit_codes": [
+        0,
+        0
+      ],
+      "source_sha256": {
+        "worker-entry.py": "6131ca8a18e84708f7d69e726031a75331f6ac2824fe7bc4f797ef3818a68ca2",
+        "process_runtime.py": "ac744d4afe225cacf2c74026c4f156396b42d4afc1c75341a62e1c4e0374c666",
+        "bench.py": "baaf3ea48fd8f53e1e2a5e7ffbf8c6f6098b7fb19cc9ba55b9b6e3a37057e9b6"
+      }
+    },
+    "negative_collision": {
+      "complete": false,
+      "stdlib_collisions": [
+        "profile.py"
+      ]
+    }
+  },
+  "log_sha256": "0e0a34a01a86de9cc5a352d61a3162b19fc64a5fc37faec6bc6a250597785d96"
+}

@@ -1,0 +1,509 @@
+{
+  "selected": false,
+  "status": "负收益归档，未接入模型或发布",
+  "pilot": {
+    "scope": "单卡真实packed P矩阵读取初筛，全部包含V重排；不是模型或端到端成绩",
+    "complete": true,
+    "source_sha256": "da5f57fff53b84f77d22bb18fcb0e5f0756be893e47dd87e16fdb30c022a80d3",
+    "reference_sha256": "a00cc85245e936216531503c3c1dfb57293d00d907dd517b4b1b6c8932f8a3cd",
+    "candidate_sha256": "37f91c16aecbea87f70650553a66b48fe8956d18f0cbd611fa41dccb8f57e817",
+    "records": [
+      {
+        "rows": 4097,
+        "exact": true,
+        "tail_ok": true,
+        "finite": true,
+        "mismatches": 0,
+        "pairs": [
+          {
+            "reference_ms": 0.6158379912376404,
+            "candidate_ms": 0.6126400232315063
+          },
+          {
+            "reference_ms": 0.6126400232315063,
+            "candidate_ms": 0.653439998626709
+          },
+          {
+            "reference_ms": 0.6083199977874756,
+            "candidate_ms": 0.6113590002059937
+          },
+          {
+            "reference_ms": 0.6123200058937073,
+            "candidate_ms": 0.6084799766540527
+          },
+          {
+            "reference_ms": 0.6537600159645081,
+            "candidate_ms": 0.611840009689331
+          },
+          {
+            "reference_ms": 0.611840009689331,
+            "candidate_ms": 0.6545600295066833
+          },
+          {
+            "reference_ms": 0.6083199977874756,
+            "candidate_ms": 0.6108800172805786
+          },
+          {
+            "reference_ms": 0.6064000129699707,
+            "candidate_ms": 0.6081600189208984
+          },
+          {
+            "reference_ms": 0.6079990267753601,
+            "candidate_ms": 0.6111999750137329
+          },
+          {
+            "reference_ms": 0.6108800172805786,
+            "candidate_ms": 0.6177600026130676
+          },
+          {
+            "reference_ms": 0.6526399850845337,
+            "candidate_ms": 0.6059200167655945
+          },
+          {
+            "reference_ms": 0.6105599999427795,
+            "candidate_ms": 0.6095989942550659
+          },
+          {
+            "reference_ms": 0.6075199842453003,
+            "candidate_ms": 0.6105599999427795
+          },
+          {
+            "reference_ms": 0.6116790175437927,
+            "candidate_ms": 0.609279990196228
+          },
+          {
+            "reference_ms": 0.607200026512146,
+            "candidate_ms": 0.6119999885559082
+          },
+          {
+            "reference_ms": 0.650879979133606,
+            "candidate_ms": 0.6083199977874756
+          },
+          {
+            "reference_ms": 0.6075199842453003,
+            "candidate_ms": 0.6567990183830261
+          },
+          {
+            "reference_ms": 0.6558399796485901,
+            "candidate_ms": 0.6032000184059143
+          },
+          {
+            "reference_ms": 0.607200026512146,
+            "candidate_ms": 0.606719970703125
+          }
+        ],
+        "reference_median_ms": 0.6108800172805786,
+        "candidate_median_ms": 0.6108800172805786,
+        "paired_reduction_percent_median": -0.2902384421642257
+      },
+      {
+        "rows": 27570,
+        "exact": true,
+        "tail_ok": true,
+        "finite": true,
+        "mismatches": 0,
+        "pairs": [
+          {
+            "reference_ms": 19.18735694885254,
+            "candidate_ms": 19.314558029174805
+          },
+          {
+            "reference_ms": 19.190397262573242,
+            "candidate_ms": 19.296798706054688
+          },
+          {
+            "reference_ms": 19.184158325195312,
+            "candidate_ms": 19.308958053588867
+          },
+          {
+            "reference_ms": 19.18463706970215,
+            "candidate_ms": 19.29503631591797
+          },
+          {
+            "reference_ms": 19.183837890625,
+            "candidate_ms": 19.306716918945312
+          },
+          {
+            "reference_ms": 19.196317672729492,
+            "candidate_ms": 19.315038681030273
+          },
+          {
+            "reference_ms": 19.173118591308594,
+            "candidate_ms": 19.358718872070312
+          },
+          {
+            "reference_ms": 19.190078735351562,
+            "candidate_ms": 19.29887580871582
+          },
+          {
+            "reference_ms": 19.183677673339844,
+            "candidate_ms": 19.309757232666016
+          },
+          {
+            "reference_ms": 19.227357864379883,
+            "candidate_ms": 19.289915084838867
+          },
+          {
+            "reference_ms": 19.18063735961914,
+            "candidate_ms": 19.353595733642578
+          },
+          {
+            "reference_ms": 19.185758590698242,
+            "candidate_ms": 19.311037063598633
+          },
+          {
+            "reference_ms": 19.17951774597168,
+            "candidate_ms": 19.31087875366211
+          },
+          {
+            "reference_ms": 19.184795379638672,
+            "candidate_ms": 19.308155059814453
+          },
+          {
+            "reference_ms": 19.188316345214844,
+            "candidate_ms": 19.31183624267578
+          },
+          {
+            "reference_ms": 19.174718856811523,
+            "candidate_ms": 19.306554794311523
+          },
+          {
+            "reference_ms": 19.187358856201172,
+            "candidate_ms": 19.295358657836914
+          },
+          {
+            "reference_ms": 19.183837890625,
+            "candidate_ms": 19.300636291503906
+          },
+          {
+            "reference_ms": 19.182077407836914,
+            "candidate_ms": 19.359678268432617
+          }
+        ],
+        "reference_median_ms": 19.18463706970215,
+        "candidate_median_ms": 19.308958053588867,
+        "paired_reduction_percent_median": -0.6437245208944065
+      }
+    ]
+  },
+  "layout": {
+    "kind": "cpu-layout-proof-no-kernel-speed-claim",
+    "opcode": "ds_read_m32x16_b16",
+    "register_word_groups": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "reference_doc_sha256": "1a65c01f9a3ee0e906d657e3a0396a7283559a347bb72924773df5001b709ab1",
+    "allocated_bf16_elements": 4096,
+    "affine_basis": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      1,
+      34,
+      68,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "producer_base_variability_mask": 3318,
+    "producer_xor_deltas": [
+      0,
+      8,
+      256,
+      264,
+      4096,
+      4104,
+      4352,
+      4360,
+      768,
+      776,
+      512,
+      520,
+      4864,
+      4872,
+      4608,
+      4616
+    ],
+    "producer_address_variants": 1,
+    "native_read_base_affine": [
+      {
+        "instruction": 0,
+        "zero": 0,
+        "basis": [
+          384,
+          128,
+          8,
+          16,
+          32,
+          64,
+          512,
+          1024
+        ]
+      },
+      {
+        "instruction": 1,
+        "zero": 2048,
+        "basis": [
+          384,
+          128,
+          8,
+          16,
+          32,
+          64,
+          512,
+          1024
+        ]
+      }
+    ],
+    "next": "需要正式后端的生产者地址改写和活跃寄存器重命名；保持MMAC/softmax/PV顺序，实际GPU位模式与配对后才能采用",
+    "producer_tid_affine_basis_bytes": [
+      16,
+      32,
+      64,
+      128,
+      2,
+      4,
+      1024,
+      2048
+    ],
+    "producer_formula_bytes": "((tid & 15) << 4) | ((tid & 48) >> 3) | ((tid & 192) << 4)",
+    "reader_formula_bytes": "((tid & 60) << 2) | ((tid & 192) << 4) | ((tid & 1) << 9) | (((tid ^ (tid >> 1)) & 1) << 8)",
+    "reader_register_mapping": {
+      "native0": "v[122:125] <- old words v122,v123,v182,v183",
+      "native1": "v[184:187] <- old words v184,v185,v186,v187",
+      "PV": "仅full-block MMAC中v[182:183]改名为v[124:125]；原算术顺序不变"
+    },
+    "static_liveness_observation": "full P读取前v124/v125最后使用为行780/766；后续首先在1076/1072被重定义，可复用为P；仍须新镜像校验"
+  },
+  "transform": {
+    "scope": "九齿编译后端P生产者布局实验；未通过数值校验前禁止进入模型",
+    "reference_packed_sha256": "a00cc85245e936216531503c3c1dfb57293d00d907dd517b4b1b6c8932f8a3cd",
+    "proof_sha256": "276eeae02a91f5a24669475529e920e9cc45a9fb56d7d2fef914b7973089862b",
+    "builder_sha256": "68a4ec57a5df27a4d9a8c0cbf0dfd5e44aef90cd804d6463150b5c7e7d3ecb52",
+    "assembly_sha256": "8c13726c8767994e9aa11e4f476eeeec547db6e0d038f1ba1c43b4e36b6fa245",
+    "shared_bytes": 16384,
+    "producer_address_registers": 1,
+    "full_p_reads_before": 4,
+    "full_p_reads_after": 2,
+    "retained_mmacs": 128,
+    "retained_barriers": 8,
+    "numerical_verification": false,
+    "performance_measured": false,
+    "destination_note": "v124/v125在full P阶段覆盖前已死，tail入口前恢复/重定义；MMAC中原v182:183改名到同值v124:125",
+    "compiled": true,
+    "hsaco_sha256": "37f91c16aecbea87f70650553a66b48fe8956d18f0cbd611fa41dccb8f57e817"
+  },
+  "pmc_capture": {
+    "complete": true,
+    "scope": "独立原生PMC六次，仅用于硬件诊断，非正式计时",
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate"
+    ],
+    "bitwise_equal": true,
+    "source_sha256": "50caa342c76c153e988ab51924ab3905c05a8639f258322b61d68339d7cbf460",
+    "reference_sha256": "a00cc85245e936216531503c3c1dfb57293d00d907dd517b4b1b6c8932f8a3cd",
+    "candidate_sha256": "37f91c16aecbea87f70650553a66b48fe8956d18f0cbd611fa41dccb8f57e817"
+  },
+  "pmc_records": [
+    {
+      "side": "reference",
+      "fields": {
+        "kernel dispatch index": "0",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "39",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfed80",
+        "kernel time": "0.018956(s)",
+        "processed ALU instructions": "88.9608657472(%)",
+        "performance": "9605.294548(Gflops)",
+        "shared memory operation": "198192960",
+        "shared memory bank conflict": "0.0212557323(%)",
+        "L1 cache unit is active": "19.9059603421(%)",
+        "L1 cache unit is stalled": "0.1699474522(%)",
+        "L2 cache write unit is stalled": "0.0045161402(%)",
+        "L2 cache hit rate": "97.435689(%)"
+      }
+    },
+    {
+      "side": "candidate",
+      "fields": {
+        "kernel dispatch index": "1",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "41",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfec80",
+        "kernel time": "0.019068(s)",
+        "processed ALU instructions": "88.4336502263(%)",
+        "performance": "9548.271215(Gflops)",
+        "shared memory operation": "187778304",
+        "shared memory bank conflict": "10.9369285677(%)",
+        "L1 cache unit is active": "19.6360288973(%)",
+        "L1 cache unit is stalled": "0.1378765564(%)",
+        "L2 cache write unit is stalled": "0.0070852842(%)",
+        "L2 cache hit rate": "97.485102(%)"
+      }
+    },
+    {
+      "side": "candidate",
+      "fields": {
+        "kernel dispatch index": "2",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "43",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfeb80",
+        "kernel time": "0.019064(s)",
+        "processed ALU instructions": "88.4593510803(%)",
+        "performance": "9550.675353(Gflops)",
+        "shared memory operation": "187778304",
+        "shared memory bank conflict": "10.9401070909(%)",
+        "L1 cache unit is active": "19.6509652015(%)",
+        "L1 cache unit is stalled": "0.1218504089(%)",
+        "L2 cache write unit is stalled": "0.0067238899(%)",
+        "L2 cache hit rate": "97.485236(%)"
+      }
+    },
+    {
+      "side": "reference",
+      "fields": {
+        "kernel dispatch index": "3",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "45",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfea80",
+        "kernel time": "0.018937(s)",
+        "processed ALU instructions": "89.0464336916(%)",
+        "performance": "9614.952273(Gflops)",
+        "shared memory operation": "198192960",
+        "shared memory bank conflict": "0.0212761773(%)",
+        "L1 cache unit is active": "19.6241426779(%)",
+        "L1 cache unit is stalled": "0.1289714344(%)",
+        "L2 cache write unit is stalled": "0.0066663949(%)",
+        "L2 cache hit rate": "97.484764(%)"
+      }
+    },
+    {
+      "side": "reference",
+      "fields": {
+        "kernel dispatch index": "4",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "47",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfe980",
+        "kernel time": "0.018938(s)",
+        "processed ALU instructions": "89.0479905974(%)",
+        "performance": "9614.302406(Gflops)",
+        "shared memory operation": "198192960",
+        "shared memory bank conflict": "0.0212765493(%)",
+        "L1 cache unit is active": "19.6085050719(%)",
+        "L1 cache unit is stalled": "0.1291122085(%)",
+        "L2 cache write unit is stalled": "0.0069936806(%)",
+        "L2 cache hit rate": "97.484539(%)"
+      }
+    },
+    {
+      "side": "candidate",
+      "fields": {
+        "kernel dispatch index": "5",
+        "gpu id": "0",
+        "dispatch queue id": "0",
+        "dispatch queue index": "49",
+        "process id": "2092216",
+        "thread id": "2092216",
+        "grid size": "387072",
+        "work group size": "256",
+        "shared memory size": "16384",
+        "scratch size": "0",
+        "vgpr count": "220",
+        "sgpr count": "64",
+        "signal handle": "0x152d91bfe880",
+        "kernel time": "0.019060(s)",
+        "processed ALU instructions": "88.4762025778(%)",
+        "performance": "9552.599535(Gflops)",
+        "shared memory operation": "187778304",
+        "shared memory bank conflict": "10.9421911802(%)",
+        "L1 cache unit is active": "19.6393511832(%)",
+        "L1 cache unit is stalled": "0.1235763235(%)",
+        "L2 cache write unit is stalled": "0.0067915836(%)",
+        "L2 cache hit rate": "97.485192(%)"
+      }
+    }
+  ],
+  "cpu_search": {
+    "variants": 144,
+    "solutions": 144,
+    "raw_path": "/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7/p-matrix-layout-analysis.json",
+    "raw_sha256": "59162ed8a154ae74164c7ae6e4b3877fc544015a8366fe10f2cc736f8dcfce83"
+  },
+  "source_sha256": {
+    "solve-layout.py": "5d7e7992f4cb3ddaf5ea57e6b4be854b25346c3ffb59f1ec2c0b62318ec1ee04",
+    "profile-kernel.py": "50caa342c76c153e988ab51924ab3905c05a8639f258322b61d68339d7cbf460",
+    "build.py": "68a4ec57a5df27a4d9a8c0cbf0dfd5e44aef90cd804d6463150b5c7e7d3ecb52",
+    "pilot.py": "da5f57fff53b84f77d22bb18fcb0e5f0756be893e47dd87e16fdb30c022a80d3"
+  },
+  "raw_pmc_sha256": "c2df79d0912a371981140401529ad3289cdd7b06e842c16c75018cdee80b518c",
+  "decision": "4097与27570逐位/guard初筛通过；公开A长度19对计时中位数退化约0.644%，不扩大到完整数值与模型资格。原P布局保留。",
+  "limits": [
+    "仅实测一个从144个有限排列中选出的生产者布局；未证明其他矩阵读取重布局都无收益",
+    "原始PMC的bank conflict上升支持新的bank压力解释，不唯一证明所有时间差来自该项",
+    "未计端到端新成绩，未更改官方规格或Transformer调用数"
+  ]
+}

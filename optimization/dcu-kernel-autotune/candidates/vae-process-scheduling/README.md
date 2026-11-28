@@ -45,4 +45,15 @@ bash "$candidate/package-release.sh" "$stable_release" "$qualified_experiment" "
 bash "$candidate/check-packaged.sh" "$new_release" "$model" "$new_regression"
 ~~~
 
-新目录首先标记 `qualified=false`、`selected=false`。`check-packaged.sh` 在新路径实际导入运行组件并连续执行两次完整A，确认进程开关、完整计算、位模式成片和正常退出。两条记录用于发布路径回归，原有三组配对仍是正式收益依据；不将单个预热后样本当作新的配对成绩。统一 `reproduce-public-a.sh` 的新发布类型接入及最终选版仍待完成。
+新目录首先标记 `qualified=false`、`selected=false`。`check-packaged.sh` 在新路径实际导入运行组件并连续执行两次完整A，确认进程开关、完整计算、位模式成片和正常退出。两条记录用于发布路径回归，原有三组配对仍是正式收益依据；不将单个预热后样本当作新的配对成绩。
+
+统一入口已接入 `h3-vae-process-v1`，新的实际运行资格仍须以运行记录为据：
+
+~~~bash
+bash "$repo/optimization/reproduce-public-a.sh" resident "$new_release" "$model" "$new_measurement"
+bash "$repo/optimization/reproduce-public-a.sh" single "$new_release" "$model" "$new_single"
+~~~
+
+`resident` 完整执行8次A，只切换VAE调度，双方各一次预热后统计三组配对，读取 `benchmark.json` 的 `wall.candidate.mean`；协议为 `minimax-h3-public-a-vae-process-paired-v1`。实际命令和每条请求记录仍完整保存。`single` 单列新进程墙钟。`release_identity.py` 在运行前检查29项已记录二进制和8项执行源码；新测量在加载权重前执行 `check-imports.py` 与实际入口的CPU IPC预检。
+
+归档诊断脚本曾命名为 `profile.py`，导致新worker中 `cProfile` 导入时遮蔽标准库，引发Diffusers循环导入。发布目录首次两请求回归在完成49次去噪后因此失败，没有成片或新成绩；父进程等待已失败的worker连接时由任务主动结束，记录退出143。现更名为 `profile-vae.py`，原诊断内容不变，原始trace/PMC实际运行的 `profile-driver.py` 不受影响。新增独立导入检查确认标准库模块路径、真实worker与VAE类导入，且不初始化GPU或加载权重；隔离的同名模块负例会在加载权重前被拒绝。保留此失败与修复证据，避免仅验证语法而遗漏新进程导入链。

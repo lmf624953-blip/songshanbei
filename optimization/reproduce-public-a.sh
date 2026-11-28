@@ -10,11 +10,13 @@ usage() {
 用法：
   bash optimization/reproduce-public-a.sh build NEW_WORK_DIR
   bash optimization/reproduce-public-a.sh build-sharded ACCEPTED_PEER_CONFIG NEW_WORK_DIR XMAKE_BINARY
+  bash optimization/reproduce-public-a.sh build-vae ACCEPTED_SHARDED_RELEASE QUALIFIED_EXPERIMENT NEW_RELEASE_DIR
   bash optimization/reproduce-public-a.sh resident RELEASE_DIR MODEL_DIR NEW_OUTPUT_DIR
   bash optimization/reproduce-public-a.sh single RELEASE_DIR MODEL_DIR NEW_OUTPUT_DIR
 
 build 从源码生成注意力前序 NEW_WORK_DIR/release，不运行模型。
 build-sharded 在已验收 peer 配置基础上构建行分片归一化，不自动切换默认。
+build-vae 复制已验收组件并整合七进程VAE；需要完整资格实验，不自动切换默认。
 resident 运行八次完整 A，排除双方各一次预热，汇总三组配对。
 single 用新进程运行一次官方 A，另记进程总墙钟及原入口计时。
 目录均使用绝对路径；NEW_WORK_DIR 和 NEW_OUTPUT_DIR 必须尚不存在。
@@ -59,6 +61,10 @@ case "$mode" in
         [[ $# == 3 ]] || { usage >&2; exit 2; }
         exec bash "$project/optimization/dcu-kernel-autotune/candidates/peer-sharded-norm-model/build-release.sh" "$@"
         ;;
+    build-vae)
+        [[ $# == 3 ]] || { usage >&2; exit 2; }
+        exec bash "$project/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/package-release.sh" "$@"
+        ;;
     resident)
         [[ $# == 3 ]] || { usage >&2; exit 2; }
         test -s "$1/release.json" || { printf '需要当前组合版 release.json，请先执行 build。\n' >&2; exit 2; }
@@ -78,14 +84,19 @@ case "$mode" in
             export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 OMP_NUM_THREADS=4
             if python - "$release/release.json" <<'PYKIND'
 import json,sys
-sys.exit(0 if json.load(open(sys.argv[1])).get('kind') in ('h3-peer-nt-indexed-gate-v1','h3-peer-sharded-norm-v1') else 1)
+sys.exit(0 if json.load(open(sys.argv[1])).get('kind') in ('h3-peer-nt-indexed-gate-v1','h3-peer-sharded-norm-v1','h3-vae-process-v1') else 1)
 PYKIND
             then
                 python - "$project" "$release/release.json" <<'PYPEER'
 import json,os,sys
 from pathlib import Path
 base=Path(sys.argv[1])/'optimization/dcu-kernel-autotune/candidates'
-if json.load(open(sys.argv[2]))['kind']=='h3-peer-sharded-norm-v1':
+kind=json.load(open(sys.argv[2]))['kind']
+if kind=='h3-vae-process-v1':
+    sys.path.insert(0,str(base/'vae-process-scheduling'))
+    from release_identity import check
+    check(Path(sys.argv[2]).parent)
+elif kind=='h3-peer-sharded-norm-v1':
     sys.path.insert(0,str(base/'peer-sharded-norm-model'))
     from model_identity import check
     check(os.environ['H3_PEER_SHARDED_NORM_BUILD'],os.environ['H3_ADALN_BUILD'],os.environ['H3_PEER_GATE_BUILD'],os.environ['H3_WIDE_NORM_INDEXED_BUILD'])

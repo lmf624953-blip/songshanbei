@@ -1,0 +1,144 @@
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     0
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      39
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfed80
+ kernel time                               0.018956(s)
+ processed ALU instructions                88.9608657472(%)
+ performance                               9605.294548(Gflops)
+ shared memory operation                   198192960
+ shared memory bank conflict               0.0212557323(%)
+ L1 cache unit is active                   19.9059603421(%)
+ L1 cache unit is stalled                  0.1699474522(%)
+ L2 cache write unit is stalled            0.0045161402(%)
+ L2 cache hit rate                         97.435689(%)
+
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     1
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      41
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfec80
+ kernel time                               0.019068(s)
+ processed ALU instructions                88.4336502263(%)
+ performance                               9548.271215(Gflops)
+ shared memory operation                   187778304
+ shared memory bank conflict               10.9369285677(%)
+ L1 cache unit is active                   19.6360288973(%)
+ L1 cache unit is stalled                  0.1378765564(%)
+ L2 cache write unit is stalled            0.0070852842(%)
+ L2 cache hit rate                         97.485102(%)
+
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     2
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      43
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfeb80
+ kernel time                               0.019064(s)
+ processed ALU instructions                88.4593510803(%)
+ performance                               9550.675353(Gflops)
+ shared memory operation                   187778304
+ shared memory bank conflict               10.9401070909(%)
+ L1 cache unit is active                   19.6509652015(%)
+ L1 cache unit is stalled                  0.1218504089(%)
+ L2 cache write unit is stalled            0.0067238899(%)
+ L2 cache hit rate                         97.485236(%)
+
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     3
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      45
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfea80
+ kernel time                               0.018937(s)
+ processed ALU instructions                89.0464336916(%)
+ performance                               9614.952273(Gflops)
+ shared memory operation                   198192960
+ shared memory bank conflict               0.0212761773(%)
+ L1 cache unit is active                   19.6241426779(%)
+ L1 cache unit is stalled                  0.1289714344(%)
+ L2 cache write unit is stalled            0.0066663949(%)
+ L2 cache hit rate                         97.484764(%)
+
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     4
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      47
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfe980
+ kernel time                               0.018938(s)
+ processed ALU instructions                89.0479905974(%)
+ performance                               9614.302406(Gflops)
+ shared memory operation                   198192960
+ shared memory bank conflict               0.0212765493(%)
+ L1 cache unit is active                   19.6085050719(%)
+ L1 cache unit is stalled                  0.1291122085(%)
+ L2 cache write unit is stalled            0.0069936806(%)
+ L2 cache hit rate                         97.484539(%)
+
+kernel-name:"dense_attention_aot_kernel"
+ kernel dispatch index                     5
+ gpu id                                    0
+ dispatch queue id                         0
+ dispatch queue index                      49
+ process id                                2092216
+ thread id                                 2092216
+ grid size                                 387072
+ work group size                           256
+ shared memory size                        16384
+ scratch size                              0
+ vgpr count                                220
+ sgpr count                                64
+ signal handle                             0x152d91bfe880
+ kernel time                               0.019060(s)
+ processed ALU instructions                88.4762025778(%)
+ performance                               9552.599535(Gflops)
+ shared memory operation                   187778304
+ shared memory bank conflict               10.9421911802(%)
+ L1 cache unit is active                   19.6393511832(%)
+ L1 cache unit is stalled                  0.1235763235(%)
+ L2 cache write unit is stalled            0.0067915836(%)
+ L2 cache hit rate                         97.485192(%)
+

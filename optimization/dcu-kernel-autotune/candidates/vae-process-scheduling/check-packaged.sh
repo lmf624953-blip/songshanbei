@@ -35,6 +35,8 @@ for name,expected in record['runtime_source_sha256'].items():
     assert hashlib.sha256((code/name).read_bytes()).hexdigest()==expected,name
 print('发布配置、执行源码及所有已记录SO/HSACO身份通过')
 PYCHECK
+python "$here/check-imports.py" "$out/import-preflight.json"
+python "$here/check-ipc.py" "$out/ipc-preflight.json" > "$out/ipc-preflight.log" 2>&1
 bash "$code/optimization/run-resident-measurement.sh" indexed "$out/sequence" \
     --model "$model" --sequence A,A --vae-process-variants on,on
 python "$here/check-packaged.py" "$release" "$out"

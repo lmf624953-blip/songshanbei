@@ -59,7 +59,7 @@
 
 ## 复现与原始材料
 
-按运行skill准备统一环境、独占八卡，显式设置 `H3_AUTOTUNE_CODE_ROOT` 和 `H3_PY_ATTENTION_FP32_SCALE=1`。调用[冻结诊断程序](../candidates/vae-process-scheduling/profile.py)，两次profiler应串行执行；输出目录均须是新目录。
+按运行skill准备统一环境、独占八卡，显式设置 `H3_AUTOTUNE_CODE_ROOT` 和 `H3_PY_ATTENTION_FP32_SCALE=1`。调用[冻结诊断程序](../candidates/vae-process-scheduling/profile-vae.py)，两次profiler应串行执行；输出目录均须是新目录。
 
 ~~~bash
 candidate="$repo/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling"
@@ -67,14 +67,14 @@ mkdir -- "$trace_out"
 hipprof --hip-trace --group-stream --devices 0,1,2,3,4,5,6 \
     --flush-interval 100 --buffer-size 10000 --trace-off --output-type 0 \
     --follow-fork -o "$trace_out/hipprof" \
-    python -u "$candidate/profile.py" "$model" "$trace_out/capture.json" --side all
+    python -u "$candidate/profile-vae.py" "$model" "$trace_out/capture.json" --side all
 python "$candidate/analyze-trace.py" \
     "$trace_out/hipprof.db" "$trace_out/capture.json" "$trace_out/recovered"
 
 mkdir -- "$pmc_out"
 hipprof --pmc --pmc-off --kernel-name h3_fp32_scale_kernel \
     --devices 0,1,2,3,4,5,6 --follow-fork -o "$pmc_out/pmc" \
-    python -u "$candidate/profile.py" "$model" "$pmc_out/capture.json" --side all
+    python -u "$candidate/profile-vae.py" "$model" "$pmc_out/capture.json" --side all
 ~~~
 
 本账号实验根目录为 `/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7`。`trace-all` 保存原数据库和失败导出，`trace-recovered-v2` 保存校验后的恢复产物，`pmc-all` 保存独立原生TXT与capture，`pmc-summary` 保存汇总。二进制数据库和大时间线留在本地，源码、完整原生PMC、capture与摘要随Git归档。所有SHA及事件交叉检查见[trace摘要](vae-process-model-a02r3n04-trace.json)和[PMC摘要](vae-process-model-a02r3n04-pmc.json)。

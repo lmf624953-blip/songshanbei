@@ -54,8 +54,9 @@ def main():
         assert digest(experiment / "pmc-all" / name) == record["sha256"], name
     changes = {name: dict(qualified=sha, current=digest(code / name))
                for name, sha in resident["source_sha256"].items() if digest(code / name) != sha}
-    # 资格后只允许本轮已审阅的说明文档变化；执行/调度代码不放宽。
-    allowed = {"optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/README.md"}
+    # 资格后允许已审阅的说明及测量分派变化；实际模型执行源码不放宽。
+    allowed = {"optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/README.md",
+               "optimization/benchmark-public-a.sh", "optimization/reproduce-public-a.sh"}
     assert set(changes) <= allowed, changes
     for path, expected in pmc["source_sha256"].items():
         assert digest(Path(path)) == expected, path
