@@ -79,4 +79,4 @@ hipprof --pmc --pmc-off --kernel-name h3_fp32_scale_kernel \
 
 本账号实验根目录为 `/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validation/vae-process-model-a02r3n04-s4xxWpv7`。`trace-all` 保存原数据库和失败导出，`trace-recovered-v2` 保存校验后的恢复产物，`pmc-all` 保存独立原生TXT与capture，`pmc-summary` 保存汇总。二进制数据库和大时间线留在本地，源码、完整原生PMC、capture与摘要随Git归档。所有SHA及事件交叉检查见[trace摘要](vae-process-model-a02r3n04-trace.json)和[PMC摘要](vae-process-model-a02r3n04-pmc.json)。
 
-有效独立诊断已经补齐。候选的可重建发布、统一性能复测入口与实际发布配置回归仍待完成；当前不修改默认选版。
+有效独立诊断已补齐。后续可重建发布、统一性能入口及实际八请求回归均完成，当前已默认选择 `vae-process-7-a02r3n04`，新目录三组均值108.155262秒；本报告中的profiler时间仍仅用于诊断。最终资料见[当前发布说明](../../当前最优版本.md)。

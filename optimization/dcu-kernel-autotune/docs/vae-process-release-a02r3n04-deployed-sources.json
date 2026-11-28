@@ -1,0 +1,15 @@
+{
+  "reference_commit": "ecf1d5f51ac2a3a18b78a2f1a49d66ef537bd56c",
+  "files": 8,
+  "mismatches": [],
+  "source_sha256": {
+    "h3/songshan_h3/__init__.py": "458d6ad08d3d180b16294cf444fb68167062daf3328e07da0375af49409aedd7",
+    "h3/songshan_h3/attention_bridge.py": "6e2e5a5f03499f424a20177597d5c05353121b37d616779a5f8ce73a106dc4b8",
+    "h3/songshan_h3/attention_kernel.py": "a9b500ff7abefe63e75174f0ccac75ba3f3f1e1ca82012843491af490e879f60",
+    "h3/songshan_h3/cache_compat.py": "528e32625812e893247600bc0f208fa3c229da99509c2861fd64288a08daa5af",
+    "h3/songshan_h3/compiler_compat.py": "136248ee94d37d208fe6d61fa8c4e8fdb8e48a43dd0a918ab8425295bf095244",
+    "h3/songshan_h3/diffusers_attention.py": "1b73f9b7d4554b08c95adbb50f2ad8e06392fb4dc4da4d8d78f1589bf162506b",
+    "h3/songshan_h3/output_validation.py": "9916a6a2f172b437c8466805f53dc6dc2e0d201358269c15c47f2fca0cabf7f5",
+    "h3/songshan_h3/preprocessing.py": "b23b80c456994eb94b6e1cd46418ecc433b41326229eaeb0a3a5f75bf0eaf878"
+  }
+}

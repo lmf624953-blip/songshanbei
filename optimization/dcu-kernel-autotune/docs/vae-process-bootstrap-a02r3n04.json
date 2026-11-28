@@ -1,0 +1,24 @@
+{
+  "scope": "无需原账号资格目录的bootstrap组合验证；未重复模型推理或复制原资格",
+  "identity": {
+    "identity": {
+      "native_sha256": "ba2e14c8e7b4bacf473a4cf4b2be9e6305231313c057c0bd1a9e7a7c1ed5f26e",
+      "model_nt_sha256": "2807de6fad1af99613732dc6dae5bc627f7bbb82e2d443813c452894f64fd165",
+      "reference_nt_sha256": "8499ec13b54cd9c692a1d1ea585b6de7a1c10f466dd418ba4a43a7533bee9b37",
+      "host_sha256": {
+        "peer-gate-bridge.so": "da8c3fb51c7859d37c770b982a5a329d10b982c94186057f4aef9d0fc943c3aa",
+        "peer-transport.so": "40c74f002dd5d2480a69a8aafcd5935e51877f2193873a1f6e213a28b5c3e294"
+      },
+      "norm_host_sha256": "fda12374fdf350995bf59028978c4c6029825afe591eb1370716e4adaf6cc0bc"
+    },
+    "binary_artifacts_checked": 29,
+    "runtime_sources_checked": 8,
+    "qualified": false,
+    "selected": false
+  },
+  "cli_exit_code": 0,
+  "cli_log_sha256": "011b711f9ddd2221e100cb0ff326cb59522f037d9f3b76d6eb62ed9c6f19911c",
+  "release_qualified": false,
+  "benchmark_results_copied": false,
+  "actual_config_sha256": "fc1b0b1f3757feeabdfe241c746da39bcba6f2bef9b002472c75a54e9b1c4650"
+}

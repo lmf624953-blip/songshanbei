@@ -2,13 +2,15 @@
 
 本次整理的正式组合、采用清单、完整构建链和比赛条款核查见 [当前最优版本](当前最优版本.md)，文件身份与既有证据复核见 [核查记录](当前最优版本核查.json)。
 
-当前完整验收最优版为 **九齿分片 BF16 求和/门控 + 按完整行分片归一化后发布**，沿用已验收长注意力。`f13r1n16` 同一八卡实例三组完整官方 A 为 **122.526417→116.975680 秒，下降 4.530237%**；49 次 Transformer 为 **101.170642→97.202297 秒，下降 3.922428%**。普通默认入口、A×8/B/C/返回 A、独立重建、稳定发布实际加载、真实模型 trace 与独立模型桥 PMC 全部通过，成片逐字节一致，本地默认已切换。未启用跨进程编译缓存。[完整报告与适用范围](dcu-kernel-autotune/docs/行分片归一化模型-f13r1n16.md) · [选版记录](dcu-kernel-autotune/docs/peer-sharded-norm-model-f13r1n16-selection.json)
+当前完整验证最优版为 **`vae-process-7-a02r3n04`**：九齿长注意力及行分片归一化/门控，配合七进程VAE时间窗调度。新发布目录八次完整A中，双方各预热一次后三组配对为 **119.038359→108.155262秒，减少9.142513%**；候选三个原始样本109.894671/107.346880/107.224234秒均保留。完整规格、数值、资源稳态、实际运行组件和独立trace/PMC证据见[当前最优版本](当前最优版本.md)。按用户要求发布后暂停后续优化；待验证ALT布局未采用。
 
-已有稳定发布目录可直接用 `reproduce-public-a.sh resident RELEASE MODEL NEW_OUTPUT`，读取 `benchmark.json` 的 `wall.candidate.mean`；`single` 单列新进程加载与首次生成，本轮普通入口 875.75 秒。新构建先生成下文注意力前序，再用 `rccl-sequence-parallel/build-peer-release.sh` 构建 peer 参考，最后 `reproduce-public-a.sh build-sharded ACCEPTED_PEER_CONFIG NEW_WORK XMAKE_BINARY`。完整命令与计时口径见[复测说明](公开A耗时复测说明.md)及[模型构建说明](dcu-kernel-autotune/candidates/peer-sharded-norm-model/README.md)。前序 peer 版 120.698043 秒保留作为参考，不将跨轮绝对时间差当本轮加速比。
+已有稳定发布目录直接用 `reproduce-public-a.sh resident RELEASE MODEL NEW_OUTPUT`，读取 `benchmark.json` 的 `wall.candidate.mean`，协议为 `minimax-h3-public-a-vae-process-paired-v1`。`single` 单列新进程加载、首次生成与清理，已有普通入口1042.59秒；本轮八请求总进程1832.82秒，均不能作为单次稳态。完整构建链增加两参数 `build-vae SHARDED_RELEASE NEW_RELEASE`，不要求历史实验。[复测说明](公开A耗时复测说明.md) · [七进程实现](dcu-kernel-autotune/candidates/vae-process-scheduling/README.md)
+
+前一行分片归一化发布在 `f13r1n16` 同实例为122.526417→116.975680秒，保留为历史记录，详见[旧文档](旧文档/当前最优版本-行分片归一化.md)，不以跨节点绝对差宣称新加速比。
 
 上一阶段完整验收版为 Q128/K32 packed 的 **P 行 LDS + V 预排布 + 内部 P/ROR4 精简 + stable-max guarded / 成对 P 算术**。在 `f12r2n09` 的同一八卡常驻进程内，双方各一次完整预热后三组官方 A 的完整请求均值为 **132.556449→127.831001 秒，下降 3.564857%**；Transformer 为 **111.882041→107.287698 秒，下降 4.106416%**。候选样本为 127.596813、127.413285、128.482905 秒，标准差 0.571975 秒，三组请求分别下降 4.064172%、3.347815%、3.280321%。
 
-普通官方默认 A 和完整 A×8/B/C/返回 A 均通过，所有成片与对应已验收版本逐字节一致；A/B/C 参考 SSIM 为 93.832013%/99.404123%/99.630047%。官方 A 保持 768×928、50 steps、124 帧、seed 42 和 49 次 Transformer。没有跨进程编译缓存优化。用户已恢复持续优化。新节点实测 QK/在线softmax+PV 拆分，降低QK到120VGPR并优化合并访存后仍退化，未采用；融合内K预取有小收益但不足3%完整请求，先归档。[本轮拆分与预取证据](dcu-kernel-autotune/docs/qk-split-f13r1n16.json)
+普通官方默认 A 和完整 A×8/B/C/返回 A 均通过，所有成片与对应已验收版本逐字节一致；A/B/C 参考 SSIM 为 93.832013%/99.404123%/99.630047%。官方 A 保持 768×928、50 steps、124 帧、seed 42 和 49 次 Transformer。没有跨进程编译缓存优化。本轮发布后已按用户要求暂停继续优化。新节点实测 QK/在线softmax+PV 拆分，降低QK到120VGPR并优化合并访存后仍退化，未采用；融合内K预取有小收益但不足3%完整请求，先归档。[本轮拆分与预取证据](dcu-kernel-autotune/docs/qk-split-f13r1n16.json)
 
 [统一成绩](dcu-kernel-autotune/docs/p-paired-sub-f12r2n09-public-a.json) · [完整验收](dcu-kernel-autotune/docs/p-paired-sub-f12r2n09-qualified.json) · [来源与原始 PMC](dcu-kernel-autotune/docs/p-paired-sub-f12r2n09.json) · [本轮整合与暂停分析](本轮最优整合与暂停分析.md)
 

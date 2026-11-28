@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""只读核对已选发布、VAE候选与本地原始证据；不执行推理或替代赛事判定。"""
-
+"""只读核对当前七进程发布与本地原始证据；不执行推理或替代赛事判定。"""
 import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import runpy
+import shlex
 import socket
-import subprocess
+
+RULES_SHA256 = "b70e62d1a07b0798b28a4a849ed710ba3f192b58bb2b99e303b0ffadb567a784"
 
 
 def read(path):
@@ -28,6 +30,24 @@ def require(value, message):
         raise RuntimeError(message)
 
 
+def load_flat_config(path):
+    # 本发布配置仅允许字面量export，禁止执行shell和插值；不修改父shell。
+    values = {}
+    for line in path.read_text().splitlines():
+        words = shlex.split(line, comments=True)
+        if not words:
+            continue
+        require(len(words) == 2 and words[0] == "export" and "=" in words[1], "配置不是扁平export")
+        key, value = words[1].split("=", 1)
+        require(key.startswith("H3_") and key not in values, "配置键非法或重复")
+        require(not any(char in value for char in ("$", "`", "\n")), "配置不得包含shell展开")
+        values[key] = value
+    for key in list(os.environ):
+        if key.startswith("H3_"):
+            del os.environ[key]
+    os.environ.update(values)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", type=Path, required=True)
@@ -39,85 +59,42 @@ def main():
     code = Path(__file__).resolve().parents[1]
     release = args.release.resolve(strict=True)
     experiment = args.experiment.resolve(strict=True)
-    prior = read(code / "optimization/当前最优版本核查.json")
-    require(digest(args.rules) == prior["rules"]["sha256"], "规则文件与既有核查不一致")
-    release_info = read(release / "release.json")
+    require(digest(args.rules) == RULES_SHA256, "规则文件与既有核查不一致")
+    info = read(release / "release.json")
+    require(info["kind"] == "h3-vae-process-v1", "本版审计用于七进程发布；旧版结果见旧文档")
+    require(info["selected"] and info["qualified"] and all(info["qualification_gates"].values()),
+            "发布未完成全部选版资格")
+    require(digest(release / "selection.json") == info["selection_sha256"], "选版记录变化")
     selection = read(release / "selection.json")
-    require(release_info["selected"] and release_info["qualified"], "当前发布未完成选版资格")
-    require(digest(release / "selection.json") == release_info["selection_sha256"], "选版记录变化")
-    require(digest(release / "candidate.env") == selection["candidate_config_sha256"], "发布配置变化")
-    components = release_info["components"]
-    candidates = code / "optimization/dcu-kernel-autotune/candidates"
-    check = runpy.run_path(str(candidates / "peer-sharded-norm-model/model_identity.py"))["check"]
-    identity = check(*(components[name] for name in (
-        "H3_PEER_SHARDED_NORM_BUILD", "H3_ADALN_BUILD", "H3_PEER_GATE_BUILD", "H3_WIDE_NORM_INDEXED_BUILD")))
-    require(identity == release_info["identity"], "发布实际native/桥/设备镜像变化")
-    baseline = "45b2c3094d8d189e030f8984d7c07dead4db690a"
-    entries = {}
-    for name in ("minimax_h3.py", "minimax_h3_compare.py"):
-        relative = "h3/frameworks/InfiniLM/examples/" + name
-        original = subprocess.check_output(["git", "show", baseline + ":" + relative], cwd=code)
-        require((code / relative).read_bytes() == original, "官方入口或比较脚本被修改：" + name)
-        deployed = code / "runtime/h3-runtime/sources/InfiniLM/examples" / name
-        require(deployed.read_bytes() == original, "部署入口或比较脚本不符：" + name)
-        entries[relative] = digest(code / relative)
-    official = read(experiment / "official-summary.json")
-    require(official["official_default_passed"] and official["media_byte_equal_to_accepted"], "普通入口资格不完整")
-    require(digest(experiment / "official/video.mp4") == official["media_sha256"], "普通入口成片变化")
-    resident = read(experiment / "qualification/benchmark.json")
-    require(resident["resident_qualification_passed"] and resident["all_11_media_byte_equal"], "常驻资格不完整")
-    require(len(resident["records"]) == 11, "完整请求数不符")
-    require(not resident["environment"].get("H3_BENCH_JIT_CACHE"), "不得启用额外编译缓存优化")
-    for relative, expected in resident["source_sha256"].items():
-        require(digest(code / relative) == expected, "运行源码变化：" + relative)
-    media = []
-    for row in resident["records"]:
-        path = experiment / "qualification/steady-paired" / f'{row["index"]:02d}-{row["case"]}' / "video.mp4"
-        require(digest(path) == row["output_sha256"], "既有成片变化：" + str(path))
-        require(row["transformer_calls"] == 49, "Transformer调用数变化")
-        options = row["command_options"]
-        require((options["steps"], options["num_frames"], options["seed"]) == (50, 124, 42), "生成工作量变化")
-        media.append(dict(index=row["index"], case=row["case"], sha256=row["output_sha256"],
-                          transformer_calls=49, ssim_percent=row["ssim_percent"]))
-    verification = read(experiment / "verification/result.json")
-    require(all(verification[key] for key in ("complete", "numerical_checks_passed", "steady_allocated_exactly_stable", "source_unchanged")),
-            "扩展数值或资源资格不完整")
-    require(len(verification["records"]) == 52 and len(verification["stability"]) == 32
-            and verification["worker_exit_codes"] == [0] * 7, "扩展检查或worker生命周期不符")
-    for path, expected in verification["source_sha256"].items():
-        require(digest(path) == expected, "独立检查源码变化：" + path)
-    trace = experiment / "trace-all"
-    capture = read(trace / "capture.json")
-    log = (trace / "run.log").read_text(errors="replace")
-    require(capture["complete"] and capture["source_unchanged"] and capture["worker_exit_codes"] == [0] * 7,
-            "诊断模型运行本身失败")
-    result = dict(
-        reviewed_at=datetime.now(timezone.utc).isoformat(), node=socket.gethostname(),
-        source_head=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=code, text=True).strip(),
-        scope="只读重核已有完整输出、源码与设备身份；本次未重复推理，未重散列全部模型权重",
-        rules_sha256=digest(args.rules), official_entry_and_compare_sha256=entries,
-        selected_release=release.name, selected_qualified=True, selected_identity=identity,
-        selected_resident_wall=selection["full_A_wall"],
-        vae_candidate=dict(resident_passed=True, ordinary_default_passed=True,
-            unchanged_functional_sources=len(resident["source_sha256"]), media=media,
-            wall=resident["wall"], stages=resident["stages"], extra_numeric_records=52, stable_requests=32,
-            selected=False, full_release_qualified=False,
-            pending=["有效的独立时间线与PMC", "发布身份与统一复测入口整合"],
-            cold_process_wall=official["process_time"]),
-        profiler=dict(process_exit_code=int((trace / "exit-code").read_text()),
-            model_capture_complete=True, json_export_error="err: invalid_argument" in log,
-            diagnostic_qualified=False, raw_database_sha256=digest(trace / "hipprof.db"),
-            capture_sha256=digest(trace / "capture.json"), log_sha256=digest(trace / "run.log")),
+    load_flat_config(release / "candidate.env")
+    run = Path(selection["evidence"]["new_resident"]["path"]).parent.resolve(strict=True)
+    reviewer = code / "optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/finalize-release.py"
+    require(digest(reviewer) == selection["reviewer_sha256"], "原选版审阅器发生变化")
+    result = runpy.run_path(str(reviewer))["review"](release, experiment, run, code)
+    benchmark = read(run / "benchmark.json")
+    require(not benchmark["environment"].get("H3_BENCH_JIT_CACHE"), "不得启用额外编译缓存优化")
+    for row in benchmark["records"]:
+        options, video = row["command_options"], row["media"]["video"]
+        require((options["steps"], options["num_frames"], options["seed"]) == (50, 124, 42), "工作量不符")
+        require((video["width"], video["height"], video["frames"]) == (768, 928, 124), "成片规格不符")
+        require(row["media"]["video_specs_passed"] and row["transformer_calls"] == 49, "完整调用或媒体检查不符")
+    # 报告的完整选版证明必须与release内的选版记录对应。
+    for key in ("identity", "wall", "stages", "evidence", "actual_source_snapshot_sha256"):
+        require(result[key] == selection[key], "原始资格或测量发生变化：" + key)
+    result.update(selected=True, qualified=True, rules_sha256=RULES_SHA256,
+        publication_audit_at=datetime.now(timezone.utc).isoformat(), publication_audit_node=socket.gethostname(),
+        audit_scope="只读核对既有生成、数值、诊断、发布二进制和实际源码；不重复模型推理，不重散列全部大权重",
         rule_review=dict(new_scheduling_violation_found=False,
-            findings=["官方入口、固定工作量与逐请求完整输出核对通过",
-                      "七进程重新计算当前输入，原_decode_clip及拼接顺序不变；新增调度没有新增设备数学kernel",
-                      "既有Diffusers/Torch神经网络VAE明确属于模型计算，不能按媒体辅助工作申报",
-                      "九齿编译后端定向变换及既有第三方基础能力需按实际依赖申报许可范围"],
-            conclusion="未发现本轮新增宿主调度违反给定条款；不能据本地检查保证全部既有第三方能力已获出题方明确许可或代表赛事合规裁定"))
+            findings=["官方入口、比较脚本、固定规格与49次Transformer通过",
+                      "七进程重新计算当前输入，沿用原_decode_clip和拼接计算",
+                      "神经网络VAE属于模型计算，不能按媒体辅助工作豁免",
+                      "九齿编译后端定向变换及既有Diffusers/Torch/rocBLAS/DNN需按真实依赖申报"],
+            conclusion="未发现本轮新增调度减少计算或复用历史答案；第三方依赖与后端许可边界由出题方认定，本地审计不能代替官方裁定"))
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(dict(selected=result["selected_release"], checked_functional_sources=len(resident["source_sha256"]),
-                          checked_media=len(media) + 1, numerical_records=52, stability_requests=32,
-                          trace_json_export_error=result["profiler"]["json_export_error"]), ensure_ascii=False))
+    print(json.dumps(dict(selected_release=release.name, qualified=True,
+        binary_artifacts_checked=result["binary_artifacts_checked"], runtime_sources_checked=result["runtime_sources_checked"],
+        media_checked=20, candidate_mean_seconds=result["wall"]["candidate"]["mean"],
+        rule_review=result["rule_review"]), ensure_ascii=False))
 
 
 if __name__ == "__main__":

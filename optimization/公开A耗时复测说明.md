@@ -1,8 +1,25 @@
 # 官方公开 A 耗时复测说明
 
-## 当前正式默认：行分片归一化 116.976 秒
+## 当前正式默认：七进程VAE 108.155秒
 
-2026-11-28 当前本地默认为 `peer-sharded-norm-f13r1n16`。同一八卡 BW1000 实例的三组完整官方 A 为 **122.526417 → 116.975680 秒，下降 4.530237%**；Transformer 为 **101.170642 → 97.202297 秒，下降 3.922428%**。普通默认 A、A×8/B/C/返回 A、质量、独立重建、实际稳定目录加载、真实模型时间线和独立模型桥 PMC 均通过。全部成片与对应验收版逐字节一致。[完整报告](dcu-kernel-autotune/docs/行分片归一化模型-f13r1n16.md) · [原始资格](dcu-kernel-autotune/docs/peer-sharded-norm-model-f13r1n16-qualified.json) · [选版证明](dcu-kernel-autotune/docs/peer-sharded-norm-model-f13r1n16-selection.json)
+当前选择 `vae-process-7-a02r3n04`，采用已验证Transformer和七进程VAE。新发布目录同实例三组完整A为119.038359→108.155262秒，减少9.142513%；候选样本109.894671/107.346880/107.224234全部保留。正式字段仍为 `wall.candidate.mean`，协议为 `minimax-h3-public-a-vae-process-paired-v1`。不混用后续历史段落的发布目录或协议。
+
+~~~bash
+repo=/public/home/acvduipmem/xsh/songshanbei/submission-xsh
+release=/public/home/acvduipmem/xsh/songshanbei/optimization/dcu-kernel-autotune/validated-build/vae-process-7-a02r3n04
+model=/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/models/MiniMax-H3
+# 定义尚不存在的绝对路径，独占八卡，串行运行。
+bash "$repo/optimization/reproduce-public-a.sh" resident "$release" "$model" "$new_resident_output"
+bash "$repo/optimization/reproduce-public-a.sh" single "$release" "$model" "$new_single_output"
+~~~
+
+`resident` 顺序为off/on/off/on/on/off/off/on，仅切换VAE调度；双方各一次完整预热，正式配对为(2,3)/(5,4)/(6,7)。包含49次Transformer、完整解码、同步和MP4写出。模型加载另列；整个八请求进程时间为 `sequence.process-time.txt`，本轮1832.82秒。`single/process-time.txt` 是新进程启动到退出，已有普通默认入口1042.59秒。首次初始化、profiler运行和稳态请求分别报告。
+
+新账号按[当前最优版本完整构建链](当前最优版本.md#新账号从源码重建)重建，不需要原账号资格视频或历史实验。两参数 `build-vae` 只创建待验组合，不复制原资格或自动宣称相同秒数。完整命令、资源限制和规则边界均以[当前最优版本](当前最优版本.md)为准。以下保留前序记录用于追溯。
+
+## 前一正式版本：行分片归一化 116.976 秒
+
+此前本地默认为 `peer-sharded-norm-f13r1n16`。同一八卡 BW1000 实例的三组完整官方 A 为 **122.526417 → 116.975680 秒，下降 4.530237%**；Transformer 为 **101.170642 → 97.202297 秒，下降 3.922428%**。普通默认 A、A×8/B/C/返回 A、质量、独立重建、实际稳定目录加载、真实模型时间线和独立模型桥 PMC 均通过。全部成片与对应验收版逐字节一致。[完整报告](dcu-kernel-autotune/docs/行分片归一化模型-f13r1n16.md) · [原始资格](dcu-kernel-autotune/docs/peer-sharded-norm-model-f13r1n16-qualified.json) · [选版证明](dcu-kernel-autotune/docs/peer-sharded-norm-model-f13r1n16-selection.json)
 
 ```bash
 repo=/public/home/acvduipmem/xsh/songshanbei/submission-xsh

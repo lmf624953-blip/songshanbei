@@ -10,13 +10,15 @@ usage() {
 用法：
   bash optimization/reproduce-public-a.sh build NEW_WORK_DIR
   bash optimization/reproduce-public-a.sh build-sharded ACCEPTED_PEER_CONFIG NEW_WORK_DIR XMAKE_BINARY
+  bash optimization/reproduce-public-a.sh build-vae SHARDED_RELEASE NEW_RELEASE_DIR
   bash optimization/reproduce-public-a.sh build-vae ACCEPTED_SHARDED_RELEASE QUALIFIED_EXPERIMENT NEW_RELEASE_DIR
   bash optimization/reproduce-public-a.sh resident RELEASE_DIR MODEL_DIR NEW_OUTPUT_DIR
   bash optimization/reproduce-public-a.sh single RELEASE_DIR MODEL_DIR NEW_OUTPUT_DIR
 
 build 从源码生成注意力前序 NEW_WORK_DIR/release，不运行模型。
 build-sharded 在已验收 peer 配置基础上构建行分片归一化，不自动切换默认。
-build-vae 复制已验收组件并整合七进程VAE；需要完整资格实验，不自动切换默认。
+build-vae 只复制组件并整合七进程VAE，不重新编译或切换默认。
+  两参数从重建组件创建待验发布，无需历史实验；三参数核对已有完整资格。
 resident 运行八次完整 A，排除双方各一次预热，汇总三组配对。
 single 用新进程运行一次官方 A，另记进程总墙钟及原入口计时。
 目录均使用绝对路径；NEW_WORK_DIR 和 NEW_OUTPUT_DIR 必须尚不存在。
@@ -62,8 +64,14 @@ case "$mode" in
         exec bash "$project/optimization/dcu-kernel-autotune/candidates/peer-sharded-norm-model/build-release.sh" "$@"
         ;;
     build-vae)
-        [[ $# == 3 ]] || { usage >&2; exit 2; }
-        exec bash "$project/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/package-release.sh" "$@"
+        if [[ $# == 2 ]]; then
+            exec bash "$project/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/bootstrap-release.sh" "$@"
+        elif [[ $# == 3 ]]; then
+            exec bash "$project/optimization/dcu-kernel-autotune/candidates/vae-process-scheduling/package-release.sh" "$@"
+        else
+            usage >&2
+            exit 2
+        fi
         ;;
     resident)
         [[ $# == 3 ]] || { usage >&2; exit 2; }
