@@ -9,3 +9,4 @@ evidence/SHA256SUMS-84s text eol=lf
 references/**/*.json text eol=lf
 references/*.png binary
 references/**/*.mp4 binary
+evidence/SHA256SUMS-acceptance text eol=lf
