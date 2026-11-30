@@ -6,6 +6,7 @@ from functools import wraps
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import resource
 import sys
@@ -61,6 +62,8 @@ def main():
     parser.add_argument("--variants", help="Comma-separated original/candidate/candidate-tf modes, one per request")
     parser.add_argument("--fast-attention-build", type=Path, help="Optional attention-only override for paired complete requests")
     parser.add_argument("--attention-variants", help="Comma-separated base/fast selections, one per request")
+    parser.add_argument("--vae-process-variants",
+                        help="Comma-separated thread/process VAE scheduler per request")
     parser.add_argument("--capture-denoise", action="store_true", help="Save live inputs from the first request; diagnostic timing")
     parser.add_argument("--capture-boundaries", action="store_true", help="Save the first denoising input/output from every request; diagnostic timing")
     parser.add_argument("--check-finite", action="store_true", help="Check all transformer outputs before the scheduler; diagnostic timing")
@@ -76,6 +79,13 @@ def main():
         parser.error("--variants must specify an original/candidate/candidate-tf mode for every request")
     if not control and any(v != "original" for v in variants):
         parser.error("Candidate variants require the native candidate launcher")
+
+    vae_order = args.vae_process_variants.split(",") if args.vae_process_variants else None
+    if vae_order is not None:
+        if len(vae_order) != len(order) or any(v not in {"thread", "process"} for v in vae_order):
+            parser.error("--vae-process-variants requires thread/process for every request")
+        if not control or not hasattr(control, "set_vae_process_enabled") or "original" in variants:
+            parser.error("VAE pairing requires an enabled VAE plugin and candidate requests")
 
     attention_order = args.attention_variants.split(",") if args.attention_variants else ["base"] * len(order)
     if len(attention_order) != len(order) or any(v not in {"base", "fast"} for v in attention_order):
@@ -185,6 +195,9 @@ def main():
             variant = variants[index]
             if control:
                 control.select_variant(variant)
+                if vae_order is not None:
+                    control.set_vae_process_enabled(vae_order[index] == "process")
+                    print(f"[request] video VAE scheduler={vae_order[index]}", flush=True)
                 if attention_order[index] == "fast":
                     control.set_attention_callback(fast_callback)
             counters_before = control.read_counters() if control else {}
@@ -202,6 +215,9 @@ def main():
             started_epoch_ns = time.time_ns()
             started = time.perf_counter()
             _, generation, prepared = entry.prepare_generation_inputs(request, timings)
+            if (vae_order is not None and vae_order[index] == "process"
+                    and os.environ.get("H3_VAE_DIRECT_RGB") == "1"):
+                generation["output_type"] = "h3_mp4_rgb"
             width, height = prepared["first_image"].size
             height, width = resolve_canvas_size(
                 width, height, pipe.canvas_multiple,
@@ -241,6 +257,9 @@ def main():
                 "finite_transformer_calls": finite_calls - finite_before,
                 "media": media,
             }
+            if vae_order is not None:
+                record["vae_scheduler"] = vae_order[index]
+                record["vae_process_stats"] = control.vae_process_stats()
             if args.fast_attention_build:
                 record["attention_variant"] = attention_order[index]
             record["candidate_calls"] = {name: count - counters_before[name]

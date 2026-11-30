@@ -1,0 +1,282 @@
+{
+  "official_results": "https://tools.infinitensor.com/compute/scheduler/#/files?path=wzx-opt-scaler-r6-results-IPBcA7SN%2Fpublic-a-85731-portable-r7",
+  "base_commit": "adecd7404f9a739593948672db07e7c528ecdafb",
+  "overlay_sha256": "ffe3b45668bbe7d3ee802b83300cd98b575a557f12bb9ce06fe83902de1781f3",
+  "device_names": [
+    "BW",
+    "BW",
+    "BW",
+    "BW",
+    "BW",
+    "BW",
+    "BW",
+    "BW"
+  ],
+  "exit_code": 0,
+  "h264_threads": 8,
+  "h264_preset": "default",
+  "scaler_threads": 1,
+  "direct_rgb_handoff": true,
+  "workers": 7,
+  "worker_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "warmup_seconds": 275.03871909715235,
+  "measured_seconds": [
+    83.70970754139125,
+    84.20756629481912,
+    85.82598904334009
+  ],
+  "steady_mean_seconds": 84.58108762651682,
+  "steady_stage_seconds": {
+    "input.files_and_references": 0.2702697130541007,
+    "input.arguments": 6.26776988307635e-05,
+    "compute.condition_encoder": 0.46934190516670543,
+    "input.video_vae_encode": 0.8413508410255114,
+    "compute.h3_transformer": 75.32089573144913,
+    "output.video_vae_decode": 4.307743914425373,
+    "output.audio_vae_decode": 0.2343755712111791,
+    "generation.pipeline_total": 81.7796554133917,
+    "output.media_encode": 2.5301736602559686
+  },
+  "steady_rgb_postprocessing_seconds": 0.05053733333333334,
+  "cpu_limits": [
+    "NPROC=1 RLIMIT_NPROC=128",
+    "pid 115113's current affinity list: 0-127",
+    "cgroup membership unavailable",
+    "cpu.max 12000000 100000",
+    "cpu.stat usage_usec 6729407969",
+    "user_usec 4280260879",
+    "system_usec 2449147089",
+    "nr_periods 278114",
+    "nr_throttled 0",
+    "throttled_usec 0",
+    "cpuset.cpus.effective 0-127",
+    "pids.max 618717",
+    "pids.current 9"
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "wall_seconds": 275.03871909715235,
+      "stages": {
+        "input.files_and_references": 0.051023512147367,
+        "input.arguments": 7.842201739549637e-05,
+        "compute.condition_encoder": 75.06962842214853,
+        "input.video_vae_encode": 4.048010386526585,
+        "compute.h3_transformer": 80.20631513372064,
+        "output.video_vae_decode": 111.15205450262874,
+        "output.audio_vae_decode": 1.965751450508833,
+        "generation.pipeline_total": 272.79857663437724,
+        "output.media_encode": 2.1881180740892887
+      },
+      "transformer_calls": 49,
+      "attention_calls": 19600,
+      "rgb_transfer_seconds": 0.049714,
+      "rgb_postprocess_seconds": 6.5e-05,
+      "worker_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "worker_request_count": 1,
+      "worker_clip_seconds": [
+        16.402119885198772,
+        8.234971794299781,
+        8.212220243178308,
+        8.198367391712964,
+        8.276573768816888,
+        7.631957842968404,
+        7.8581627905368805
+      ],
+      "ssim_percent": 96.62049239441595,
+      "video": {
+        "width": 768,
+        "height": 928,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "audio_effective_samples": 165600
+    },
+    {
+      "index": 1,
+      "wall_seconds": 83.70970754139125,
+      "stages": {
+        "input.files_and_references": 0.03225072845816612,
+        "input.arguments": 5.3340569138526917e-05,
+        "compute.condition_encoder": 0.4261420974507928,
+        "input.video_vae_encode": 0.8437024410814047,
+        "compute.h3_transformer": 75.31772052682936,
+        "output.video_vae_decode": 4.295345047488809,
+        "output.audio_vae_decode": 0.2347260294482112,
+        "generation.pipeline_total": 81.42265831679106,
+        "output.media_encode": 2.2538584927096963
+      },
+      "transformer_calls": 49,
+      "attention_calls": 19600,
+      "rgb_transfer_seconds": 0.050004,
+      "rgb_postprocess_seconds": 6.9e-05,
+      "worker_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "worker_request_count": 2,
+      "worker_clip_seconds": [
+        3.282490970566869,
+        3.2617341252043843,
+        3.261984678916633,
+        3.3574566235765815,
+        3.2778711952269077,
+        3.2608562894165516,
+        3.261317728087306
+      ],
+      "ssim_percent": 96.01831709972082,
+      "video": {
+        "width": 768,
+        "height": 928,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "audio_effective_samples": 165600
+    },
+    {
+      "index": 2,
+      "wall_seconds": 84.20756629481912,
+      "stages": {
+        "input.files_and_references": 0.236809603869915,
+        "input.arguments": 4.912074655294418e-05,
+        "compute.condition_encoder": 0.4686797773465514,
+        "input.video_vae_encode": 0.8400657093152404,
+        "compute.h3_transformer": 75.32425839081407,
+        "output.video_vae_decode": 4.3298766035586596,
+        "output.audio_vae_decode": 0.2337643951177597,
+        "generation.pipeline_total": 81.55320275388658,
+        "output.media_encode": 2.4167417120188475
+      },
+      "transformer_calls": 49,
+      "attention_calls": 19600,
+      "rgb_transfer_seconds": 0.049969,
+      "rgb_postprocess_seconds": 7.9e-05,
+      "worker_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "worker_request_count": 3,
+      "worker_clip_seconds": [
+        3.2575643453747034,
+        3.2623372050002217,
+        3.2627681428566575,
+        3.3729514023289084,
+        3.2735417634248734,
+        3.251715158112347,
+        3.278672187589109
+      ],
+      "ssim_percent": 95.73804810035301,
+      "video": {
+        "width": 768,
+        "height": 928,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "audio_effective_samples": 165600
+    },
+    {
+      "index": 3,
+      "wall_seconds": 85.82598904334009,
+      "stages": {
+        "input.files_and_references": 0.5417488068342209,
+        "input.arguments": 8.55717808008194e-05,
+        "compute.condition_encoder": 0.5132038407027721,
+        "input.video_vae_encode": 0.8402843726798892,
+        "compute.h3_transformer": 75.32070827670395,
+        "output.video_vae_decode": 4.298010092228651,
+        "output.audio_vae_decode": 0.2346362890675664,
+        "generation.pipeline_total": 82.36310516949743,
+        "output.media_encode": 2.919920776039362
+      },
+      "transformer_calls": 49,
+      "attention_calls": 19600,
+      "rgb_transfer_seconds": 0.051324,
+      "rgb_postprocess_seconds": 0.000167,
+      "worker_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "worker_request_count": 4,
+      "worker_clip_seconds": [
+        3.266870019957423,
+        3.2671899059787393,
+        3.257519004866481,
+        3.302696560509503,
+        3.2608468998223543,
+        3.2580417627468705,
+        3.26605305634439
+      ],
+      "ssim_percent": 95.72387747511705,
+      "video": {
+        "width": 768,
+        "height": 928,
+        "fps": 24.0,
+        "codec": "h264",
+        "frames": 124
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "decoded_frames": 162,
+        "decoded_samples": 165888
+      },
+      "audio_effective_samples": 165600
+    }
+  ]
+}

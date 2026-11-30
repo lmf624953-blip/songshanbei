@@ -15,6 +15,7 @@ def snapshot(destination):
     files = []
     for root in (project / "optimization", project / "optimization/adaln"):
         files.extend(p for p in root.iterdir() if p.is_file() and p.suffix in {".py", ".sh", ".cc", ".patch"})
+    files.extend((project / "optimization/vae_process").glob("*.py"))
     files.append(project / "runtime/h3-runtime/sources/InfiniLM/examples/minimax_h3.py")
     records = {}
     for source in sorted(files):
@@ -44,7 +45,9 @@ def snapshot(destination):
                                              "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
         artifacts[name] = {"path": str(build), "artifacts": metadata}
     names = ("H3_PY_ATTENTION_FP32_SCALE", "H3_VAE_DEVICES", "H3_VAE_BATCH", "H3_VAE_CACHE_REPLICAS",
-             "H3_VAE_DETERMINISTIC_ENCODE",
+             "H3_VAE_DETERMINISTIC_ENCODE", "H3_VAE_PROCESS_WORKERS", "H3_VAE_PROCESS_DEVICES",
+             "H3_VAE_SERIAL_WARMUP", "H3_VAE_MEDIA_THREADS",
+             "H3_VAE_RGB_BYTE_TRANSFER", "H3_VAE_RGB_PROFILE", "H3_VAE_DIRECT_RGB",
              "H3_ENCODER_PREFILL", "H3_ENCODER_INITIAL_CACHE", "H3_ENCODER_TP_COUNT", "H3_INDEXED_AUDIT",
              "H3_INDEXED_PAIRED", "H3_BENCH_JIT_CACHE", "H3_NATIVE_CXX_OPTIMIZE",
              "ROCBLAS_TENSILE_LIBPATH", "TRITON_CACHE_DIR", "NINETOOTHED_CACHE_DIR")

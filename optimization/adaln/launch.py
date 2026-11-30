@@ -239,6 +239,18 @@ for registered_name, _, registered_setter, _ in registrations:
 if indexed_build:
     control.set_indexed_callback = indexed_register
 sys.modules[control.__name__] = control
+vae_process_plugin = None
+if process_workers := os.environ.get("H3_VAE_PROCESS_WORKERS"):
+    if vae_type is None:
+        raise RuntimeError("VAE process scheduling requires H3_VAE_DEVICES")
+    sys.path.insert(0, str(here.parent / "vae_process"))
+    from process_runtime import install as install_vae_process
+    vae_process_plugin = install_vae_process(
+        control, int(process_workers), os.environ["H3_VAE_PROCESS_LOG_DIR"])
+    if media_threads := os.environ.get("H3_VAE_MEDIA_THREADS"):
+        from media_runtime import install as install_media
+        install_media(int(media_threads))
+    print("[vae_process] configured workers", process_workers, flush=True)
 entry = here.parents[1] / "runtime/h3-runtime/sources/InfiniLM/examples/minimax_h3.py"
 if os.environ.get("H3_PROFILE_CANDIDATE") == "1":
     entry = here.parent / "profile-entry.py"
@@ -252,6 +264,8 @@ sys.argv[0] = str(entry)
 try:
     runpy.run_path(str(entry), run_name="__main__")
 finally:
+    if vae_process_plugin:
+        vae_process_plugin["close"]()
     optional_counts = {}
     if condition_prefill:
         prefill_set, prefill_count = condition_prefill

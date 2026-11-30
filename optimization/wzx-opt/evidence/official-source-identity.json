@@ -1,0 +1,28 @@
+{
+  "found": true,
+  "environment": {
+    "H3_VAE_DEVICES": "0,1,2,3",
+    "H3_VAE_DETERMINISTIC_ENCODE": "1",
+    "H3_VAE_PROCESS_WORKERS": "7",
+    "H3_VAE_PROCESS_DEVICES": "1,2,3,4,5,6,7",
+    "H3_VAE_SERIAL_WARMUP": "1",
+    "H3_VAE_MEDIA_THREADS": "8",
+    "H3_VAE_RGB_BYTE_TRANSFER": "1",
+    "H3_VAE_RGB_PROFILE": "1",
+    "H3_VAE_DIRECT_RGB": "1",
+    "H3_ENCODER_TP_COUNT": "8",
+    "ROCR_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7"
+  },
+  "source": {
+    "optimization/vae_process/bench.py": "bd5ac80220b6e974690858eeb98a74d2f0c836c66f242c9ce3412e72f851468a",
+    "optimization/vae_process/cache_runtime.py": "e726f0ad50cbc3f48569fc7741cb2d52627c9ca6bab48b1f6abda9c72159f4d6",
+    "optimization/vae_process/media_runtime.py": "231a2019de1273520c2f48cb8aaf9770f086e9226083480be0c73e55f71320ec",
+    "optimization/vae_process/pipe_transport.py": "677fc499fb8eb8a51d491079cbaa8eb0005684e3f383ac5aec46155a62a73fb5",
+    "optimization/vae_process/process_runtime.py": "5c35a87188689ae6b49866b1c74d177f9dde705bbba7c529593294ea04d1ed8f",
+    "optimization/vae_process/rgb_runtime.py": "f16bd30bd232fb3614d32fdc01dce71f3324be3a41fddba4ef9d1dc9302f1401",
+    "optimization/vae_process/worker-entry.py": "ae87911e27a5425c73e5b7e6177d2945410bd47b641c4468213f98bbcecf9907"
+  },
+  "native": "569ce8a1a7c6f90d47388300505a6f210a9818d24bf8e7e4a95af989d169e23a",
+  "torch": "2.9.0",
+  "hip": "6.3.26093"
+}

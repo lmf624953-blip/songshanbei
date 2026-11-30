@@ -13,6 +13,12 @@ model=$(realpath -e -- "$1")
 result=$(realpath -m -- "$2")
 reference=${3:-}
 if [[ -n "$reference" ]]; then reference=$(realpath -e -- "$reference"); fi
+media_threads=${H3_VAE_MEDIA_THREADS:-8}
+direct_rgb=${H3_VAE_DIRECT_RGB:-1}
+if [[ ! "$media_threads" =~ ^[1-9][0-9]*$ || ! "$direct_rgb" =~ ^[01]$ ]]; then
+    printf 'H3_VAE_MEDIA_THREADS must be positive and H3_VAE_DIRECT_RGB must be 0 or 1\n' >&2
+    exit 2
+fi
 test -r "$model/model_index.json"
 test -x "$runtime/.venv/bin/python"
 test -r "$runtime/unified-dog-input/first_frame.png"
@@ -44,12 +50,27 @@ if [[ ! -d "$site/infinicore" ]]; then cp -a "$platform/infinicore" "$site/infin
 install -m 0755 "$platform/_attention_bridge.cpython-311-x86_64-linux-gnu.so" "$runtime/songshan_h3/"
 
 export IFAB_AFS_HOME="$runtime" TMPDIR="$scratch/tmp" PYTHONDONTWRITEBYTECODE=1
+export DTK_ROOT=${DTK_ROOT:-/opt/dtk} SONGSHAN_GCC_ROOT=${SONGSHAN_GCC_ROOT:-/usr} LC_ALL=C
+export LD_LIBRARY_PATH="$DTK_ROOT/dcc/gcvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 ROCR_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 OMP_NUM_THREADS=4
-if [[ -r /opt/dtk/env.sh ]]; then
-    export DTK_ROOT="${DTK_ROOT:-/opt/dtk}" SONGSHAN_GCC_ROOT="${SONGSHAN_GCC_ROOT:-/usr}"
-fi
 source "$runtime/scripts/unified_dog_env.sh"
+
+{
+    date -Is
+    hostname
+    printf 'NPROC=%s RLIMIT_NPROC=%s\n' "$(nproc)" "$(ulimit -u)"
+    taskset -pc $$ || true
+    cat /proc/self/cgroup 2>/dev/null || printf 'cgroup membership unavailable\n'
+    for item in cpu.max cpu.stat cpuset.cpus.effective pids.max pids.current; do
+        if [[ -r /sys/fs/cgroup/$item ]]; then
+            printf '%s ' "$item"
+            cat "/sys/fs/cgroup/$item" 2>/dev/null || printf 'unavailable\n'
+        fi
+    done
+} > "$result/cpu-limits.txt"
 
 common="$scratch/common.env"
 {
@@ -62,12 +83,25 @@ common="$scratch/common.env"
 } > "$common"
 source "$project/optimization/load-candidate-config.sh" "$common"
 export H3_BENCH_JIT_CACHE="$scratch/cache"
-mkdir -- "$H3_BENCH_JIT_CACHE"
+if [[ -n "${H3_VAE_COMPILED_CACHE_SOURCE:-}" ]]; then
+    cache_source=$(realpath -e -- "$H3_VAE_COMPILED_CACHE_SOURCE")
+    test -d "$cache_source/triton"
+    test -d "$cache_source/ninetoothed"
+    mkdir -- "$H3_BENCH_JIT_CACHE"
+    cp -a "$cache_source/triton" "$cache_source/ninetoothed" "$H3_BENCH_JIT_CACHE/"
+    printf '%s\n' "$cache_source" > "$result/compiled-cache-source.txt"
+else
+    mkdir -- "$H3_BENCH_JIT_CACHE"
+fi
 
 export H3_ADALN_BUILD="$native" H3_ATTENTION_AOT_BUILD="$native/attention" H3_SWIGLU_BUILD="$native/swiglu"
 export H3_ATTENTION_OUTPUT_EXCHANGE=1 H3_ATTENTION_QKV_EXCHANGE=1 H3_SEQUENCE_PARALLEL=1 H3_FFN_TP_SIZE=1
-export H3_PACK_PROJECTION_WEIGHTS=1 H3_WIDE_SWIGLU=1 H3_ENCODER_TP_COUNT=4 H3_VAE_DEVICES=0,1,2,3
+export H3_PACK_PROJECTION_WEIGHTS=1 H3_WIDE_SWIGLU=1 H3_ENCODER_TP_COUNT=8 H3_VAE_DEVICES=0,1,2,3
 export H3_PY_ATTENTION_FP32_SCALE=1 H3_ENCODER_INITIAL_CACHE=512 H3_VAE_DETERMINISTIC_ENCODE=1
+export H3_VAE_PROCESS_WORKERS=7 H3_VAE_PROCESS_DEVICES=1,2,3,4,5,6,7
+export H3_VAE_PROCESS_LOG_DIR="$result/workers"
+export H3_VAE_SERIAL_WARMUP=1 H3_VAE_RGB_PROFILE=1 H3_VAE_RGB_BYTE_TRANSFER=1
+export H3_VAE_DIRECT_RGB="$direct_rgb" H3_VAE_MEDIA_THREADS="$media_threads"
 
 python="$runtime/.venv/bin/python"
 torch_lib=$("$python" -c 'import importlib.util; from pathlib import Path; print(Path(importlib.util.find_spec("torch").origin).parent / "lib")')
@@ -79,7 +113,9 @@ grep -F "libinfinicore_cpp_api.so => $native/core/libinfinicore_cpp_api.so" "$re
 "$python" -c 'import torch; assert torch.cuda.device_count() == 8; print([torch.cuda.get_device_name(i) for i in range(8)])' > "$result/eight-devices.txt"
 
 bash "$project/optimization/run-sequence.sh" indexed --out "$result/sequence" --model "$model" \
-    --sequence A,A,A,A > "$result/run.log" 2>&1
+    --sequence A,A,A,A --vae-process-variants process,process,process,process \
+    > "$result/run.log" 2>&1
 "$python" "$release/summarize-public-a.py" "$result/sequence" | tee "$result/timing.json"
 "$python" "$project/optimization/validate-sequence.py" "$result/sequence" \
     --dog-reference "${reference:-$platform/h3-public-a-reference.mp4}" > "$result/validation.log" 2>&1
+"$python" "$release/verify-84s-evidence.py" --run "$result" > "$result/verification.json"

@@ -1,6 +1,6 @@
 # 嵩山杯 MiniMax H3
 
-本分支固定了 InfiniFabric 官方八卡公开 A 三轮均值 **93.707 秒**的 `wzx-opt` 版本。源码增量、预构建产物、复测入口和实测记录集中在同一目录。[wzx-opt 复测说明](optimization/wzx-opt/README.md)
+本分支集成了在 InfiniFabric 官方八卡公开 A 实测均值 **84.581 秒**的运行时增量。完整运行步骤、历史实测归档、源码和依赖校验见 [84.581 秒复现](optimization/wzx-opt/复现-84.581秒.md)。原 93.707 秒的发布资料见 [历史复测](optimization/wzx-opt/README.md)。
 
 决赛 v3 的构建、公开样例验收和长注意力剖析入口见 [v3 复现与剖析](optimization/README.md)。
 
