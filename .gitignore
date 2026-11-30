@@ -17,3 +17,13 @@ benchmarks/reference-comparisons/
 benchmarks/final-r9-reference/
 h3-optimized-*.log
 *.tar.gz
+# Host bindings and downloaded release payloads stay local.
+env/machine.local.sh
+source-cache/
+*.bundle
+*.whl
+.env
+.env.*
+!.env.example
+*.pem
+*.key

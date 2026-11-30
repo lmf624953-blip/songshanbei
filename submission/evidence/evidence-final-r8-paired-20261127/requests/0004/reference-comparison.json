@@ -1,0 +1,63 @@
+{
+  "left": "/public/home/zhanghengyu2/songshan/outputs/public_fl2va/20261126_112744_3816789_legacy/video.mp4",
+  "right": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r8/h3_submission/outputs/final_candidate/1240398/paired/04-restored/video.mp4",
+  "comparison_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/sources/InfiniLM/examples/minimax_h3_compare.py",
+  "source_sha256": "e143c28e4b3acb885662e0aa238aa00ca17cbcc82077f465f2ce57d0f1225590",
+  "local_comparison": true,
+  "organizer_acceptance_passed": false,
+  "video": {
+    "exact": false,
+    "left_metadata": {
+      "width": 1344,
+      "height": 768,
+      "declared_frames": 124,
+      "average_fps": 24.0,
+      "duration_seconds": 5.166666666666667
+    },
+    "right_metadata": {
+      "width": 1344,
+      "height": 768,
+      "declared_frames": 124,
+      "average_fps": 24.0,
+      "duration_seconds": 5.166666666666667
+    },
+    "metadata_size_match": true,
+    "decoded_length_match": true,
+    "left_frames": 124,
+    "right_frames": 124,
+    "shape_mismatches": 0,
+    "different_elements": 280773142,
+    "compared_elements": 383975424,
+    "max_absolute_difference": 237,
+    "mean_absolute_difference": 2.630959058463075,
+    "ssim_match_percent": 96.41922267152438,
+    "ssim_min_percent": 93.4502236477212,
+    "ssim_max_percent": 99.35515443330075,
+    "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+  },
+  "same_input_and_generation_configuration_verified": true,
+  "same_input_and_generation_configuration_except_devices_verified": true,
+  "same_device_configuration_verified": true,
+  "candidate_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reference_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "candidate_video_sha256": "3d40f9d4c22dd24970f209af0d65a35db9afaa64a79f7978e2cd1206ff59212a",
+  "reference_kind": "Independent local PyTorch MATH query-chunk output"
+}

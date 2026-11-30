@@ -1,5 +1,7 @@
 # MiniMax-H3 FL2VA：海光八卡恢复与优化
 
+GitHub 提交分支为 `zhy_opt`。提交文件分类、原始验收视频与日志、离线工程包下载及校验方法见 [提交与下载说明](submission/README.md)。从 GitHub 克隆的源码不含上游源码缓存和离线依赖；全新机器请下载该说明中的完整离线工程包后重建。
+
 工程恢复自 `h3_adaptation_bundle.tar.gz`，面向 BW/gfx936、8×64 GiB、DTK 26.04。
 保留指定 InfiniLM / InfiniCore 模型链路；新增数学通过 NineToothed 编译，不改权重、不量化、不减少生成工作。
 比赛以所给 PDF 为依据，评分为规格 20%、相似度 30%、性能资源 30%、工程质量 20%。

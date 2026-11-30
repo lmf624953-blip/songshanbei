@@ -1,0 +1,91 @@
+{
+  "completed": true,
+  "kind": "Generated evidence only; not reusable inference state",
+  "official_acceptance": false,
+  "reference_kind": "Independent local PyTorch MATH query-chunk output",
+  "original_session": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/session.json",
+  "local_reference_comparisons": {
+    "0": {
+      "matrix_key": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/session.json#0",
+      "ssim_match_percent": 95.64520655002022,
+      "report": "requests/0000/reference-comparison.json"
+    },
+    "4": {
+      "matrix_key": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/session.json#4",
+      "ssim_match_percent": 95.64427431702508,
+      "report": "requests/0004/reference-comparison.json"
+    }
+  },
+  "files": [
+    {
+      "path": "session.json",
+      "role": "Original completed session report, unmodified",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/session.json",
+      "bytes": 1910346,
+      "sha256": "bce17c2428926109785d0850672f5b902965befd609486cf6fc3d73223f71192"
+    },
+    {
+      "path": "requests/0000/video.mp4",
+      "role": "Generated output; never an inference input",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/case-0000/video.mp4",
+      "bytes": 960744,
+      "sha256": "be43239452273c9eba7000c5912bf50f027466049fd1c04f2e826f93eba9066e"
+    },
+    {
+      "path": "requests/0001/video.mp4",
+      "role": "Generated output; never an inference input",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/case-0001/video.mp4",
+      "bytes": 374475,
+      "sha256": "17966a024c6457085ac6ae0a07a6e34c5d71873548306a25619564c790940757"
+    },
+    {
+      "path": "requests/0002/video.mp4",
+      "role": "Generated output; never an inference input",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/case-0002/video.mp4",
+      "bytes": 620710,
+      "sha256": "fae4a0cbf4ce39f3f77de315b81b38e7db0af90eab7aa9cbe79d3f7ba7207c52"
+    },
+    {
+      "path": "requests/0003/video.mp4",
+      "role": "Generated output; never an inference input",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/case-0003/video.mp4",
+      "bytes": 608161,
+      "sha256": "17d81b28894ba2de2e88b424ca80cdcff127db7712ec17348a5826b1e5434b39"
+    },
+    {
+      "path": "requests/0004/video.mp4",
+      "role": "Generated output; never an inference input",
+      "original_source": "/work1/share/sugonhpcapp01/zhanghengyu/songshanbei/runtime/offline-integrated-candidate-20261127-r9/h3_submission/outputs/submission_candidate/1245975/case-0004/video.mp4",
+      "bytes": 961433,
+      "sha256": "1cfc680bf7a10ea67d2427413ec1aa0d8738df74ede12c533cdbd26d1a94a0c9"
+    },
+    {
+      "path": "requests/0000/reference-comparison.json",
+      "role": "Unmodified local reference comparison report",
+      "original_source": "/public/home/zhanghengyu2/songshan/benchmarks/final-r9-reference/reference-comparisons/53f6e9477725e86107fa.json",
+      "bytes": 1993,
+      "sha256": "26f2295796ec26cbe76e906359b6bdbd0194b87ccd0b37d5a52cb363983ca483"
+    },
+    {
+      "path": "requests/0004/reference-comparison.json",
+      "role": "Unmodified local reference comparison report",
+      "original_source": "/public/home/zhanghengyu2/songshan/benchmarks/final-r9-reference/reference-comparisons/a37e240fd50e7cc7b621.json",
+      "bytes": 1992,
+      "sha256": "78fe776781623f10508a94d7171d761aa4d8f4ca5b98e7e994450ba79e1bca01"
+    },
+    {
+      "path": "logs/0000-final-entry-1245975.log",
+      "role": "Original execution/build log",
+      "original_source": "/public/home/zhanghengyu2/songshan/logs/final-entry-1245975.log",
+      "bytes": 816582,
+      "sha256": "a1ac23a8e26172ca0b4b0e0987e62d4ef9ff6ce761e2d931e412b87eb33f822e"
+    },
+    {
+      "path": "logs/0001-archive-offline-rebuild-1244714.log",
+      "role": "Original execution/build log",
+      "original_source": "/public/home/zhanghengyu2/songshan/logs/archive-offline-rebuild-1244714.log",
+      "bytes": 332796,
+      "sha256": "25749b3c181dae59cb41d9d5cabce5dbcc9249fc1154b85360e84ac2b281823a"
+    }
+  ]
+}
