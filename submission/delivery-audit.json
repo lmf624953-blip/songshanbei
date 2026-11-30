@@ -1,0 +1,17 @@
+{
+  "source_snapshot": "923299100cd520d4aecd0f4048ba532327088b9e",
+  "critical_source_files_verified_unchanged": 266,
+  "selected_evidence_groups_verified": 2,
+  "selected_evidence_files_verified": 24,
+  "selected_evidence_videos": 11,
+  "git_tracked_credential_pattern_matches": [],
+  "offline_archive": {
+    "sha256": "77eddcfc91151c9a2c43d1d957b99ac5be77527efca5d3c92834ec6ce4e2a97d",
+    "bytes": 1980299012,
+    "text_files_checked": 5652,
+    "members": 18222,
+    "credential_pattern_matches": []
+  },
+  "device_inference_rerun": false,
+  "note": "Delivery audit only. Historical device validation is recorded in benchmarks/final-release-validation-20261127.json."
+}

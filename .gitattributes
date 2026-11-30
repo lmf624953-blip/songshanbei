@@ -1,3 +1,5 @@
 # Preserve verbatim third-party notices and unified-diff context lines.
 licenses/pytorch-LICENSE.txt -whitespace
 experiments/ninetoothed/*.patch -whitespace
+# Preserve original evidence logs byte for byte for manifest verification.
+submission/evidence/**/logs/*.log -whitespace
