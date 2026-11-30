@@ -27,3 +27,6 @@ source-cache/
 !.env.example
 *.pem
 *.key
+# Preserve the selected original run logs shipped as submission evidence.
+!/submission/evidence/*/logs/
+!/submission/evidence/*/logs/*.log
