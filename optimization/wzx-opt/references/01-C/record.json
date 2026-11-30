@@ -1,0 +1,39 @@
+{
+  "case": "C",
+  "index": 1,
+  "first_frame_sha256": "6126f6e95e87abcd5a4d810ef8ca9bf1ada520fa053d9fa5460eb139d49323a7",
+  "last_frame_sha256": "3f34cc71734b96b3ea830886bbe2532e874a819019e7f293f96d2ce2e338b2f4",
+  "transformer_calls": 49,
+  "media": {
+    "media_readable": true,
+    "video": {
+      "width": 768,
+      "height": 768,
+      "fps": 24.0,
+      "codec": "h264",
+      "frames": 124
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 32000,
+      "channels": 2,
+      "decoded_frames": 162,
+      "decoded_samples": 165888
+    },
+    "video_specs_passed": true,
+    "similarity_evaluated": false,
+    "competition_validation_passed": false
+  },
+  "command_options": {
+    "task": "fl2va",
+    "text": "A small sailboat moves to the right across the water under a bright sun.",
+    "steps": 50,
+    "num_frames": 124,
+    "seed": 42,
+    "height": null,
+    "width": null,
+    "legacy": true,
+    "first_frame": "square-first-frame.png",
+    "last_frame": "square-last-frame.png"
+  }
+}

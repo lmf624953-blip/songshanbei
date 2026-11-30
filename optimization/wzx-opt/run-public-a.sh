@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
+shape_regression=0
+if [[ ${1:-} == --shape-regression ]]; then
+    shape_regression=1
+    shift
+fi
 if [[ $# -lt 2 || $# -gt 3 ]]; then
-    printf '用法: bash optimization/wzx-opt/run-public-a.sh MODEL_DIR NEW_OUTPUT_DIR [REFERENCE_MP4]\n' >&2
+    printf 'Usage: bash %s [--shape-regression] MODEL_DIR NEW_OUTPUT_DIR [REFERENCE_MP4]\n' "$0" >&2
     exit 2
 fi
 
@@ -15,15 +20,38 @@ reference=${3:-}
 if [[ -n "$reference" ]]; then reference=$(realpath -e -- "$reference"); fi
 media_threads=${H3_VAE_MEDIA_THREADS:-8}
 direct_rgb=${H3_VAE_DIRECT_RGB:-1}
-if [[ ! "$media_threads" =~ ^[1-9][0-9]*$ || ! "$direct_rgb" =~ ^[01]$ ]]; then
-    printf 'H3_VAE_MEDIA_THREADS must be positive and H3_VAE_DIRECT_RGB must be 0 or 1\n' >&2
+capture_vram=${H3_CAPTURE_VRAM:-0}
+if [[ ! "$media_threads" =~ ^[1-9][0-9]*$ || ! "$direct_rgb" =~ ^[01]$
+    || ! "$capture_vram" =~ ^[01]$ ]]; then
+    printf 'H3_VAE_MEDIA_THREADS must be positive; H3_VAE_DIRECT_RGB and H3_CAPTURE_VRAM must be 0 or 1\n' >&2
     exit 2
 fi
 test -r "$model/model_index.json"
 test -x "$runtime/.venv/bin/python"
 test -r "$runtime/unified-dog-input/first_frame.png"
 mkdir -- "$result"
-trap 'status=$?; printf "%s\n" "$status" > "$result/exit-code"' EXIT
+sampler=
+stop_sampler() {
+    if [[ -n "$sampler" ]]; then
+        touch "$result/vram-finished"
+        if ! wait "$sampler"; then
+            printf 'VRAM sampler failed; see %s/vram.log\n' "$result" >&2
+        fi
+        sampler=
+    fi
+}
+trap 'status=$?; stop_sampler; printf "%s\n" "$status" > "$result/exit-code"' EXIT
+
+cases=A,A,A,A
+sample_images=()
+reference_checks=()
+if (( shape_regression )); then
+    cases=A,B,C,A
+    references="$release/references"
+    (cd "$references" && sha256sum -c SHA256SUMS) > "$result/regression-reference-check.txt"
+    sample_images=(--sample-image-dir "$references")
+    reference_checks=(--square-reference "$references/00-B" --last-frame-reference "$references/01-C")
+fi
 
 archives="$release/artifacts"
 (cd "$archives" && sha256sum -c SHA256SUMS) > "$result/archive-check.txt"
@@ -112,10 +140,19 @@ if grep -Fq 'not found' "$result/native-linkage.txt"; then cat "$result/native-l
 grep -F "libinfinicore_cpp_api.so => $native/core/libinfinicore_cpp_api.so" "$result/native-linkage.txt"
 "$python" -c 'import torch; assert torch.cuda.device_count() == 8; print([torch.cuda.get_device_name(i) for i in range(8)])' > "$result/eight-devices.txt"
 
+if (( capture_vram )); then
+    "$python" "$project/optimization/sample-vram.py" --output "$result/vram.jsonl" \
+        --until "$result/vram-finished" --interval 5 > "$result/vram.log" 2>&1 &
+    sampler=$!
+fi
 bash "$project/optimization/run-sequence.sh" indexed --out "$result/sequence" --model "$model" \
-    --sequence A,A,A,A --vae-process-variants process,process,process,process \
+    --sequence "$cases" --vae-process-variants process,process,process,process "${sample_images[@]}" \
     > "$result/run.log" 2>&1
-"$python" "$release/summarize-public-a.py" "$result/sequence" | tee "$result/timing.json"
+stop_sampler
+if (( ! shape_regression )); then
+    "$python" "$release/summarize-public-a.py" "$result/sequence" | tee "$result/timing.json"
+fi
 "$python" "$project/optimization/validate-sequence.py" "$result/sequence" \
-    --dog-reference "${reference:-$platform/h3-public-a-reference.mp4}" > "$result/validation.log" 2>&1
+    --dog-reference "${reference:-$platform/h3-public-a-reference.mp4}" \
+    "${reference_checks[@]}" > "$result/validation.log" 2>&1
 "$python" "$release/verify-84s-evidence.py" --run "$result" > "$result/verification.json"

@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import resource
+from shutil import copyfile
 import sys
 import time
 
@@ -58,6 +59,7 @@ def main():
     parser.add_argument("--model", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--sequence", default="A,B,A,A,A")
+    parser.add_argument("--sample-image-dir", type=Path, help="Use fixed square first/last PNGs for B and C")
     parser.add_argument("--legacy", action="store_true")
     parser.add_argument("--variants", help="Comma-separated original/candidate/candidate-tf modes, one per request")
     parser.add_argument("--fast-attention-build", type=Path, help="Optional attention-only override for paired complete requests")
@@ -73,6 +75,8 @@ def main():
     order = args.sequence.split(",")
     if not order or any(case not in {"A", "B", "C"} for case in order):
         parser.error("--sequence must contain only comma-separated A, B and C")
+    if args.sample_image_dir is not None and not {"B", "C"}.intersection(order):
+        parser.error("--sample-image-dir requires B or C in the request sequence")
     control = sys.modules.get("songshan_candidate_control")
     variants = args.variants.split(",") if args.variants else ["candidate" if control else "original"] * len(order)
     if len(variants) != len(order) or any(v not in {"original", "candidate", "candidate-tf", "candidate-no-reducecast", "candidate-tf-no-reducecast", "candidate-tf-no-encodercast", "candidate-tf-no-tf-reducecast"} for v in variants):
@@ -126,12 +130,17 @@ def main():
         capture_reset = install_capture(out / "boundary-captures", steps=(1,))
     first_frame = RUNTIME / "unified-dog-input/first_frame.png"
     second_frame = out / "square-first-frame.png"
-    if {"B", "C"} & set(order):
-        make_square_case(second_frame)
     last_frame = out / "square-last-frame.png"
-    if "C" in order:
-        with Image.open(second_frame) as image:
-            ImageChops.offset(image, 64, 0).save(last_frame)
+    if args.sample_image_dir is not None:
+        copyfile(args.sample_image_dir / second_frame.name, second_frame)
+        if "C" in order:
+            copyfile(args.sample_image_dir / last_frame.name, last_frame)
+    else:
+        if {"B", "C"} & set(order):
+            make_square_case(second_frame)
+        if "C" in order:
+            with Image.open(second_frame) as image:
+                ImageChops.offset(image, 64, 0).save(last_frame)
     cases = {
         "A": (first_frame, "A dog falls asleep", None),
         "B": (second_frame, "A small sailboat moves across the water under a bright sun.", None),

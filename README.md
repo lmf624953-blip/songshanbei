@@ -1,6 +1,6 @@
 # 嵩山杯 MiniMax H3
 
-本分支集成了在 InfiniFabric 官方八卡公开 A 实测均值 **84.581 秒**的运行时增量。完整运行步骤、历史实测归档、源码和依赖校验见 [84.581 秒复现](optimization/wzx-opt/复现-84.581秒.md)。原 93.707 秒的发布资料见 [历史复测](optimization/wzx-opt/README.md)。
+本分支集成了在 InfiniFabric 官方八卡公开 A 实测均值 **84.581 秒**的运行时增量。完整运行步骤、历史实测归档、源码和依赖校验见 [84.581 秒复现](optimization/wzx-opt/复现-84.581秒.md)。[验收与答辩复现](optimization/wzx-opt/验收与答辩复现.md) 包含多输入和整卡显存记录步骤。原 93.707 秒的发布资料见 [历史复测](optimization/wzx-opt/README.md)。
 
 决赛 v3 的构建、公开样例验收和长注意力剖析入口见 [v3 复现与剖析](optimization/README.md)。
 

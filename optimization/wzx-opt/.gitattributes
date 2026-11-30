@@ -4,3 +4,8 @@
 *.patch -text
 *.tar.gz binary
 SHA256SUMS text eol=lf
+evidence/*.json text eol=lf
+evidence/SHA256SUMS-84s text eol=lf
+references/**/*.json text eol=lf
+references/*.png binary
+references/**/*.mp4 binary

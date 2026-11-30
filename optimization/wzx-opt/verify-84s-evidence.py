@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the archived measurement or a new public-A run."""
+"""Check the archived measurement, public A, or the mixed-input regression."""
 
 import argparse
 import ast
@@ -19,12 +19,14 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_sample(index, transformer, attention, video, audio, samples, ssim):
+def check_sample(index, transformer, attention, video, audio, samples, ssim, case="A"):
     prefix = f"Request {index}"
-    require((transformer, attention) == (49, 19600), f"{prefix}: unexpected workload")
+    require(transformer == 49 and (attention == 19600 if case == "A" else attention > 0),
+            f"{prefix}: unexpected workload")
+    height = 928 if case == "A" else 768
     require(
         (video["width"], video["height"], video["frames"], video["fps"], video["codec"])
-        == (768, 928, 124, 24, "h264"),
+        == (768, height, 124, 24, "h264"),
         f"{prefix}: unexpected video specification",
     )
     require(
@@ -71,26 +73,32 @@ def verify_archive(receipt_path):
 
 
 def verify_run(root):
-    timing = read_json(root / "timing.json")
     sequence = root / "sequence"
+    complete = read_json(sequence / "complete.json")
+    cases = complete["sequence"]
+    public_a = cases == ["A"] * 4
+    require(public_a or cases == ["A", "B", "C", "A"], "Unexpected request sequence")
     comparisons = read_json(sequence / "sequence-validation.json")
     manifest = read_json(sequence / "source/manifest.json")
     devices = ast.literal_eval((root / "eight-devices.txt").read_text())
     require(len(devices) == 8, "Expected eight visible devices")
-    require(len(comparisons) == 4, "Expected one warmup and three comparisons")
+    require(len(comparisons) == 4, "Expected four independent comparisons")
     log = (root / "run.log").read_text(encoding="utf-8", errors="replace").splitlines()
-    require("[vae_process] worker exits [0, 0, 0, 0, 0, 0, 0]" in log,
-            "Seven VAE workers must exit cleanly")
+    exits = [line for line in log if line.startswith("[vae_process] worker exits ")]
+    require(exits and all(line == "[vae_process] worker exits [0, 0, 0, 0, 0, 0, 0]" for line in exits),
+            "Each pool of seven VAE workers must exit cleanly")
     handoffs = [line for line in log if line.startswith("[vae_rgb_encoder] direct=")]
     direct_rgb = manifest["environment"]["H3_VAE_DIRECT_RGB"] == "1"
     require(handoffs == (["[vae_rgb_encoder] direct=1"] * 4 if direct_rgb else []),
-            "RGB handoff records do not match the public-A configuration")
+            "RGB handoff records do not match the run configuration")
 
-    times, similarity = [], []
-    for index, comparison in enumerate(comparisons):
-        row = read_json(sequence / f"{index:02d}-A/record.json")
+    vram_path = root / "vram.jsonl"
+    samples = [json.loads(line) for line in vram_path.read_text().splitlines()] if vram_path.is_file() else []
+    requests = []
+    for index, (case, comparison) in enumerate(zip(cases, comparisons, strict=True)):
+        row = read_json(sequence / f"{index:02d}-{case}/record.json")
         require(row["index"] == comparison["index"] == index
-                and row["case"] == comparison["case"] == "A", f"Unexpected request {index}")
+                and row["case"] == comparison["case"] == case, f"Unexpected request {index}")
         options = row["command_options"]
         require((options["steps"], options["num_frames"], options["seed"]) == (50, 124, 42),
                 f"Request {index}: unexpected generation configuration")
@@ -110,21 +118,49 @@ def verify_run(root):
                 and video["decoded_length_match"] and video["right_frames"] == 124
                 and audio["sample_length_match"],
                 f"Request {index}: independent reference check failed")
-        check_sample(index, row["transformer_calls"], row["candidate_calls"]["attention"],
+        attention = row["candidate_calls"]["attention"]
+        check_sample(index, row["transformer_calls"], attention,
                      media["video"], media["audio"], audio["candidate_samples"],
-                     video["ssim_match_percent"])
-        times.append(row["wall_seconds"])
-        similarity.append(video["ssim_match_percent"])
-    check_times(times, timing)
-    return {
-        "steady_mean_seconds": timing["steady_mean_seconds"],
-        "warmup_seconds": times[0],
-        "measured_seconds": times[1:],
-        "ssim_percent": similarity,
+                     video["ssim_match_percent"], case)
+        requests.append({
+            "index": index, "case": case, "wall_seconds": row["wall_seconds"],
+            "stages": row["stage_seconds"], "ssim_percent": video["ssim_match_percent"],
+            "media": media, "audio_effective_samples": audio["candidate_samples"],
+            "transformer_calls": row["transformer_calls"], "attention_calls": attention,
+            "worker_devices": pool["devices"], "worker_request_count": pool["requests"],
+            "sampled_vram": request_vram(samples, row),
+        })
+    times = [row["wall_seconds"] for row in requests]
+    require(all(math.isfinite(t) and t > 0 for t in times), "Invalid request time")
+    report = {
+        "sequence": cases,
         "devices": devices,
         "direct_rgb_handoff": direct_rgb,
         "worker_exits": [0] * 7,
+        "worker_pool_count": len(exits),
+        "model_load_seconds": complete["model_load_seconds"],
+        "requests": requests,
     }
+    if public_a:
+        timing = read_json(root / "timing.json")
+        check_times(times, timing)
+        report.update(
+            steady_mean_seconds=timing["steady_mean_seconds"], warmup_seconds=times[0],
+            measured_seconds=times[1:], ssim_percent=[row["ssim_percent"] for row in requests],
+        )
+    return report
+
+
+def request_vram(samples, row):
+    matching = [sample["used_mib"] for sample in samples
+                if row["started_epoch_ns"] <= sample["epoch_ns"] <= row["finished_epoch_ns"]]
+    if not matching:
+        return None
+    devices = matching[0].keys()
+    require(len(devices) == 8 and all(sample.keys() == devices for sample in matching),
+            "VRAM sampler did not report the same eight devices")
+    return {"samples": len(matching),
+            "device_peak_mib": {device: max(sample[device] for sample in matching) for device in devices}}
 
 
 def main():
@@ -136,7 +172,7 @@ def main():
     try:
         result = verify_archive(args.archive) if args.archive else verify_run(args.run)
     except (OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
-        parser.exit(1, f"Public A verification failed: {error}\n")
+        parser.exit(1, f"Inference verification failed: {error}\n")
     print(json.dumps(result, indent=2))
 
 
