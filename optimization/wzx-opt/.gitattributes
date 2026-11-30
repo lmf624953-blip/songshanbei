@@ -1,0 +1,6 @@
+*.amdgcn text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.patch -text
+*.tar.gz binary
+SHA256SUMS text eol=lf

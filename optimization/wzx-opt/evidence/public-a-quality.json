@@ -1,0 +1,218 @@
+[
+  {
+    "case": "A",
+    "index": 0,
+    "variant": "candidate",
+    "wall_seconds": 175.90088893007487,
+    "comparison": {
+      "exact": false,
+      "left_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 219787268,
+      "compared_elements": 265125888,
+      "max_absolute_difference": 202,
+      "mean_absolute_difference": 4.2501593243131355,
+      "ssim_match_percent": 96.47603255529006,
+      "ssim_min_percent": 94.47144080320167,
+      "ssim_max_percent": 98.65212277335543,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "audio_comparison": {
+      "sample_rate": 32000,
+      "channels": 2,
+      "reference_samples": 165600,
+      "candidate_samples": 165600,
+      "sample_length_match": true,
+      "compared_samples": 165600,
+      "reference_rms": 0.02377996799385366,
+      "candidate_rms": 0.024768638848718928,
+      "max_absolute_error": 0.04572188854217529,
+      "mean_absolute_error": 0.0004420504455366834,
+      "rmse": 0.002002846233218582,
+      "snr_db": 21.49127315524174,
+      "correlation": 0.9974245032834083,
+      "reference_peak": 0.49875763058662415,
+      "candidate_peak": 0.5354617834091187,
+      "note": "AAC 解码后逐样本比较，受编码及生成波动影响；没有人为对齐、重采样搜索或相位调整。"
+    }
+  },
+  {
+    "case": "A",
+    "index": 1,
+    "variant": "candidate",
+    "wall_seconds": 94.12108913436532,
+    "comparison": {
+      "exact": false,
+      "left_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 219787268,
+      "compared_elements": 265125888,
+      "max_absolute_difference": 202,
+      "mean_absolute_difference": 4.2501593243131355,
+      "ssim_match_percent": 96.47603255529006,
+      "ssim_min_percent": 94.47144080320167,
+      "ssim_max_percent": 98.65212277335543,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "audio_comparison": {
+      "sample_rate": 32000,
+      "channels": 2,
+      "reference_samples": 165600,
+      "candidate_samples": 165600,
+      "sample_length_match": true,
+      "compared_samples": 165600,
+      "reference_rms": 0.02377996799385366,
+      "candidate_rms": 0.024768638848718928,
+      "max_absolute_error": 0.04572188854217529,
+      "mean_absolute_error": 0.0004420504455366834,
+      "rmse": 0.002002846233218582,
+      "snr_db": 21.49127315524174,
+      "correlation": 0.9974245032834083,
+      "reference_peak": 0.49875763058662415,
+      "candidate_peak": 0.5354617834091187,
+      "note": "AAC 解码后逐样本比较，受编码及生成波动影响；没有人为对齐、重采样搜索或相位调整。"
+    }
+  },
+  {
+    "case": "A",
+    "index": 2,
+    "variant": "candidate",
+    "wall_seconds": 94.25088493712246,
+    "comparison": {
+      "exact": false,
+      "left_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 219787268,
+      "compared_elements": 265125888,
+      "max_absolute_difference": 202,
+      "mean_absolute_difference": 4.2501593243131355,
+      "ssim_match_percent": 96.47603255529006,
+      "ssim_min_percent": 94.47144080320167,
+      "ssim_max_percent": 98.65212277335543,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "audio_comparison": {
+      "sample_rate": 32000,
+      "channels": 2,
+      "reference_samples": 165600,
+      "candidate_samples": 165600,
+      "sample_length_match": true,
+      "compared_samples": 165600,
+      "reference_rms": 0.02377996799385366,
+      "candidate_rms": 0.024768638848718928,
+      "max_absolute_error": 0.04572188854217529,
+      "mean_absolute_error": 0.0004420504455366834,
+      "rmse": 0.002002846233218582,
+      "snr_db": 21.49127315524174,
+      "correlation": 0.9974245032834083,
+      "reference_peak": 0.49875763058662415,
+      "candidate_peak": 0.5354617834091187,
+      "note": "AAC 解码后逐样本比较，受编码及生成波动影响；没有人为对齐、重采样搜索或相位调整。"
+    }
+  },
+  {
+    "case": "A",
+    "index": 3,
+    "variant": "candidate",
+    "wall_seconds": 92.74844889808446,
+    "comparison": {
+      "exact": false,
+      "left_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "right_metadata": {
+        "width": 768,
+        "height": 928,
+        "declared_frames": 124,
+        "average_fps": 24.0,
+        "duration_seconds": 5.166666666666667
+      },
+      "metadata_size_match": true,
+      "decoded_length_match": true,
+      "left_frames": 124,
+      "right_frames": 124,
+      "shape_mismatches": 0,
+      "different_elements": 219787268,
+      "compared_elements": 265125888,
+      "max_absolute_difference": 202,
+      "mean_absolute_difference": 4.2501593243131355,
+      "ssim_match_percent": 96.47603255529006,
+      "ssim_min_percent": 94.47144080320167,
+      "ssim_max_percent": 98.65212277335543,
+      "ssim_method": "grayscale frames scaled to at most 512 pixels per side"
+    },
+    "audio_comparison": {
+      "sample_rate": 32000,
+      "channels": 2,
+      "reference_samples": 165600,
+      "candidate_samples": 165600,
+      "sample_length_match": true,
+      "compared_samples": 165600,
+      "reference_rms": 0.02377996799385366,
+      "candidate_rms": 0.024768638848718928,
+      "max_absolute_error": 0.04572188854217529,
+      "mean_absolute_error": 0.0004420504455366834,
+      "rmse": 0.002002846233218582,
+      "snr_db": 21.49127315524174,
+      "correlation": 0.9974245032834083,
+      "reference_peak": 0.49875763058662415,
+      "candidate_peak": 0.5354617834091187,
+      "note": "AAC 解码后逐样本比较，受编码及生成波动影响；没有人为对齐、重采样搜索或相位调整。"
+    }
+  }
+]

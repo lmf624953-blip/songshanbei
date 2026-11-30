@@ -1,0 +1,1021 @@
+diff --git a/csrc/engine/distributed/communication_group.cpp b/csrc/engine/distributed/communication_group.cpp
+index f0f9c98..de6df29 100644
+--- a/csrc/engine/distributed/communication_group.cpp
++++ b/csrc/engine/distributed/communication_group.cpp
+@@ -2,8 +2,10 @@
+ #include "../../utils.hpp"
+ #include "tcp_rendezvous.hpp"
+ 
++#include <cstdlib>
+ #include <exception>
+ #include <stdexcept>
++#include <string_view>
+ #include <thread>
+ 
+ namespace infinilm::engine::distributed {
+@@ -21,6 +23,14 @@ CommunicationGroup::CommunicationGroup(const DistConfig &dist_config, infinicore
+     }
+ 
+     size_t world_size = dist_config_.tp_device_ids.size();
++    const char *ffn_tp = std::getenv("H3_FFN_TP_SIZE");
++    if (ffn_tp && world_size == 8 && dist_config_.pp_size == 1 && device_type_ == infinicore::Device::Type::HYGON) {
++        const std::string_view value(ffn_tp);
++        if (value != "1" && value != "2" && value != "4" && value != "8") {
++            throw std::invalid_argument("H3_FFN_TP_SIZE must be 1, 2, 4 or 8");
++        }
++        if (value != "8") ffn_tp_size_ = value.front() - '0';
++    }
+     size_t device_count = infinicore::context::getDeviceCount(device_type);
+     if (device_count < world_size) {
+         throw std::runtime_error("infinilm::engine::distributed::CommunicationGroup error, world size is larger than the number of available GPUs. world size: " + std::to_string(world_size) + ", device count: " + std::to_string(device_count));
+@@ -40,6 +50,24 @@ CommunicationGroup::CommunicationGroup(const DistConfig &dist_config, infinicore
+             dist_config_.pp_stage,
+             world_size);
+     }
++    if (ffn_tp_size_ > 1) {
++        ffn_communicators_.resize(world_size, nullptr);
++        try {
++            for (size_t first = 0; first < world_size; first += ffn_tp_size_) {
++                RUN_INFINI(infinicclCommInitAll(static_cast<infiniDevice_t>(device_type_),
++                                              ffn_communicators_.data() + first, ffn_tp_size_,
++                                              dist_config.tp_device_ids.data() + first));
++            }
++        } catch (...) {
++            for (auto comm : ffn_communicators_) {
++                if (comm != nullptr) infinicclCommDestroy(comm);
++            }
++            for (auto comm : communicators_) {
++                if (comm != nullptr) infinicclCommDestroy(comm);
++            }
++            throw;
++        }
++    }
+     if (dist_config_.pp_size > 1) {
+         // Bootstrap one InfiniCCL unique ID across nodes over a short-lived TCP
+         // rendezvous. The resulting world communicator is independent of TCP
+@@ -105,6 +133,10 @@ RankInfo CommunicationGroup::get_rank_info(int rank) const {
+     info.tp_rank = rank;
+     info.device = infinicore::Device(device_type_, dist_config_.tp_device_ids[rank]);
+     info.comm = communicators_[rank];
++    info.ffn_tp_size = ffn_tp_size_;
++    if (ffn_tp_size_ > 1) {
++        info.ffn_comm = ffn_communicators_[rank];
++    }
+     info.pp_size = dist_config_.pp_size;
+     info.pp_stage = dist_config_.pp_stage;
+     info.world_size = dist_config_.pp_size * info.tp_size;
+@@ -118,6 +150,9 @@ int CommunicationGroup::get_world_size() const {
+ }
+ 
+ CommunicationGroup::~CommunicationGroup() {
++    for (auto comm : ffn_communicators_) {
++        if (comm != nullptr) infinicclCommDestroy(comm);
++    }
+     if (communicators_.size() > 1) {
+         for (auto &comm : communicators_) {
+             infinicclCommDestroy(comm);
+diff --git a/csrc/engine/distributed/communication_group.hpp b/csrc/engine/distributed/communication_group.hpp
+index 4929920..990fd30 100644
+--- a/csrc/engine/distributed/communication_group.hpp
++++ b/csrc/engine/distributed/communication_group.hpp
+@@ -20,6 +20,8 @@ struct RankInfo {
+     int tp_rank;
+     // Local communicator for current node
+     infinicclComm_t comm;
++    int ffn_tp_size = 0;
++    infinicclComm_t ffn_comm = nullptr;
+     // Inter-node pipeline parallelism size
+     int pp_size;
+     // Inter-node pipeline parallelism stage number of this node
+@@ -73,6 +75,8 @@ protected:
+     infinicore::Device::Type device_type_;
+     std::vector<infinicclComm_t> communicators_;
+     std::vector<infinicclComm_t> world_communicators_;
++    int ffn_tp_size_ = 0;
++    std::vector<infinicclComm_t> ffn_communicators_;
+ };
+ 
+ } // namespace infinilm::engine::distributed
+diff --git a/csrc/layers/linear/base_linear.cpp b/csrc/layers/linear/base_linear.cpp
+index dc4c77f..b8639b3 100644
+--- a/csrc/layers/linear/base_linear.cpp
++++ b/csrc/layers/linear/base_linear.cpp
+@@ -1,5 +1,7 @@
+ #include "base_linear.hpp"
++#include "../quantization/none_quantization.hpp"
+ #include "infinicore/ops.hpp"
++#include "infinicore/ops/linear.hpp"
+ #include <spdlog/spdlog.h>
+ 
+ namespace infinilm::nn {
+@@ -33,6 +35,12 @@ BaseLinear::BaseLinear(size_t in_features, size_t out_features,
+ }
+ 
+ infinicore::Tensor BaseLinear::compute_linear(infinicore::Tensor &input) const {
++    if (pack_bf16_weight_) {
++        auto packed_weight = weight()->permute({1, 0});
++        if (packed_weight->is_contiguous()) {
++            return infinicore::op::linear_packed(input->contiguous(), packed_weight, std::nullopt, alpha_);
++        }
++    }
+     // Build params map from direct parameters only (not state_dict which uses a
+     // static local and is not thread-safe across RankWorker threads).
+     infinilm::quantization::ParamsMap params;
+@@ -72,8 +80,20 @@ void BaseLinear::process_weights_after_loading() {
+ 
+     auto new_quant = quantization_->process_weights_after_loading(params, device_, split_dim_);
+     if (!new_quant) {
++        if (pack_bf16_weight_) {
++            auto weight_param = parameters_.find("weight");
++            if (has_bias_ || dtype_ != infinicore::DataType::BF16 || weight_param == parameters_.end()
++                || !std::dynamic_pointer_cast<infinilm::quantization::NoneQuantization>(quantization_)) {
++                throw std::runtime_error("Unsupported MiniMax-H3 packed weight configuration");
++            }
++            const auto &weight = weight_param->second;
++            if (weight->is_contiguous()) {
++                weight_param->second = Parameter(weight->permute({1, 0})->contiguous()->permute({1, 0}));
++            }
++        }
+         return;
+     }
++    pack_bf16_weight_ = false;
+ 
+     parameters_.clear();
+     for (const auto &[name, tensor] : params) {
+diff --git a/csrc/layers/linear/base_linear.hpp b/csrc/layers/linear/base_linear.hpp
+index 8b45254..b69f614 100644
+--- a/csrc/layers/linear/base_linear.hpp
++++ b/csrc/layers/linear/base_linear.hpp
+@@ -33,6 +33,7 @@ public:
+     infinicore::DataType dtype() const { return dtype_; }
+     float alpha() const { return alpha_; }
+     void set_alpha(float alpha) { alpha_ = alpha; }
++    void enable_bf16_weight_packing() { pack_bf16_weight_ = true; }
+ 
+     // Accessors for parameters (backward compatible)
+     infinicore::Tensor weight() const;
+@@ -68,6 +69,7 @@ protected:
+     int split_dim_ = -1;
+     float alpha_ = 1.0f;
+     std::shared_ptr<infinilm::quantization::BaseQuantization> quantization_;
++    bool pack_bf16_weight_ = false;
+ };
+ 
+ } // namespace infinilm::nn
+diff --git a/csrc/layers/linear/linear.cpp b/csrc/layers/linear/linear.cpp
+index f244967..7c77da6 100644
+--- a/csrc/layers/linear/linear.cpp
++++ b/csrc/layers/linear/linear.cpp
+@@ -1,5 +1,8 @@
+ #include "linear.hpp"
+ 
++#include <infinicore/ops/linear.hpp>
++#include <infinicore/ops/rearrange.hpp>
++
+ namespace infinilm::nn {
+ 
+ // ---- Linear ----
+@@ -92,4 +95,18 @@ std::string RowParallelLinear::extra_repr() const {
+     return "RowParallelLinear(in_features=" + std::to_string(in_features_) + ", out_features=" + std::to_string(out_features_) + ", bias=" + (has_bias_ ? "true" : "false") + ", dtype=" + std::to_string(static_cast<int>(dtype_)) + ")";
+ }
+ 
++infinicore::Tensor RowParallelLinear::forward_partial(infinicore::Tensor &input, size_t padded_rows) const {
++    if (has_bias_) {
++        throw std::runtime_error("RowParallelLinear: partial projection requires bias-free weights");
++    }
++    const auto rows = input->size(1);
++    if (rows == padded_rows) return compute_linear(input)->squeeze(0);
++    auto projected = infinicore::Tensor::empty({padded_rows, out_features_}, dtype_, input->device());
++    auto tail = infinicore::Tensor::zeros({padded_rows - rows, out_features_}, dtype_, input->device());
++    infinicore::op::rearrange_(projected->narrow({{0, rows, padded_rows - rows}}), tail);
++    auto destination = projected->narrow({{0, 0, rows}})->unsqueeze(0);
++    infinicore::op::linear_(destination, input->contiguous(), weight()->contiguous(), std::nullopt, alpha_);
++    return projected;
++}
++
+ } // namespace infinilm::nn
+diff --git a/csrc/layers/linear/linear.hpp b/csrc/layers/linear/linear.hpp
+index 566cee7..efbc374 100644
+--- a/csrc/layers/linear/linear.hpp
++++ b/csrc/layers/linear/linear.hpp
+@@ -70,6 +70,7 @@ public:
+                       infinicclComm_t communicator = nullptr);
+ 
+     infinicore::Tensor forward(infinicore::Tensor &input) const;
++    infinicore::Tensor forward_partial(infinicore::Tensor &input, size_t padded_rows) const;
+     std::string extra_repr() const;
+ 
+ protected:
+diff --git a/csrc/models/minimax_h3/minimax_h3_transformer.cpp b/csrc/models/minimax_h3/minimax_h3_transformer.cpp
+index 4751213..f7d2d41 100644
+--- a/csrc/models/minimax_h3/minimax_h3_transformer.cpp
++++ b/csrc/models/minimax_h3/minimax_h3_transformer.cpp
+@@ -1,31 +1,187 @@
+ #include "minimax_h3_transformer.hpp"
+ 
+ #include "../../global_state/global_state.hpp"
++#include "../../utils.hpp"
+ #include "../models_registry.hpp"
+ 
++#include <infinicore/context/context.hpp>
+ #include <infinicore/ops/add.hpp>
+ #include <infinicore/ops/cast.hpp>
++#include <infinicore/ops/distributed/allreduce.hpp>
+ #include <infinicore/ops/distributed/allgather.hpp>
++#include <infinicore/ops/distributed/reduce_scatter.hpp>
+ #include <infinicore/ops/embedding.hpp>
+ #include <infinicore/ops/index_copy.hpp>
++#include <infinicore/ops/linear.hpp>
+ #include <infinicore/ops/mha.hpp>
+ #include <infinicore/ops/mrope.hpp>
+ #include <infinicore/ops/mul.hpp>
++#include <infinicore/ops/rearrange.hpp>
+ #include <infinicore/ops/silu.hpp>
+ #include <infinicore/ops/swiglu.hpp>
+ #include <infinicore/ops/timestep_embedding.hpp>
+ 
+ #include <algorithm>
++#include <atomic>
++#include <cstdint>
+ #include <cmath>
+ #include <cstddef>
++#include <cstdlib>
++#include <limits>
+ #include <stdexcept>
++#include <string_view>
+ #include <string>
+ #include <tuple>
+ #include <utility>
+ #include <vector>
+ 
+ namespace infinilm::models::minimax_h3 {
++
++using AdaLNLaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++                            const infinicore::Tensor &, const infinicore::Tensor &,
++                            std::uintptr_t);
++
++using IndexedLaunch = void (*)(bool, const infinicore::Tensor &, const infinicore::Tensor &,
++                               const infinicore::Tensor &, const infinicore::Tensor &,
++                               const infinicore::Tensor &, std::uintptr_t);
++
++using QKNormLaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++                              const infinicore::Tensor &, std::uintptr_t);
++using DenseAttentionLaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++                                      const infinicore::Tensor &, const infinicore::Tensor &,
++                                      float, std::uintptr_t);
++
++using QKNormMRoPELaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, std::uintptr_t);
++
++using WideNormIndexedLaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, std::uintptr_t);
++
++using SwiGLULaunch = void (*)(const infinicore::Tensor &, const infinicore::Tensor &,
++    const infinicore::Tensor &, std::uintptr_t);
++
+ namespace {
++std::atomic<SwiGLULaunch> swiglu_launch{nullptr};
++std::atomic<std::uint64_t> swiglu_calls{0};
++std::atomic<WideNormIndexedLaunch> widenorm_indexed_launch{nullptr};
++std::atomic<std::uint64_t> widenorm_indexed_calls{0};
++std::atomic<QKNormMRoPELaunch> qknorm_mrope_launch{nullptr};
++std::atomic<std::uint64_t> qknorm_mrope_calls{0};
++std::atomic<QKNormLaunch> qknorm_launch{nullptr};
++std::atomic<DenseAttentionLaunch> attention_launch{nullptr};
++std::atomic<DenseAttentionLaunch> short_attention_launch{nullptr};
++std::atomic<std::uint64_t> short_attention_calls{0};
++std::atomic<std::uint64_t> qknorm_calls{0};
++std::atomic<std::uint64_t> attention_calls{0};
++std::atomic<IndexedLaunch> indexed_launch{nullptr};
++std::atomic<std::uint64_t> indexed_calls{0};
++std::atomic<AdaLNLaunch> fused_adaln{nullptr};
++std::atomic<std::uint64_t> fused_adaln_calls{0};
++} // namespace
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_adaln_launch(AdaLNLaunch launch) {
++    fused_adaln.store(launch, std::memory_order_release);
++}
++
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_fused_adaln_calls() {
++    return fused_adaln_calls.load(std::memory_order_relaxed);
++}
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_indexed_launch(IndexedLaunch launch) {
++    indexed_launch.store(launch, std::memory_order_release);
++}
++
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_indexed_calls() {
++    return indexed_calls.load(std::memory_order_relaxed);
++}
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_qknorm_launch(QKNormLaunch launch) {
++    qknorm_launch.store(launch, std::memory_order_release);
++}
++
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_qknorm_calls() { return qknorm_calls.load(std::memory_order_relaxed); }
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_attention_launch(DenseAttentionLaunch launch) {
++    attention_launch.store(launch, std::memory_order_release);
++}
++
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_attention_calls() { return attention_calls.load(std::memory_order_relaxed); }
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_short_attention_launch(DenseAttentionLaunch launch) {
++    short_attention_launch.store(launch, std::memory_order_release);
++}
++
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_short_attention_calls() {
++    return short_attention_calls.load(std::memory_order_relaxed);
++}
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_qknorm_mrope_launch(QKNormMRoPELaunch launch) {
++    qknorm_mrope_launch.store(launch, std::memory_order_release);
++}
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_qknorm_mrope_calls() {
++    return qknorm_mrope_calls.load(std::memory_order_relaxed);
++}
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_widenorm_indexed_launch(WideNormIndexedLaunch launch) {
++    widenorm_indexed_launch.store(launch, std::memory_order_release);
++}
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_widenorm_indexed_calls() {
++    return widenorm_indexed_calls.load(std::memory_order_relaxed);
++}
++
++extern "C" __attribute__((visibility("default")))
++void songshan_set_swiglu_launch(SwiGLULaunch launch) {
++    swiglu_launch.store(launch, std::memory_order_release);
++}
++extern "C" __attribute__((visibility("default")))
++std::uint64_t songshan_swiglu_calls() {
++    return swiglu_calls.load(std::memory_order_relaxed);
++}
++
++namespace {
++
++std::optional<infinicore::Tensor> packed_swiglu(
++    const infinicore::Tensor &up, const infinicore::Tensor &gate) {
++    auto launch = swiglu_launch.load(std::memory_order_acquire);
++    static const size_t width = [] {
++        const char *enabled = std::getenv("H3_WIDE_SWIGLU");
++        return enabled && std::string_view(enabled) == "1" ? 14336 : 1792;
++    }();
++    if (!launch || infinicore::context::isGraphRecording()
++        || up->device().getType() != infinicore::Device::Type::HYGON
++        || gate->device() != up->device()
++        || up->dtype() != infinicore::DataType::BF16 || gate->dtype() != up->dtype()
++        || up->shape().size() != 3 || up->shape()[0] != 1 || up->shape()[2] != width
++        || gate->shape() != up->shape() || up->shape()[1] == 0
++        || up->shape()[1] > 2147483647ULL / (2 * width)
++        || up->strides()[1] != 2 * width || gate->strides()[1] != 2 * width
++        || up->strides()[2] != 1 || gate->strides()[2] != 1
++        || reinterpret_cast<std::uintptr_t>(up->data()) % 16 != 0
++        || reinterpret_cast<std::uintptr_t>(gate->data()) % 16 != 0)
++        return std::nullopt;
++    auto output = infinicore::Tensor::empty(up->shape(), up->dtype(), up->device());
++    launch(output, up, gate,
++           reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    swiglu_calls.fetch_add(1, std::memory_order_relaxed);
++    return output;
++}
+ 
+ constexpr size_t H3_MODALITY_COUNT = 3;
+ 
+@@ -46,6 +202,67 @@ infinicore::Tensor linear_forward(const std::shared_ptr<Linear> &linear,
+     return linear->forward(mutable_input);
+ }
+ 
++infinicore::Tensor pad_rows(const infinicore::Tensor &input, size_t rows) {
++    const auto existing = input->size(0);
++    if (existing == rows) return input;
++    auto shape = input->shape();
++    shape[0] = rows - existing;
++    auto tail = infinicore::Tensor::zeros(shape, input->dtype(), input->device());
++    shape[0] = rows;
++    auto output = infinicore::Tensor::empty(shape, input->dtype(), input->device());
++    infinicore::op::rearrange_(output->narrow({{0, 0, existing}}), input);
++    infinicore::op::rearrange_(output->narrow({{0, existing, rows - existing}}), tail);
++    return output;
++}
++
++infinicore::Tensor project_output(
++    const std::shared_ptr<infinilm::layers::linear::RowParallelLinear> &linear,
++    infinicore::Tensor input, size_t shard_rows) {
++    if (shard_rows == 0) return linear->forward(input);
++    const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++    auto padded = linear->forward_partial(input, shard_rows * rank.tp_size);
++    return infinicore::op::distributed::reduce_scatter(
++        padded, rank.tp_size, INFINICCL_SUM, rank.comm)->unsqueeze(0);
++}
++
++infinicore::Tensor gather_sequence(const infinicore::Tensor &local, size_t rows) {
++    if (rows == 0) return local;
++    const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++    return infinicore::op::distributed::allgather(local->squeeze(0), rank.tp_size, rank.comm)
++        ->narrow({{0, 0, rows}})->unsqueeze(0);
++}
++
++infinicore::Tensor exchange_rank_chunks(const infinicore::Tensor &send,
++                                       const engine::distributed::RankInfo &rank) {
++    auto received = infinicore::Tensor::empty(send->shape(), send->dtype(), send->device());
++    const auto count = send->numel() / rank.tp_size;
++    const auto *src = send->data();
++    auto *dst = received->data();
++    const auto chunk_bytes = count * sizeof(std::uint16_t);
++    const auto stream = infinicore::context::getStream();
++    RUN_INFINI(infinicclGroupStart(rank.comm));
++    try {
++        for (int peer = 0; peer < rank.tp_size; ++peer) {
++            RUN_INFINI(infinicclSend(src + peer * chunk_bytes, count, INFINI_DTYPE_BF16, peer, rank.comm, stream));
++            RUN_INFINI(infinicclRecv(dst + peer * chunk_bytes, count, INFINI_DTYPE_BF16, peer, rank.comm, stream));
++        }
++    } catch (...) {
++        infinicclGroupEnd(rank.comm);
++        throw;
++    }
++    RUN_INFINI(infinicclGroupEnd(rank.comm));
++    return received;
++}
++
++infinicore::Tensor exchange_head_shards(const infinicore::Tensor &input, size_t shard_rows,
++                                       const engine::distributed::RankInfo &rank) {
++    const auto width = input->size(1);
++    const auto ranks = static_cast<size_t>(rank.tp_size);
++    const auto send = pad_rows(input, shard_rows * ranks)->contiguous()->view({ranks, shard_rows, width});
++    auto received = exchange_rank_chunks(send, rank);
++    return received->permute({1, 0, 2})->contiguous()->view({1, shard_rows, width * rank.tp_size});
++}
++
+ infinicore::Tensor gather_rows(const infinicore::Tensor &table,
+                                const infinicore::Tensor &indices) {
+     return infinicore::op::embedding(indices, table);
+@@ -54,10 +271,187 @@ infinicore::Tensor gather_rows(const infinicore::Tensor &table,
+ infinicore::Tensor apply_adaln(const infinicore::Tensor &normalized,
+                                const infinicore::Tensor &scale,
+                                const infinicore::Tensor &shift) {
++    auto launch = fused_adaln.load(std::memory_order_acquire);
++    if (launch && normalized->device().getType() == infinicore::Device::Type::HYGON
++        && normalized->dtype() == infinicore::DataType::BF16
++        && scale->dtype() == normalized->dtype() && shift->dtype() == normalized->dtype()
++        && scale->device() == normalized->device() && shift->device() == normalized->device()
++        && normalized->shape().size() == 3 && normalized->shape()[0] == 1
++        && normalized->shape()[1] > 0 && normalized->shape()[2] > 0
++        && scale->shape() == normalized->shape() && shift->shape() == normalized->shape()
++        && !infinicore::context::isGraphRecording()) {
++        auto out = infinicore::Tensor::empty(normalized->shape(), normalized->dtype(),
++                                             normalized->device());
++        launch(out, normalized, scale, shift,
++               reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++        fused_adaln_calls.fetch_add(1, std::memory_order_relaxed);
++        return out;
++    }
+     auto scaled = infinicore::op::mul(normalized, scale);
+     return infinicore::op::add(infinicore::op::add(normalized, scaled), shift);
+ }
+ 
++bool supports_packed_heads(const infinicore::Tensor &input, size_t sequence_axis) {
++    constexpr size_t heads = 7;
++    constexpr size_t width = 128;
++    auto &shape = input->shape();
++    auto &strides = input->strides();
++    return input->device().getType() == infinicore::Device::Type::HYGON
++           && input->dtype() == infinicore::DataType::BF16
++           && shape.size() == sequence_axis + 3 && shape[sequence_axis] > 0
++           && shape[sequence_axis + 1] == heads && shape[sequence_axis + 2] == width
++           && strides[sequence_axis + 1] == width && strides[sequence_axis + 2] == 1
++           && strides[sequence_axis] >= static_cast<ptrdiff_t>(heads * width) && strides[sequence_axis] % 16 == 0
++           && shape[sequence_axis] <= std::numeric_limits<int>::max() / strides[sequence_axis]
++           && reinterpret_cast<std::uintptr_t>(input->data()) % 16 == 0;
++}
++
++infinicore::Tensor normalize_heads(const infinicore::Tensor &x,
++                                   const std::shared_ptr<infinicore::nn::RMSNorm> &norm) {
++    auto launch = qknorm_launch.load(std::memory_order_acquire);
++    if (!launch || !supports_packed_heads(x, 0) || norm->eps() != 1e-5
++        || infinicore::context::isGraphRecording()) {
++        return norm->forward(x);
++    }
++    auto weight = norm->weight();
++    if (weight->dtype() != x->dtype() || weight->device() != x->device()
++        || weight->shape().size() != 1 || weight->shape()[0] != x->shape()[2]
++        || !weight->is_contiguous() || reinterpret_cast<std::uintptr_t>(weight->data()) % 16 != 0) {
++        return norm->forward(x);
++    }
++    auto out = infinicore::Tensor::empty(x->shape(), x->dtype(), x->device());
++    launch(out, x, weight, reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    qknorm_calls.fetch_add(1, std::memory_order_relaxed);
++    return out;
++}
++
++// 原始 Q/K -> CUB 顺序 RMSNorm -> BF16 舍入 -> 三轴 MRoPE。
++// 条件不满足时完全交回既有分支，包括 graph recording。
++bool normalize_rotary_heads(infinicore::Tensor &query, infinicore::Tensor &key,
++    const std::shared_ptr<infinicore::nn::RMSNorm> &query_norm,
++    const std::shared_ptr<infinicore::nn::RMSNorm> &key_norm,
++    const infinicore::Tensor &cache, const infinicore::Tensor &positions) {
++    auto launch = qknorm_mrope_launch.load(std::memory_order_acquire);
++    if (!launch || infinicore::context::isGraphRecording()
++        || !supports_packed_heads(query, 0) || !supports_packed_heads(key, 0)
++        || query->shape() != key->shape() || query->device() != key->device()
++        || query_norm->eps() != 1e-5 || key_norm->eps() != 1e-5
++        || cache->device() != query->device() || cache->dtype() != query->dtype()
++        || cache->shape().size() != 2 || cache->shape()[0] == 0
++        || cache->shape()[0] > std::numeric_limits<int>::max() / 96
++        || cache->shape()[1] != 96 || !cache->is_contiguous()
++        || positions->device() != query->device() || positions->dtype() != infinicore::DataType::I64
++        || positions->shape().size() != 1 || positions->shape()[0] != query->shape()[0]
++        || positions->strides()[0] != 1
++        || cache->shape()[0] != query->shape()[0]
++        || reinterpret_cast<std::uintptr_t>(cache->data()) % 16 != 0
++        || reinterpret_cast<std::uintptr_t>(positions->data()) % 16 != 0) return false;
++    auto qw = query_norm->weight();
++    auto kw = key_norm->weight();
++    for (const auto &weight : {qw, kw}) {
++        if (weight->device() != query->device() || weight->dtype() != query->dtype()
++            || weight->shape().size() != 1 || weight->shape()[0] != 128
++            || !weight->is_contiguous() || reinterpret_cast<std::uintptr_t>(weight->data()) % 16 != 0)
++            return false;
++    }
++    auto qout = infinicore::Tensor::empty(query->shape(), query->dtype(), query->device());
++    auto kout = infinicore::Tensor::empty(key->shape(), key->dtype(), key->device());
++    auto cosine = cache->narrow({{1, 0, 48}});
++    auto sine = cache->narrow({{1, 48, 48}});
++    launch(qout, kout, query, key, qw, kw, cosine, sine, positions,
++           reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    qknorm_mrope_calls.fetch_add(1, std::memory_order_relaxed);
++    query = qout; key = kout;
++    return true;
++}
++
++infinicore::Tensor dense_attention(const infinicore::Tensor &q, const infinicore::Tensor &k,
++                                   const infinicore::Tensor &v, float scale) {
++    const auto &shape = q->shape();
++    const bool short_sequence = shape.size() == 4 && shape[1] < 4096;
++    auto &selected_launch = short_sequence ? short_attention_launch : attention_launch;
++    auto launch = selected_launch.load(std::memory_order_acquire);
++    if (!launch || !supports_packed_heads(q, 1) || shape[0] != 1
++        || !supports_packed_heads(k, 1) || k->shape() != q->shape() || k->device() != q->device()
++        || !supports_packed_heads(v, 1) || v->shape() != q->shape() || v->device() != q->device()
++        || infinicore::context::isGraphRecording()) {
++        return infinicore::op::mha(q, k, v, std::nullopt, scale, false);
++    }
++    auto out = infinicore::Tensor::empty(q->shape(), q->dtype(), q->device());
++    launch(out, q, k, v, scale, reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    auto &selected_counter = short_sequence ? short_attention_calls : attention_calls;
++    selected_counter.fetch_add(1, std::memory_order_relaxed);
++    return out;
++}
++
++bool supports_indexed(const infinicore::Tensor &hidden, const infinicore::Tensor &table,
++                      const infinicore::Tensor &indices) {
++    constexpr size_t width = 5376;
++    constexpr size_t table_stride = 6 * width;
++    const auto &shape = hidden->shape();
++    const auto &table_shape = table->shape();
++    return hidden->device().getType() == infinicore::Device::Type::HYGON
++           && hidden->device() == table->device() && hidden->device() == indices->device()
++           && hidden->dtype() == infinicore::DataType::BF16 && table->dtype() == hidden->dtype()
++           && indices->dtype() == infinicore::DataType::I64
++           && shape.size() == 3 && shape[0] == 1 && shape[2] == width
++           && shape[1] > 0 && shape[1] <= std::numeric_limits<int>::max() / width
++           && indices->shape().size() == 1 && indices->shape()[0] == shape[1]
++           && indices->is_contiguous() && table->is_contiguous() && table_shape.size() == 2
++           && table_shape[0] > 0 && table_shape[0] <= std::numeric_limits<int>::max() / table_stride
++           && table_shape[1] == table_stride && !infinicore::context::isGraphRecording();
++}
++
++infinicore::Tensor apply_indexed(IndexedLaunch launch, bool gate,
++                                 const infinicore::Tensor &first,
++                                 const infinicore::Tensor &second,
++                                 const infinicore::Tensor &table_part,
++                                 const infinicore::Tensor &indices) {
++    auto out = infinicore::Tensor::empty(first->shape(), first->dtype(), first->device());
++    launch(gate, out, first->contiguous(), gate ? second->contiguous() : second, table_part, indices,
++           reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    indexed_calls.fetch_add(1, std::memory_order_relaxed);
++    return out;
++}
++
++std::optional<infinicore::Tensor> normalize_indexed(
++    const infinicore::Tensor &input, const std::shared_ptr<infinicore::nn::RMSNorm> &norm,
++    const infinicore::Tensor &scale, const infinicore::Tensor &shift,
++    const infinicore::Tensor &indices) {
++    auto launch = widenorm_indexed_launch.load(std::memory_order_acquire);
++    constexpr size_t width = 5376;
++    if (!launch || infinicore::context::isGraphRecording() || norm->eps() != 1e-5
++        || input->device().getType() != infinicore::Device::Type::HYGON
++        || input->dtype() != infinicore::DataType::BF16 || input->shape().size() != 3
++        || input->shape()[0] != 1 || input->shape()[2] != width
++        || input->shape()[1] == 0 || input->shape()[1] > std::numeric_limits<int>::max() / width
++        || !input->is_contiguous() || indices->device() != input->device()
++        || indices->dtype() != infinicore::DataType::I64 || !indices->is_contiguous()
++        || indices->shape().size() != 1 || indices->shape()[0] != input->shape()[1])
++        return std::nullopt;
++    auto weight = norm->weight();
++    if (weight->device() != input->device() || weight->dtype() != input->dtype()
++        || weight->shape().size() != 1 || weight->shape()[0] != width || !weight->is_contiguous())
++        return std::nullopt;
++    for (const auto &tensor : {input, weight, indices}) {
++        if (reinterpret_cast<std::uintptr_t>(tensor->data()) % 16 != 0) return std::nullopt;
++    }
++    for (const auto &table : {scale, shift}) {
++        if (table->device() != input->device() || table->dtype() != input->dtype()
++            || table->shape().size() != 3 || table->shape()[0] != 1 || table->shape()[2] != width
++            || table->shape()[1] == 0 || table->shape()[1] > std::numeric_limits<int>::max() / (6 * width)
++            || table->strides()[1] != 6 * width || table->strides()[2] != 1
++            || reinterpret_cast<std::uintptr_t>(table->data()) % 16 != 0)
++            return std::nullopt;
++    }
++    if (scale->shape() != shift->shape()) return std::nullopt;
++    auto output = infinicore::Tensor::empty(input->shape(), input->dtype(), input->device());
++    launch(output, input, weight, scale, shift, indices,
++           reinterpret_cast<std::uintptr_t>(infinicore::context::getStream()));
++    widenorm_indexed_calls.fetch_add(1, std::memory_order_relaxed);
++    return output;
++}
++
+ void require_tensor(const std::optional<infinicore::Tensor> &tensor,
+                     const char *name) {
+     if (!tensor.has_value() || !tensor.value()) {
+@@ -84,10 +478,17 @@ size_t config_size(const std::shared_ptr<infinilm::config::ModelConfig> &config,
+ MiniMaxH3Attention::MiniMaxH3Attention(size_t hidden_size, size_t num_heads,
+                                        size_t head_dim, double qk_norm_eps,
+                                        const infinicore::DataType &dtype,
+-                                       const infinicore::Device &device)
++                                       const infinicore::Device &device, bool allow_output_exchange)
+     : head_dim_(head_dim),
+       scale_(1.0f / std::sqrt(static_cast<float>(head_dim))) {
+     const auto &rank_info = infinilm::global_state::get_tensor_model_parallel_rank_info();
++    const bool supports_exchange = allow_output_exchange
++        && rank_info.tp_size == 8 && rank_info.comm != nullptr
++        && device.getType() == infinicore::Device::Type::HYGON && dtype == infinicore::DataType::BF16;
++    const char *enable_output = std::getenv("H3_ATTENTION_OUTPUT_EXCHANGE");
++    const char *enable_qkv = std::getenv("H3_ATTENTION_QKV_EXCHANGE");
++    output_exchange_ = supports_exchange && enable_output && std::string_view(enable_output) == "1";
++    qkv_exchange_ = supports_exchange && enable_qkv && std::string_view(enable_qkv) == "1";
+     if (num_heads % static_cast<size_t>(rank_info.tp_size) != 0) {
+         throw std::runtime_error(
+             "MiniMaxH3Attention: num_heads must be divisible by tp_size");
+@@ -99,40 +500,77 @@ MiniMaxH3Attention::MiniMaxH3Attention(size_t hidden_size, size_t num_heads,
+                               infinicore::nn::Parameter parameter) {
+         this->register_parameter(name, std::move(parameter));
+     };
++    auto qkv_rank = rank_info;
++    if (qkv_exchange_) {
++        qkv_rank.tp_rank = 0;
++        qkv_rank.tp_size = 1;
++        qkv_rank.comm = nullptr;
++    }
+     qkv_proj_ = std::make_shared<infinilm::layers::linear::QKVParallelLinear>(
+         hidden_size, head_dim_, num_heads, num_heads, "to_q", "to_k", "to_v",
+-        register_fn, nullptr, false, dtype, device, rank_info);
++        register_fn, nullptr, false, dtype, device, qkv_rank);
++    if (const char *enabled = std::getenv("H3_PACK_PROJECTION_WEIGHTS");
++        qkv_exchange_ && enabled && std::string_view(enabled) == "1") {
++        qkv_proj_->enable_bf16_weight_packing();
++    }
+     INFINICORE_NN_MODULE_INIT(norm_q, head_dim_, qk_norm_eps, dtype, device);
+     INFINICORE_NN_MODULE_INIT(norm_k, head_dim_, qk_norm_eps, dtype, device);
+     out_proj_ = this->register_module<infinilm::layers::linear::RowParallelLinear>(
+         "to_out.0", num_heads * head_dim_, hidden_size, false, dtype, device,
+-        rank_info.tp_rank, rank_info.tp_size, rank_info.comm);
++        output_exchange_ ? 0 : rank_info.tp_rank, output_exchange_ ? 1 : rank_info.tp_size,
++        output_exchange_ ? nullptr : rank_info.comm);
+ }
+ 
+ infinicore::Tensor MiniMaxH3Attention::forward(
+     const infinicore::Tensor &hidden_states,
+     const std::shared_ptr<infinicore::nn::RoPE> &rope,
+     const std::optional<infinicore::Tensor> &position_ids,
+-    const std::optional<infinicore::Tensor> &rotary_cos_sin_cache) const {
++    const std::optional<infinicore::Tensor> &rotary_cos_sin_cache,
++    size_t full_rows) const {
+     if (hidden_states->shape().size() != 3) {
+         throw std::runtime_error(
+             "MiniMaxH3Attention: hidden_states must be [batch, seq, hidden]");
+     }
+     const size_t batch_size = hidden_states->size(0);
+-    const size_t sequence_length = hidden_states->size(1);
++    const size_t shard_rows = full_rows != 0 ? hidden_states->size(1) : 0;
++    const size_t sequence_length = full_rows != 0 ? full_rows : hidden_states->size(1);
+ 
+-    auto hidden_states_mutable = hidden_states;
+-    auto [query, key, value] = qkv_proj_->forward_split(hidden_states_mutable);
++    auto hidden_states_mutable = qkv_exchange_ ? hidden_states : gather_sequence(hidden_states, full_rows);
++    infinicore::Tensor query, key, value;
++    if (qkv_exchange_ && shard_rows != 0) {
++        const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++        const auto ranks = static_cast<size_t>(rank.tp_size);
++        auto projected = qkv_proj_->forward(hidden_states_mutable)->view({shard_rows, 3, ranks, inner_dim_});
++        auto received = exchange_rank_chunks(projected->permute({2, 0, 1, 3})->contiguous(), rank)
++            ->view({1, shard_rows * ranks, 3 * inner_dim_})->narrow({{1, 0, sequence_length}});
++        query = received->narrow({{2, 0, inner_dim_}});
++        key = received->narrow({{2, inner_dim_, inner_dim_}});
++        value = received->narrow({{2, 2 * inner_dim_, inner_dim_}});
++    } else {
++        std::tie(query, key, value) = qkv_proj_->forward_split(hidden_states_mutable);
++        if (qkv_exchange_) {
++            const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++            const auto offset = rank.tp_rank * inner_dim_;
++            query = query->narrow({{2, offset, inner_dim_}})->contiguous();
++            key = key->narrow({{2, offset, inner_dim_}})->contiguous();
++            value = value->narrow({{2, offset, inner_dim_}})->contiguous();
++        }
++    }
+     query = query->view({batch_size * sequence_length, num_heads_, head_dim_});
+     key = key->view({batch_size * sequence_length, num_heads_, head_dim_});
+     value = value->view({batch_size, sequence_length, num_heads_, head_dim_});
+ 
+-    query = norm_q_->forward(query);
+-    key = norm_k_->forward(key);
++    const bool fused_norm_rotary = batch_size == 1 && rotary_cos_sin_cache.has_value()
++        && position_ids.has_value() && normalize_rotary_heads(query, key, norm_q_, norm_k_,
++            rotary_cos_sin_cache.value(), position_ids.value());
++    if (!fused_norm_rotary) {
++        query = normalize_heads(query, norm_q_);
++        key = normalize_heads(key, norm_k_);
++    }
+     query = query->view({batch_size, sequence_length, num_heads_, head_dim_});
+     key = key->view({batch_size, sequence_length, num_heads_, head_dim_});
+ 
+-    if (rotary_cos_sin_cache.has_value()) {
++    if (!fused_norm_rotary && rotary_cos_sin_cache.has_value()) {
+         if (!position_ids.has_value()) {
+             throw std::runtime_error(
+                 "MiniMaxH3Attention: position_ids are required with a rotary cache");
+@@ -159,7 +597,7 @@ infinicore::Tensor MiniMaxH3Attention::forward(
+             section, section, false);
+         query = query_flat->view({batch_size, sequence_length, num_heads_, head_dim_});
+         key = key_flat->view({batch_size, sequence_length, num_heads_, head_dim_});
+-    } else if (rope != nullptr) {
++    } else if (!fused_norm_rotary && rope != nullptr) {
+         if (!position_ids.has_value()) {
+             throw std::runtime_error(
+                 "MiniMaxH3Attention: position_ids are required with RoPE");
+@@ -174,9 +612,19 @@ infinicore::Tensor MiniMaxH3Attention::forward(
+         query = query_squeezed->unsqueeze(0);
+         key = key_squeezed->unsqueeze(0);
+     }
+-    auto output = infinicore::op::mha(query, key, value, std::nullopt, scale_, false);
++    auto output = dense_attention(query, key, value, scale_);
+     output = output->view({batch_size, sequence_length, inner_dim_});
+-    return linear_forward(out_proj_, output);
++    if (output_exchange_) {
++        const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++        if (shard_rows != 0) {
++            auto local = exchange_head_shards(output->squeeze(0), shard_rows, rank);
++            return out_proj_->forward(local);
++        }
++        auto weight = out_proj_->weight()->narrow({{1, rank.tp_rank * inner_dim_, inner_dim_}})->contiguous();
++        auto partial = infinicore::op::linear(output, weight, std::nullopt, 1.0f);
++        return infinicore::op::distributed::allreduce(partial, INFINICCL_SUM, rank.comm);
++    }
++    return project_output(out_proj_, output, shard_rows);
+ }
+ 
+ void MiniMaxH3Attention::process_weights_after_loading() {
+@@ -189,8 +637,16 @@ void MiniMaxH3Attention::reset_runtime_state() const {
+ 
+ MiniMaxH3MLP::MiniMaxH3MLP(size_t hidden_size, size_t ffn_hidden_size,
+                            const infinicore::DataType &dtype,
+-                           const infinicore::Device &device) {
+-    const auto &rank_info = infinilm::global_state::get_tensor_model_parallel_rank_info();
++                           const infinicore::Device &device, bool use_ffn_subgroups) {
++    auto rank_info = infinilm::global_state::get_tensor_model_parallel_rank_info();
++    uses_subgroup_ = use_ffn_subgroups && rank_info.ffn_tp_size != 0;
++    if (uses_subgroup_) {
++        rank_info.tp_size = rank_info.ffn_tp_size;
++        rank_info.tp_rank %= rank_info.tp_size;
++        rank_info.comm = rank_info.ffn_comm;
++    }
++    tp_size_ = rank_info.tp_size;
++    communicator_ = rank_info.comm;
+     if (ffn_hidden_size % static_cast<size_t>(rank_info.tp_size) != 0) {
+         throw std::runtime_error(
+             "MiniMaxH3MLP: ffn_hidden_size must be divisible by tp_size");
+@@ -206,17 +662,35 @@ MiniMaxH3MLP::MiniMaxH3MLP(size_t hidden_size, size_t ffn_hidden_size,
+         hidden_size, ffn_hidden_size, "net.0.proj.up_proj",
+         "net.0.proj.gate_proj", register_fn, nullptr, false, dtype, device,
+         rank_info);
++    if (const char *enabled = std::getenv("H3_PACK_PROJECTION_WEIGHTS");
++        uses_subgroup_ && tp_size_ == 1 && device.getType() == infinicore::Device::Type::HYGON
++        && dtype == infinicore::DataType::BF16 && enabled && std::string_view(enabled) == "1") {
++        gate_up_proj_->enable_bf16_weight_packing();
++    }
+     down_proj_ = this->register_module<infinilm::layers::linear::RowParallelLinear>(
+         "net.2", ffn_hidden_size, hidden_size, false, dtype, device,
+         rank_info.tp_rank, rank_info.tp_size, rank_info.comm);
+ }
+ 
+ infinicore::Tensor
+-MiniMaxH3MLP::forward(const infinicore::Tensor &hidden_states) const {
++MiniMaxH3MLP::forward(const infinicore::Tensor &hidden_states, size_t full_rows) const {
++    const auto shard_rows = full_rows != 0 ? hidden_states->size(1) : 0;
+     auto hidden_states_mutable = hidden_states;
++    if (shard_rows != 0 && tp_size_ > 1) {
++        if (uses_subgroup_) {
++            hidden_states_mutable = infinicore::op::distributed::allgather(
++                hidden_states->squeeze(0), tp_size_, communicator_)->unsqueeze(0);
++        } else {
++            hidden_states_mutable = gather_sequence(hidden_states, full_rows);
++        }
++    }
+     auto [up, gate] = gate_up_proj_->forward_split(hidden_states_mutable);
+-    auto activated = infinicore::op::swiglu(up, gate);
+-    return linear_forward(down_proj_, activated);
++    auto fused = packed_swiglu(up, gate);
++    auto activated = fused.has_value() ? fused.value() : infinicore::op::swiglu(up, gate);
++    if (shard_rows == 0 || tp_size_ == 1) return down_proj_->forward(activated);
++    auto projected = down_proj_->forward_partial(activated, shard_rows * tp_size_);
++    return infinicore::op::distributed::reduce_scatter(
++        projected, tp_size_, INFINICCL_SUM, communicator_)->unsqueeze(0);
+ }
+ 
+ void MiniMaxH3MLP::process_weights_after_loading() {
+@@ -311,9 +785,9 @@ MiniMaxH3TransformerBlock::MiniMaxH3TransformerBlock(
+     : hidden_size_(hidden_size) {
+     INFINICORE_NN_MODULE_INIT(norm1, hidden_size, norm_eps, dtype, device);
+     INFINICORE_NN_MODULE_INIT(attn, hidden_size, num_heads, head_dim, qk_norm_eps,
+-                              dtype, device);
++                              dtype, device, true);
+     INFINICORE_NN_MODULE_INIT(norm2, hidden_size, norm_eps, dtype, device);
+-    INFINICORE_NN_MODULE_INIT(ff, hidden_size, ffn_hidden_size, dtype, device);
++    INFINICORE_NN_MODULE_INIT(ff, hidden_size, ffn_hidden_size, dtype, device, true);
+     INFINICORE_NN_MODULE_INIT(adaln_proj, time_embed_dim,
+                               H3_MODALITY_COUNT * 6 * hidden_size, dtype, device);
+ }
+@@ -323,10 +797,25 @@ infinicore::Tensor MiniMaxH3TransformerBlock::forward(
+     const infinicore::Tensor &adaln_indices,
+     const std::shared_ptr<infinicore::nn::RoPE> &rope,
+     const infinicore::Tensor &position_ids,
+-    const std::optional<infinicore::Tensor> &rotary_cos_sin_cache) const {
++    const std::optional<infinicore::Tensor> &rotary_cos_sin_cache,
++    size_t full_rows) const {
+     auto modulation = adaln_proj_->forward(temb)->view(
+         {temb->size(0) * H3_MODALITY_COUNT, 6 * hidden_size_});
+-    auto token_modulation = gather_rows(modulation, adaln_indices)->unsqueeze(0);
++    auto launch = indexed_launch.load(std::memory_order_acquire);
++    if (launch && !supports_indexed(hidden_states, modulation, adaln_indices)) {
++        launch = nullptr;
++    }
++    auto token_modulation = (launch ? modulation : gather_rows(modulation, adaln_indices))->unsqueeze(0);
++    const auto adaln = [&](const infinicore::Tensor &normalized,
++                           const infinicore::Tensor &scale, const infinicore::Tensor &shift) {
++        return launch ? apply_indexed(launch, false, normalized, scale, shift, adaln_indices)
++                      : apply_adaln(normalized, scale, shift);
++    };
++    const auto residual = [&](const infinicore::Tensor &input, const infinicore::Tensor &branch,
++                              const infinicore::Tensor &gate) {
++        return launch ? apply_indexed(launch, true, input, branch, gate, adaln_indices)
++                      : infinicore::op::add(input, infinicore::op::mul(gate, branch));
++    };
+     auto shift_msa = token_modulation->narrow({{2, 0, hidden_size_}});
+     auto scale_msa = token_modulation->narrow({{2, hidden_size_, hidden_size_}});
+     auto gate_msa = token_modulation->narrow({{2, 2 * hidden_size_, hidden_size_}});
+@@ -334,16 +823,22 @@ infinicore::Tensor MiniMaxH3TransformerBlock::forward(
+     auto scale_mlp = token_modulation->narrow({{2, 4 * hidden_size_, hidden_size_}});
+     auto gate_mlp = token_modulation->narrow({{2, 5 * hidden_size_, hidden_size_}});
+ 
+-    auto normalized = norm1_->forward(hidden_states);
+-    normalized = apply_adaln(normalized, scale_msa, shift_msa);
+-    auto attention_output = attn_->forward(normalized, rope, position_ids, rotary_cos_sin_cache);
+-    auto output = infinicore::op::add(
+-        hidden_states, infinicore::op::mul(gate_msa, attention_output));
++    const auto norm_adaln = [&](const infinicore::Tensor &input,
++                                const std::shared_ptr<infinicore::nn::RMSNorm> &norm,
++                                const infinicore::Tensor &scale, const infinicore::Tensor &shift) {
++        if (launch) {
++            auto fused = normalize_indexed(input, norm, scale, shift, adaln_indices);
++            if (fused.has_value()) return fused.value();
++        }
++        return adaln(norm->forward(input), scale, shift);
++    };
++    auto normalized = norm_adaln(hidden_states, norm1_, scale_msa, shift_msa);
++    auto attention_output = attn_->forward(normalized, rope, position_ids, rotary_cos_sin_cache, full_rows);
++    auto output = residual(hidden_states, attention_output, gate_msa);
+ 
+-    normalized = norm2_->forward(output);
+-    normalized = apply_adaln(normalized, scale_mlp, shift_mlp);
+-    auto mlp_output = ff_->forward(normalized);
+-    output = infinicore::op::add(output, infinicore::op::mul(gate_mlp, mlp_output));
++    normalized = norm_adaln(output, norm2_, scale_mlp, shift_mlp);
++    auto mlp_output = ff_->forward(normalized, full_rows);
++    output = residual(output, mlp_output, gate_mlp);
+     return output;
+ }
+ 
+@@ -544,12 +1039,36 @@ InfinilmModel::Output MiniMaxH3Transformer::forward(const Input &input) const {
+     auto adaln_indices = infinicore::op::add(timestep_indices_x3, token_tags);
+     auto rope_positions = has_rotary_cache ? position_ids : position_ids->permute({1, 0});
+ 
++    static const auto sequence_parallel = [] {
++        const char *value = std::getenv("H3_SEQUENCE_PARALLEL");
++        return value && std::string_view(value) == "1";
++    }();
++    const auto &rank = infinilm::global_state::get_tensor_model_parallel_rank_info();
++    size_t full_rows = 0;
++    if (sequence_parallel && rank.tp_size == 8 && rank.comm != nullptr
++        && hidden_states->device().getType() == infinicore::Device::Type::HYGON
++        && hidden_states->dtype() == infinicore::DataType::BF16
++        && hidden_size_ == 5376 && sequence_length >= 8192
++        && indexed_launch.load(std::memory_order_acquire)
++        && widenorm_indexed_launch.load(std::memory_order_acquire)
++        && !infinicore::context::isGraphRecording()) {
++        full_rows = sequence_length;
++        // Two-aligned shards keep every rank's int64 index pointer 16-byte aligned.
++        constexpr size_t ranks = 8;
++        const auto shard_rows = 2 * ((full_rows + 2 * ranks - 1) / (2 * ranks));
++        const auto padded_rows = shard_rows * ranks;
++        const auto offset = shard_rows * rank.tp_rank;
++        hidden_states = pad_rows(hidden_states->squeeze(0), padded_rows)
++            ->narrow({{0, offset, shard_rows}})->unsqueeze(0);
++        adaln_indices = pad_rows(adaln_indices, padded_rows)->narrow({{0, offset, shard_rows}});
++    }
+     for (size_t i = 0; i < transformer_blocks_.size(); ++i) {
+         hidden_states = transformer_blocks_[i]->forward(
+             hidden_states, temb, adaln_indices, rope_, rope_positions,
+-            input.rotary_cos_sin_cache);
++            input.rotary_cos_sin_cache, full_rows);
+     }
+ 
++    hidden_states = gather_sequence(hidden_states, full_rows);
+     auto normalized = norm_out_->forward(hidden_states, temb, timestep_indices);
+     auto normalized_f32 = cast_to(normalized, infinicore::DataType::F32);
+     auto video_all = linear_forward(proj_out_, normalized_f32)->squeeze(0);
+diff --git a/csrc/models/minimax_h3/minimax_h3_transformer.hpp b/csrc/models/minimax_h3/minimax_h3_transformer.hpp
+index aeb3f5d..92ffb2d 100644
+--- a/csrc/models/minimax_h3/minimax_h3_transformer.hpp
++++ b/csrc/models/minimax_h3/minimax_h3_transformer.hpp
+@@ -24,13 +24,14 @@ public:
+                        size_t head_dim,
+                        double qk_norm_eps,
+                        const infinicore::DataType &dtype,
+-                       const infinicore::Device &device);
++                       const infinicore::Device &device, bool allow_output_exchange = false);
+ 
+     infinicore::Tensor forward(
+         const infinicore::Tensor &hidden_states,
+         const std::shared_ptr<infinicore::nn::RoPE> &rope = nullptr,
+         const std::optional<infinicore::Tensor> &position_ids = std::nullopt,
+-        const std::optional<infinicore::Tensor> &rotary_cos_sin_cache = std::nullopt) const;
++        const std::optional<infinicore::Tensor> &rotary_cos_sin_cache = std::nullopt,
++        size_t full_rows = 0) const;
+ 
+     void process_weights_after_loading() override;
+     void reset_runtime_state() const override;
+@@ -40,6 +41,8 @@ private:
+     size_t head_dim_;
+     size_t inner_dim_;
+     float scale_;
++    bool output_exchange_;
++    bool qkv_exchange_;
+ 
+     std::shared_ptr<infinilm::layers::linear::QKVParallelLinear> qkv_proj_;
+     INFINICORE_NN_MODULE(infinicore::nn::RMSNorm, norm_q);
+@@ -52,14 +55,17 @@ public:
+     MiniMaxH3MLP(size_t hidden_size,
+                  size_t ffn_hidden_size,
+                  const infinicore::DataType &dtype,
+-                 const infinicore::Device &device);
++                 const infinicore::Device &device, bool use_ffn_subgroups = false);
+ 
+-    infinicore::Tensor forward(const infinicore::Tensor &hidden_states) const;
++    infinicore::Tensor forward(const infinicore::Tensor &hidden_states, size_t full_rows = 0) const;
+ 
+     void process_weights_after_loading() override;
+     void reset_runtime_state() const override;
+ 
+ private:
++    size_t tp_size_;
++    infinicclComm_t communicator_;
++    bool uses_subgroup_;
+     std::shared_ptr<infinilm::layers::linear::GateUpParallelLinear> gate_up_proj_;
+     INFINICORE_NN_MODULE(infinilm::layers::linear::RowParallelLinear, down_proj);
+ };
+@@ -137,7 +143,8 @@ public:
+                                const infinicore::Tensor &adaln_indices,
+                                const std::shared_ptr<infinicore::nn::RoPE> &rope,
+                                const infinicore::Tensor &position_ids,
+-                               const std::optional<infinicore::Tensor> &rotary_cos_sin_cache = std::nullopt) const;
++                               const std::optional<infinicore::Tensor> &rotary_cos_sin_cache = std::nullopt,
++                               size_t full_rows = 0) const;
+ 
+ private:
+     size_t hidden_size_;

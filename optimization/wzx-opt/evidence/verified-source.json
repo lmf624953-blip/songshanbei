@@ -1,0 +1,858 @@
+{
+  "sources": {
+    "optimization/adaln/accurate_attention.py": "bb021259c21db89e7d7f7e0a759041f651267525267599f41806924721f1a309",
+    "optimization/adaln/adaln_aot_host.cc": "881c4c62bf28d4d1bf911a869ca4c0e5c90b6d2d42cd2e036969d7dd7970ac37",
+    "optimization/adaln/adaln_host.cc": "3a675f486d0dd636207b9ad524528577243b088144601ba793b44835b9b64562",
+    "optimization/adaln/adaln_kernel.py": "b02468170de005a79bae2af9aeb74dfeb64556756c8c8070c86cce0388cbc7e4",
+    "optimization/adaln/aot_codegen.py": "8d3eece8fe18cfe1c9aea217133704095f391d0ca71b2f89bd140ebfd7407be0",
+    "optimization/adaln/aot_runtime.py": "80a3945e7422924fb1689507253badcbcd47da5381fbbfb074960b096c4a62ac",
+    "optimization/adaln/attention_aot_host.cc": "370eec23447e34887f827a06c1118f7472019bb769ec7f922156097e7aef7790",
+    "optimization/adaln/attention_buffer_host.cc": "d89c18b76d8f6dbe9d35fe9ae6c86608f8d4d0c2a532425f4ccb915cad1da315",
+    "optimization/adaln/attention_codegen.py": "bcace674e03c7f59ed40e418f231b327c4d4d56cdf8c9597baa057d5ef15982b",
+    "optimization/adaln/attention_layout.py": "3c96dba2a342589401e3148ee7e8e2e0dd5dee6dcac4edd1f64604e1eec29f5c",
+    "optimization/adaln/attention_q_codegen.py": "7e44580d0ec6bc2e546d22a18cc6a8e6213a5bc9cd12d3818e82a54ed22fba03",
+    "optimization/adaln/attention_stride_codegen.py": "a0061912bef6120be01b76d5fa9a9cfda13c21730207458eda8342c3e15831b5",
+    "optimization/adaln/attention_v_codegen.py": "a9b179c22d283be36f847b0c3585caccefebefedece9b6910147922901626714",
+    "optimization/adaln/build-aot.py": "8062366d9fe4f0b3cf98f06bccf7e2f33ee22b262a8c87ed4de8153f97f2ac42",
+    "optimization/adaln/build-attention-aot.py": "3de8debc16ae590985a9425f145fa41c865b9950a53dfb4dd215b84c4d9c2e23",
+    "optimization/adaln/build-candidate.sh": "93fab692a9802052fc87132586197bd7062d1e2d5dacef39400e14bc301d4531",
+    "optimization/adaln/build-host.py": "7d860cc4145b4eff0ea45ca7531bce61c8fb69ed4211f63fe7f596f6c28fb007",
+    "optimization/adaln/build-indexed.py": "a313064572c209aee2665f175450ea94dd25122a25577e535e6c91354c6158dd",
+    "optimization/adaln/build-qk-norm-mrope.py": "5bcc6e90bb981ea5aa57877f9247e1bf67814df0b438fe1f3621f722d8d19bf1",
+    "optimization/adaln/build-qk-norm.py": "93700793c517928a77d890c3745a99f418bd1cd221ac79a2f4fb96fb6b703d79",
+    "optimization/adaln/build-reduce-cast.py": "f3cb1b980e6e2c5851adbce05f6bd609ea8dcdbbd8c5cf5e9307fa868a423ba5",
+    "optimization/adaln/build-swiglu.py": "7fd1671b930411c4eeb71d26d2bda3dca20b7c513f68c8a45454a7d6d70261fa",
+    "optimization/adaln/build-wide-norm-indexed.py": "65fd9b72964359353de964a867c954256bf9df5f7bc611e1683194ec83020119",
+    "optimization/adaln/build-wide-norm.py": "5b805941509625b718d5b6912e7816752a9b458760ff282be74d5754935c4d36",
+    "optimization/adaln/capture_denoise.py": "aeff4540936116662a26605b092baee903638d9afbdaecf06c37aca3118a7f10",
+    "optimization/adaln/condition_cache.py": "2ad1673a9b00791e4df66f9a395733c19bba187e2835ae8683b6f7ec66af41dc",
+    "optimization/adaln/elf_validation.py": "30713ab23ab849a73d75b0d32cfaccd3614c20dc4a681f539b5c6d6cc96b8bfb",
+    "optimization/adaln/indexed_audit.cc": "62da68d48badf2677c28a2207b193022f7c27574ad72c51a9570bc8e2ba44e6b",
+    "optimization/adaln/indexed_host.cc": "6ce05d394556c46e40c8ca63610db1372b3c8ba7ad08a8fd1465f3a8c739d8b0",
+    "optimization/adaln/indexed_kernel.py": "1edba16f9a416a9dda0d8857aac1bf953579358339d467c1eb5f5007f4c65ef5",
+    "optimization/adaln/indexed_runtime.py": "e6d69cfcb55b6d039545a315eef1b6d3bafe57384154f6c0bcfdeb3ac47e57aa",
+    "optimization/adaln/infinilm-adaln.patch": "f8991a9f3e393897ffcb9e859085553f0cec32fa31e1b85b21afeae5a59242ba",
+    "optimization/adaln/infinilm-dense.patch": "ae9e7a324768d567afb03d846f9cc6c2eb52e4258339a49c20f014a4b0ab084e",
+    "optimization/adaln/infinilm-encoder-precision.patch": "513013f9b71eddc0803fedd73597091c3bf3d3a71cc378689c4da8443bca6376",
+    "optimization/adaln/infinilm-encoder-prefill.patch": "da0481188c988522be63d982aba2024d0244d1d2daefc274e55f4552d8bfad26",
+    "optimization/adaln/infinilm-indexed.patch": "8f0e110a107eb5a8370e4f0b228db9bf758052fe0b84429e817b1fccfb49cf55",
+    "optimization/adaln/infinilm-precision.patch": "5ac59d1f0043877abcad99790efb37ad30087ea07420e1660bf52a213f34319a",
+    "optimization/adaln/infinilm-qknorm-mrope.patch": "465e79f9589969b80ac206afdfcf11c98ce45e95f474cfded7807f866851b0f2",
+    "optimization/adaln/infinilm-short-attention.patch": "b5a43021c0ec6b0441ab571d8ed59b770d3c8453dafbc525e3d839c547b26b6b",
+    "optimization/adaln/infinilm-swiglu.patch": "af353e0cbaa54249c22c0d82c32fb6fcc39393fa72e9b7dfb1e9a48d191f66ce",
+    "optimization/adaln/infinilm-wide-norm-indexed.patch": "154258985f7f9f0d35e3c3ef53270d00eaceee164af124c0a1fbb47851f4c74a",
+    "optimization/adaln/infinilm-wide-norm.patch": "21a39b793c52e7e942be9f55129f52d3451ae7b7f4ff080173a1bd3d307a820e",
+    "optimization/adaln/keyframe_determinism.py": "ccca039d9b5128add22fd7deb91613f21c459b5f6f38f8b9fd66376e1267efe5",
+    "optimization/adaln/launch.py": "cdfff5fce78b73383f8be8af851d3feaa808e66f9dda247130c2510473fc865f",
+    "optimization/adaln/paired_denoise.py": "e1c9db8029568ba193b6e1ebf06806aee3e690d7835f6a96d0e9856147e00856",
+    "optimization/adaln/precise_attention.py": "5d1c83d9cf7b89f378de10c987c56352dc4945c79dca09cdf2ee58ca0308af72",
+    "optimization/adaln/qk_norm.py": "6aded9f266319916dbcb6fc17ea8c7cff14361825f0ed500b7d412fe4d451e45",
+    "optimization/adaln/qk_norm_host.cc": "baeade3b42e2bfbc1425efab85fa415e9bf341387a44249e5288d3f408c86f8c",
+    "optimization/adaln/qk_norm_mrope.py": "1304ee225ddba09717fcc6930f92986a62ab80a77f76bcb442e6f185acef0012",
+    "optimization/adaln/qk_norm_mrope_host.cc": "f3660b331e70927246da64a975d4f34f5db3ea60faf95082469d1f05a53dec86",
+    "optimization/adaln/reduce_cast.py": "d208d0a534868c6bef86b0162a3c966dc7037621dbde2dfd7ec219f917775a34",
+    "optimization/adaln/reduce_cast_host.cc": "88b48f1f56f7034dc00a64e3d21de3c024a454e3994438669bfe4d016b291db5",
+    "optimization/adaln/swiglu_host.cc": "5c8e12f5833f1d7fb1900a3fc768a1de81f0aa5fafc482112a64d217f0ed952d",
+    "optimization/adaln/swiglu_kernel.py": "1cfd883c1f6879d8dbbec74f792f4c9dd79d6b328d105abec260912aa5019bc1",
+    "optimization/adaln/tail_attention.py": "bf9a780ad8de0f491693796c857b5d2104e92540f29694d1d30f1e868e270618",
+    "optimization/adaln/wide_norm.py": "b9bfcce34d1f0bf5706e76bdfa9a93f8b18b205185e05b7d57e54f9b53b7d435",
+    "optimization/adaln/wide_norm_host.cc": "5c2679e8fa7ee280a41c8f30c98a451b7ddb1626ee0f390abee8007abdc5f3b8",
+    "optimization/adaln/wide_norm_indexed.py": "2320740e7be0c3e260bcad774c15e0ead381f38d01907c44232c1ca96953e8d4",
+    "optimization/adaln/wide_norm_indexed_host.cc": "585a06b39940194b2350d9a22d7f50915b1e161144af148202534e531f079ce8",
+    "optimization/analyze-hipprof-timeline.py": "fea5b4de0ef235af8aa8f369ce17ec5002543145c8861c0c75cc9644a7231806",
+    "optimization/bench-attention-quality.py": "a29c4db4a9f7366cd7ce10153219f0849e1ed5f46293d0ed6d27114d7e04244f",
+    "optimization/bench-attention.py": "77e20ad9b7c5258cae779fe2da9f2247f239345f7af79c1fd08e6ddee61ae8d9",
+    "optimization/benchmark-public-a.sh": "0b84ab5f7b9d525ded6a1aaf4d0efe2e46882b5708bbc8480dd2e3781ab6ec22",
+    "optimization/compare-audio.py": "6f0083ebbebdf23adebe4217a7c48319618bcba866afaaa9e99e8b4344ab1192",
+    "optimization/compare-boundaries.py": "96e548ff0130d8e96fed2eac38d0cf35588ecd1fbc590aad6074d98e1ed4082f",
+    "optimization/load-candidate-config.sh": "26608b8adf3e01a735df9fd2ad43c8351879e11f43053de7b462c12cf2b4cc12",
+    "optimization/profile-attention-pmc.py": "6f2f25052026ca2c6cb5745e8a82372d1291b0b3a477b6eb245bcf4dee2f812b",
+    "optimization/profile-candidate-transformer.sh": "c59c5db51d7fd1cc43211921e20d040718ef109c743aa8a3fdc3a806cc75c40b",
+    "optimization/profile-entry.py": "ce7b2785e539d3ee817b1d3177c2cf5dd82174782d364d9a3964088603c06fd3",
+    "optimization/rebuild-v2.sh": "9d6783312f0b4cfcf8c9d7b973923a00fa02bc5b0c333e093fa70111a082d935",
+    "optimization/replay-denoise.py": "2bb20fb59a9e2731bea6de23e988bd9bb7959d63e140f515c0a1512ffc21fb6d",
+    "optimization/replay-reference-transformer.py": "fd4f7334a9d9e3ab23b46f242436ea7e89afb980e3263d6d227ca5064a6e3826",
+    "optimization/report-resident.py": "e0b274c3f0efcdc26488f07104dab269f33b27813c9b539b178bedc415171337",
+    "optimization/run-optimized.sh": "5f4301710b88151997614974aa1b9f8e06d75cdd4507bd959a2e4f8683c16788",
+    "optimization/run-resident-measurement.sh": "d8baa9265ca29b4f934c0a9d8746796e78754d300ec319daf03f0a50acab07ad",
+    "optimization/run-sequence.py": "247bb242f54825d28939170d75c99a2a67d8f7061c97870ed259d52f07a09281",
+    "optimization/run-sequence.sh": "663603121645d181d1db7f7c73f0beeb208f71b0d3a32e1c92b6b516c6c89a2b",
+    "optimization/sample-vram.py": "6bf8778e534af61406d901609eca8e44f2a21f159805c2925ab8b1fd2110afbd",
+    "optimization/source_snapshot.py": "72ac8a25dc6ee6870d110f6e57e99a98a2a1def0308eea10966f1b003f59867c",
+    "optimization/summarize-profile.py": "1a2c2ecfb5c5c0072df56ae841c9cef1d7a195dae9f962fbb6d5d6476eb09cc2",
+    "optimization/summarize-resident.py": "c0dfa205fc3acba0f6bcf25620119afd6c892dcc54c4cc0e949790e44861ff97",
+    "optimization/validate-official-output.py": "2b9fb1f8cf98531febd252832ba39250a1b553e23ff43905b71c09a8f756ad48",
+    "optimization/validate-sequence.py": "b821500cd6f21e214187506c677c33b194cf973f724d512a9db97d20694dcc63",
+    "optimization/verify-rebuilt-artifacts.py": "aa08fe7bff3d9de5bd87d4fc1209e78739f7bb2e0779e8d337528c95c8d8b03e",
+    "optimization/video_decode_parallel.py": "4cb62af9135b72ba69634b06e6f24fbff22b7e64148419430c27fab519db49c7",
+    "runtime/h3-runtime/sources/InfiniLM/examples/minimax_h3.py": "9bee7f79ad0968cb2af1ade301ef59a4db31d2c06ba9d2ade3435dc2bd98ca46"
+  },
+  "builds": {
+    "H3_ADALN_BUILD": {
+      "artifacts": {
+        "native-overlay.txt": {
+          "bytes": 157,
+          "sha256": "206f68f64e2e8847d9c54fdecc7f08fb97431bc7585f81279aad9f99a9463901"
+        },
+        "adaln-host.so": {
+          "bytes": 189216,
+          "sha256": "7964c361cd245ed0ae085c89a268a1c6117ded42f5d8b224f9e88bc9f826b04f"
+        },
+        "loaded_native": {
+          "sha256": "569ce8a1a7c6f90d47388300505a6f210a9818d24bf8e7e4a95af989d169e23a"
+        }
+      }
+    },
+    "H3_ADALN_AOT_BUILD": {
+      "artifacts": {
+        "adaln-aot-build.json": {
+          "hsaco_sha256": "0f04f40da048b6ceac35f568647d244b3cbc7bfd636c56e94b37460e65dcec05",
+          "arch": "gfx936",
+          "row_strides": {
+            "normalized": 5376,
+            "scale": 32256,
+            "shift": 32256,
+            "output": 5376
+          },
+          "threads": 256,
+          "tile": 256,
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "adaln_aot_host.cc",
+            "adaln_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "adaln-aot-host.so"
+          ]
+        },
+        "adaln-aot.hsaco": {
+          "bytes": 4928,
+          "sha256": "0f04f40da048b6ceac35f568647d244b3cbc7bfd636c56e94b37460e65dcec05"
+        },
+        "adaln-aot-host.so": {
+          "bytes": 199768,
+          "sha256": "ab1347c2e06db0ffd9f00ecb20aea72d272b743f69b3f0693679085e8d7e30f1"
+        }
+      }
+    },
+    "H3_INDEXED_BUILD": {
+      "artifacts": {
+        "indexed-build.json": {
+          "indexed_adaln": {
+            "hsaco_sha256": "b7d161c7129fb55d706315b050db89108e4cb7ad4fbbd6debdbec188539f5871",
+            "scalar_sources": [
+              "normalized",
+              "scale",
+              "shift",
+              "indices",
+              "output"
+            ],
+            "warps": 4,
+            "tile": 2048
+          },
+          "indexed_gate": {
+            "hsaco_sha256": "0a376babe389486992d3a5190490c385e801b5c169da98f1aa9772e2e363d823",
+            "scalar_sources": [
+              "residual",
+              "activation",
+              "gate",
+              "indices",
+              "output"
+            ],
+            "warps": 4,
+            "tile": 2048
+          },
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "indexed_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "indexed-host.so",
+            "-DH3_INDEXED_TILE=2048"
+          ]
+        },
+        "indexed_gate.hsaco": {
+          "bytes": 6184,
+          "sha256": "0a376babe389486992d3a5190490c385e801b5c169da98f1aa9772e2e363d823"
+        },
+        "indexed_adaln.hsaco": {
+          "bytes": 6472,
+          "sha256": "b7d161c7129fb55d706315b050db89108e4cb7ad4fbbd6debdbec188539f5871"
+        },
+        "indexed-host.so": {
+          "bytes": 19680,
+          "sha256": "6b27a71ced1a33f798b366d69f905c51aa3e91be02cbb19b02d53b3a4881cc3c"
+        }
+      }
+    },
+    "H3_SWIGLU_BUILD": {
+      "artifacts": {
+        "swiglu-build.json": {
+          "mode": "row",
+          "arguments": [
+            [
+              "ptr",
+              "up"
+            ],
+            [
+              "ptr",
+              "gate"
+            ],
+            [
+              "ptr",
+              "output"
+            ],
+            [
+              "i32",
+              "input_rows"
+            ]
+          ],
+          "warps": 8,
+          "tile": 2048,
+          "shared": 0,
+          "width": 14336,
+          "hsaco_sha256": "2a23424397ed82c1a096baae361827e6ce606cf1143fc7741f37333303748243"
+        },
+        "swiglu.hsaco": {
+          "bytes": 4960,
+          "sha256": "2a23424397ed82c1a096baae361827e6ce606cf1143fc7741f37333303748243"
+        },
+        "swiglu-host.so": {
+          "bytes": 20120,
+          "sha256": "97a21c9e0cda6407c6b5254d696319102e030f7fb296fbe12f163e37fd0d29a8"
+        }
+      }
+    },
+    "H3_QKNORM_BUILD": {
+      "artifacts": {
+        "qk-norm.hsaco": {
+          "bytes": 5264,
+          "sha256": "c7e7b7ceecc55cc0d4f9a1b6265eb4a65cb97486b89d9711d2debaa53df96582"
+        },
+        "qk-norm-build.json": {
+          "hsaco_sha256": "c7e7b7ceecc55cc0d4f9a1b6265eb4a65cb97486b89d9711d2debaa53df96582",
+          "warps": 2,
+          "shared": 8,
+          "block": 128,
+          "adjacent": false,
+          "cub_order": true,
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "qk_norm_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "qk-norm-host.so"
+          ]
+        },
+        "qk-norm-host.so": {
+          "bytes": 20184,
+          "sha256": "d9883f5c5ed81d01790aba5783a50252e21f5769d11a58d1a0488ab998071303"
+        }
+      }
+    },
+    "H3_QKNORM_MROPE_BUILD": {
+      "artifacts": {
+        "qk-norm-mrope-host.so": {
+          "bytes": 20240,
+          "sha256": "3d06d88d8e2045b4e4193596d226a6436f4bab29d929cc84dfcfc8a998a38dbe"
+        },
+        "qk-norm-mrope-build.json": {
+          "hsaco_sha256": "4a973aab3dc4cdb4e4c0f0b1ef6626704970527767dfe73fa3820745ad7cfc97",
+          "warps": 2,
+          "rows": 1,
+          "shared": 8,
+          "block": 128,
+          "dynamic": [
+            [
+              "shape",
+              "query",
+              0
+            ],
+            [
+              "stride",
+              "query",
+              0
+            ],
+            [
+              "stride",
+              "key",
+              0
+            ],
+            [
+              "shape",
+              "cos",
+              0
+            ],
+            [
+              "stride",
+              "positions",
+              0
+            ]
+          ],
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "qk_norm_mrope_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "qk-norm-mrope-host.so"
+          ],
+          "application_sha256": "1304ee225ddba09717fcc6930f92986a62ab80a77f76bcb442e6f185acef0012"
+        },
+        "qk-norm-mrope.hsaco": {
+          "bytes": 7496,
+          "sha256": "4a973aab3dc4cdb4e4c0f0b1ef6626704970527767dfe73fa3820745ad7cfc97"
+        }
+      }
+    },
+    "H3_WIDE_NORM_INDEXED_BUILD": {
+      "artifacts": {
+        "wide-norm-indexed-build.json": {
+          "arguments": [
+            [
+              "ptr",
+              "hidden"
+            ],
+            [
+              "ptr",
+              "weight"
+            ],
+            [
+              "ptr",
+              "scale"
+            ],
+            [
+              "ptr",
+              "shift"
+            ],
+            [
+              "ptr",
+              "indices"
+            ],
+            [
+              "ptr",
+              "output"
+            ],
+            [
+              "i32",
+              "rows"
+            ],
+            [
+              "i32",
+              "table_rows"
+            ]
+          ],
+          "warps": 4,
+          "shared": 512,
+          "mode": "original-serial-compact",
+          "codegen_sources": {
+            "build-grouped.py": "8b16bb3c70d3fbe6a4a3e60d3fe246dd4516d4028ddfb1cebcca4d5f2564a2f6",
+            "build-group-broadcast.py": "5eb0c9d123d7147bb665cdddc6d6bb9286080b740404f9644d73d7947d20341b",
+            "build-epilogue.py": "b7cdcefa1348ec45c436713db6fcc2c54aadd39c240ff288bb052b3e3b9d0196"
+          },
+          "hsaco_sha256": "2ae9434f413320cf32b362f292eff813050d6fb7557e04456deb9fa72d634d4f",
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "wide_norm_indexed_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "wide-norm-indexed-host.so"
+          ],
+          "experimental": true
+        },
+        "wide-norm-indexed.hsaco": {
+          "bytes": 11312,
+          "sha256": "2ae9434f413320cf32b362f292eff813050d6fb7557e04456deb9fa72d634d4f"
+        },
+        "wide-norm-indexed-host.so": {
+          "bytes": 20176,
+          "sha256": "8661c34c895bf00b65846e112a1423c82c1ad22b0fb8425b859697f58b0bc381"
+        }
+      }
+    },
+    "H3_ATTENTION_AOT_BUILD": {
+      "artifacts": {
+        "dense-attention-aot-build.json": {
+          "hsaco_sha256": "bb9ff8351c47f97f6a48d88937bea0b47770b61391eae0bde8b0b597db5c94ec",
+          "warps": 4,
+          "shared": 8192,
+          "fp32_scale": true,
+          "fp16_pv": false,
+          "query_block": 128,
+          "key_block": 32,
+          "aligned_strides": true,
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "attention_buffer_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "dense-attention-aot.so",
+            "-DH3_ATTENTION_QUERY_BLOCK=128"
+          ],
+          "num_stages": 1,
+          "matrix_instr_nonkdim": 0,
+          "kpack": 2,
+          "optimize_long_attention": true,
+          "split_kv_tail": true,
+          "elide_full_kv_load_mask": true,
+          "buffer_ops_limit_bytes": 2147483648,
+          "fallback": {
+            "hsaco_sha256": "74bb4f19db253e28d0deaa046cfc3941456db0a22143ecf671bdcac36bcebc2c",
+            "shared": 32768
+          },
+          "application_sha256": "bf9a780ad8de0f491693796c857b5d2104e92540f29694d1d30f1e868e270618",
+          "codegen_passes": [
+            "split_kv_tail",
+            "readonly_query_licm",
+            "elide_full_kv_load_mask",
+            "pv_lds_swizzle",
+            "coalesce_pv_value",
+            "direct_attention_query",
+            "packed_attention_strides"
+          ],
+          "pv_lds_swizzle": {
+            "P": {
+              "vec": 8,
+              "perPhase": 2,
+              "maxPhase": 16,
+              "order": [
+                0,
+                1
+              ]
+            },
+            "V": {
+              "vec": 4,
+              "perPhase": 2,
+              "maxPhase": 8,
+              "order": [
+                0,
+                1
+              ]
+            }
+          },
+          "codegen_sha256": "bcace674e03c7f59ed40e418f231b327c4d4d56cdf8c9597baa057d5ef15982b",
+          "generated_source_sha256": "309b4d8074405bb9fbc2f86dbcd14a96b56cfddfd1b1aa6aeca722ac76f0dd54",
+          "v_producer": {
+            "sizePerThread": [
+              4,
+              4
+            ],
+            "threadsPerWarp": [
+              2,
+              32
+            ],
+            "warpsPerCTA": [
+              4,
+              1
+            ],
+            "order": [
+              1,
+              0
+            ]
+          },
+          "v_codegen_sha256": "a9b179c22d283be36f847b0c3585caccefebefedece9b6910147922901626714",
+          "q_codegen_sha256": "7e44580d0ec6bc2e546d22a18cc6a8e6213a5bc9cd12d3818e82a54ed22fba03",
+          "packed_strides": {
+            "hsaco_sha256": "17dcd557263d4facc983182a9916622afacf6bac0bb963aae62bac3450ac8e58",
+            "shared": 16384,
+            "strides": [
+              896,
+              896,
+              2688,
+              896
+            ]
+          },
+          "stride_codegen_sha256": "a0061912bef6120be01b76d5fa9a9cfda13c21730207458eda8342c3e15831b5",
+          "experiment": {
+            "scope": "all",
+            "xor4": "both",
+            "fused": {
+              "sum_177": 16,
+              "sum_78": 16,
+              "sum_260": 16,
+              "sum_296": 16,
+              "max_177": 16,
+              "max_78": 16,
+              "max_260": 16,
+              "max_296": 16
+            },
+            "bundles": {
+              "max": 16,
+              "sum": 16
+            },
+            "bundle_width": 4,
+            "resources": {
+              "private_segment_fixed_size": 0,
+              "sgpr_count": 54,
+              "vgpr_count": 217
+            },
+            "isa": {
+              "s_barrier": 12,
+              "v_mmac_f32_16x16x16_bf16": 128,
+              "s_nop": 8,
+              "v_max_f32_dpp": 80,
+              "v_add_f32_dpp": 80
+            },
+            "mmac_issue": {
+              "qk_wait_width": 2,
+              "pv_wait_width": 4,
+              "pv_issue_ready": false,
+              "sections": [
+                {
+                  "stage": "joint_kv_load",
+                  "k_loads": 2,
+                  "v_loads": 4,
+                  "k_vmcnt": 4,
+                  "copy_instructions": 4
+                },
+                {
+                  "stage": "elide_v_operations",
+                  "mode": "pack"
+                },
+                {
+                  "stage": "kv_zero",
+                  "mode": "miss",
+                  "zero_registers_per_load": 8
+                },
+                {
+                  "stage": "prefetch_v",
+                  "mode": "direct",
+                  "loads": 4,
+                  "copy_instructions": 1
+                },
+                {
+                  "stage": "qk_scale",
+                  "scalar_multiply": 16,
+                  "packed_multiply": 8
+                },
+                {
+                  "stage": "qk",
+                  "reference_line": 611,
+                  "waits_before": 8,
+                  "waits_after": 4
+                },
+                {
+                  "stage": "pv_rescale",
+                  "scalar_multiply": 64,
+                  "packed_multiply": 32
+                },
+                {
+                  "stage": "pv",
+                  "reference_line": 1109,
+                  "waits_before": 8,
+                  "waits_after": 2
+                },
+                {
+                  "stage": "qk",
+                  "reference_line": 1435,
+                  "waits_before": 8,
+                  "waits_after": 4
+                },
+                {
+                  "stage": "pv",
+                  "reference_line": 2012,
+                  "waits_before": 8,
+                  "waits_after": 2
+                }
+              ],
+              "packed_pv_rescale": true,
+              "packed_qk_scale": true,
+              "v_prefetch": "direct",
+              "kv_zero": "miss",
+              "elide_v": "pack",
+              "joint_kv_wait": 4,
+              "reference_packed_sha256": "0c1fba1625a83cf97e18079a13f592a386cb2c3fab91856d1167d23dbbe9b277"
+            },
+            "k_cross_block": {
+              "placement": "after-pv",
+              "temporary_vgprs": "166:173",
+              "include_v": false,
+              "pair_with_lds": true,
+              "loop_mask": false,
+              "address_induction": "k",
+              "reference_packed_sha256": "7c5941215a4dcc3ee0c52ea5db1f4968c630ed951e0279633afe696abc5fc256"
+            },
+            "softmax_schedule": {
+              "scope": "both",
+              "groups": {
+                "row_sum": 8
+              },
+              "exp_latency": 16,
+              "favor_order": false,
+              "reference_packed_sha256": "053bde1c43f22a3fb12e01214c1a364a2ddf450023eb3061302e854073cd0e2a",
+              "fold_max": null,
+              "row_sum": "interleave"
+            },
+            "skip_unit_alpha": {
+              "assembly_reference": "5679b2835bef0d336303730647ae1a325de8324ceabb0df8ffa0a1bf773d3524",
+              "scope": "full KV tiles"
+            },
+            "k_transfer": {
+              "upstream_assembly": "fde363e924473ece406cf056bb789bd68f6f1895805a808cddf8961153c45ef3",
+              "direct_full_tile": false,
+              "remove_alias_barriers": false,
+              "prefetch_to_lds": true,
+              "wait_for_value": false,
+              "prefetch_during_pv": true,
+              "prepacked_value": true,
+              "joint_prefetch": true,
+              "guard_probability_rounding": true
+            },
+            "native_value_pack": {
+              "hsaco_sha256": "11ac27e2ae20cb36951ea1719c5299b7bc897bbf1f19d2518320507bca2d1664",
+              "block": 256,
+              "warps": 4
+            },
+            "packed_prefetch_retune": {
+              "mode": "pv-unchanged-max-unit",
+              "upstream_assembly": "e9e6ab4574b52751a9d259a8021db25b18cbd3f6ddbf4595925191715e75112e"
+            }
+          }
+        },
+        "dense-attention-aot.so": {
+          "bytes": 36048,
+          "sha256": "b80f93e83cba8df59f395a0713069e1879e7c981bfef10557206f77c77e662bd"
+        },
+        "value-pack.hsaco": {
+          "bytes": 4800,
+          "sha256": "11ac27e2ae20cb36951ea1719c5299b7bc897bbf1f19d2518320507bca2d1664"
+        },
+        "dense-attention-packed.hsaco": {
+          "bytes": 27280,
+          "sha256": "17dcd557263d4facc983182a9916622afacf6bac0bb963aae62bac3450ac8e58"
+        },
+        "dense-attention-aot.hsaco": {
+          "bytes": 37648,
+          "sha256": "bb9ff8351c47f97f6a48d88937bea0b47770b61391eae0bde8b0b597db5c94ec"
+        },
+        "dense-attention-original-packed.hsaco": {
+          "bytes": 26632,
+          "sha256": "034d868139ce7f043c9b24cde223ff11f9c3041fd5c58af4329fdd5f801f960b"
+        },
+        "dense-attention-fallback.hsaco": {
+          "bytes": 35808,
+          "sha256": "74bb4f19db253e28d0deaa046cfc3941456db0a22143ecf671bdcac36bcebc2c"
+        }
+      }
+    },
+    "H3_SHORT_ATTENTION_AOT_BUILD": {
+      "artifacts": {
+        "dense-attention-aot-build.json": {
+          "hsaco_sha256": "65ae006180327b3bf41632ea0c14e3279f175761f1f1d5d4173ca985164eb741",
+          "warps": 4,
+          "shared": 16384,
+          "fp32_scale": true,
+          "fp16_pv": false,
+          "query_block": 64,
+          "key_block": 64,
+          "aligned_strides": true,
+          "host_command": [
+            "/public/software/compiler/gcc-11.4.0/bin/g++",
+            "-std=c++17",
+            "-O2",
+            "-shared",
+            "-fPIC",
+            "-DENABLE_ATEN",
+            "-D_GLIBCXX_USE_CXX11_ABI=1",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.venv/lib/python3.11/site-packages/pybind11/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/include/python3.11",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/include/torch/csrc/api/include",
+            "-I/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/include",
+            "-D__HIP_PLATFORM_AMD__",
+            "-I/public/software/compiler/dtk-26.04/include",
+            "attention_aot_host.cc",
+            "-L/public/software/compiler/dtk-26.04/lib",
+            "-lamdhip64",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-linfinicore_cpp_api",
+            "-L/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-ltorch_python",
+            "-ltorch",
+            "-ltorch_cpu",
+            "-lc10",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/project/runtime/.infini/lib",
+            "-Wl,-rpath,/tmp/songshan-wzx-1176264-a4a9dc6/python311/lib/python3.11/site-packages/torch/lib",
+            "-o",
+            "dense-attention-aot.so",
+            "-DH3_ATTENTION_QUERY_BLOCK=64"
+          ],
+          "num_stages": 1,
+          "matrix_instr_nonkdim": 0,
+          "kpack": 1,
+          "optimize_long_attention": false,
+          "split_kv_tail": false,
+          "elide_full_kv_load_mask": false
+        },
+        "dense-attention-aot.hsaco": {
+          "bytes": 20224,
+          "sha256": "65ae006180327b3bf41632ea0c14e3279f175761f1f1d5d4173ca985164eb741"
+        },
+        "dense-attention-aot.so": {
+          "bytes": 20264,
+          "sha256": "9807ee298a190562083d0cd1708e55ce095a4611f0300991c88063ab1b30e1bf"
+        }
+      }
+    }
+  },
+  "environment": {
+    "H3_PY_ATTENTION_FP32_SCALE": "1",
+    "H3_VAE_DEVICES": "0,1,2,3",
+    "H3_VAE_DETERMINISTIC_ENCODE": "1",
+    "H3_ENCODER_INITIAL_CACHE": "512",
+    "H3_ENCODER_TP_COUNT": "4",
+    "HIP_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+    "ROCR_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+    "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+    "OMP_NUM_THREADS": "4"
+  },
+  "runtime": {
+    "python": "3.11.9 (main, Apr  5 2026, 19:32:29) [GCC 11.4.0]",
+    "torch_version": "2.9.0",
+    "hip_version": "6.3.26093",
+    "native_sha256": "569ce8a1a7c6f90d47388300505a6f210a9818d24bf8e7e4a95af989d169e23a"
+  },
+  "optimization_source": {
+    "base_commit": "dde13bfdba9a3b8073b2d94f72e3881f99b1c622",
+    "packed_attention_input_sha256": "e9e6ab4574b52751a9d259a8021db25b18cbd3f6ddbf4595925191715e75112e",
+    "transformed_assembly_sha256": "225d58848c5cd920d6a312e7df158109cc7fbffec3dd318ec194a3f1f0bef3c5",
+    "infinilm_host_patch_sha256": "78703d2b588c0372f86ce71a1c3e8447ec5b3de4d17412e71838c5f152b149d9"
+  }
+}

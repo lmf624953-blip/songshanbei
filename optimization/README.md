@@ -1,5 +1,9 @@
 # MiniMax-H3 决赛推理
 
+`wzx-opt` 的官方八卡成绩、复测入口、固定构建产物和优化源码集中在发布目录。[93.707 秒版本](wzx-opt/README.md)
+
+## 原 v3 复现与实验记录
+
 v3 在八张海光 BW1000 上运行，包含 InfiniLM 优化补丁、九齿 AOT 内核、优化推理入口、连续请求验收和剖析脚本。原始框架以提交 `45b2c3094d8d189e030f8984d7c07dead4db690a` 为构建基线。克隆时保留这个提交的历史。
 
 当前本地正式配置采用 Q128 packed K/V 联合发射、Q/K RMSNorm 与 MRoPE 融合、compact 原库顺序宽 RMSNorm 与索引 AdaLN 融合，以及按行分块的 BF16 SwiGLU。八卡常驻公开 A 的三组配对，端到端均值为 **147.55 秒**，Transformer 均值为 **127.65 秒**。官方 A 采用 768×928、50 steps、124 帧和 seed 42，执行 49 次 Transformer。普通 A 与常驻 A、B、C、返回 A 均通过规格和成片比对。 [联合发射版验收](dcu-kernel-autotune/docs/joint-kv-a14r1n11-qualified.json)
