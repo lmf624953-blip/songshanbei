@@ -1,13 +1,27 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
+usage() {
+    printf 'Usage: bash %s [--profile fast|low-vram] [--shape-regression] MODEL_DIR NEW_OUTPUT_DIR [REFERENCE_MP4]\n' "$0"
+}
+
+profile=fast
 shape_regression=0
-if [[ ${1:-} == --shape-regression ]]; then
-    shape_regression=1
-    shift
-fi
+while [[ ${1:-} == --* ]]; do
+    case "$1" in
+        --profile)
+            if [[ ${2:-} != fast && ${2:-} != low-vram ]]; then usage >&2; exit 2; fi
+            profile=$2
+            shift 2
+            ;;
+        --shape-regression) shape_regression=1; shift ;;
+        --help) usage; exit 0 ;;
+        --) shift; break ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
 if [[ $# -lt 2 || $# -gt 3 ]]; then
-    printf 'Usage: bash %s [--shape-regression] MODEL_DIR NEW_OUTPUT_DIR [REFERENCE_MP4]\n' "$0" >&2
+    usage >&2
     exit 2
 fi
 
@@ -31,6 +45,7 @@ test -r "$model/model_index.json"
 test -x "$runtime/.venv/bin/python"
 test -r "$runtime/unified-dog-input/first_frame.png"
 mkdir -- "$result"
+printf '%s\n' "$profile" > "$result/profile.txt"
 sampler=
 stop_sampler() {
     if [[ -n "$sampler" ]]; then
@@ -80,8 +95,10 @@ install -m 0755 "$platform/_attention_bridge.cpython-311-x86_64-linux-gnu.so" "$
 export IFAB_AFS_HOME="$runtime" TMPDIR="$scratch/tmp" PYTHONDONTWRITEBYTECODE=1
 export DTK_ROOT=${DTK_ROOT:-/opt/dtk} SONGSHAN_GCC_ROOT=${SONGSHAN_GCC_ROOT:-/usr} LC_ALL=C
 export LD_LIBRARY_PATH="$DTK_ROOT/dcc/gcvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-export NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+if [[ "$profile" == fast ]]; then
+    export OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+    export NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+fi
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 ROCR_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 OMP_NUM_THREADS=4
 source "$runtime/scripts/unified_dog_env.sh"
@@ -124,12 +141,22 @@ fi
 
 export H3_ADALN_BUILD="$native" H3_ATTENTION_AOT_BUILD="$native/attention" H3_SWIGLU_BUILD="$native/swiglu"
 export H3_ATTENTION_OUTPUT_EXCHANGE=1 H3_ATTENTION_QKV_EXCHANGE=1 H3_SEQUENCE_PARALLEL=1 H3_FFN_TP_SIZE=1
-export H3_PACK_PROJECTION_WEIGHTS=1 H3_WIDE_SWIGLU=1 H3_ENCODER_TP_COUNT=8 H3_VAE_DEVICES=0,1,2,3
+export H3_PACK_PROJECTION_WEIGHTS=1 H3_WIDE_SWIGLU=1 H3_VAE_DEVICES=0,1,2,3
 export H3_PY_ATTENTION_FP32_SCALE=1 H3_ENCODER_INITIAL_CACHE=512 H3_VAE_DETERMINISTIC_ENCODE=1
-export H3_VAE_PROCESS_WORKERS=7 H3_VAE_PROCESS_DEVICES=1,2,3,4,5,6,7
-export H3_VAE_PROCESS_LOG_DIR="$result/workers"
-export H3_VAE_SERIAL_WARMUP=1 H3_VAE_RGB_PROFILE=1 H3_VAE_RGB_BYTE_TRANSFER=1
-export H3_VAE_DIRECT_RGB="$direct_rgb" H3_VAE_MEDIA_THREADS="$media_threads"
+vae_args=()
+if [[ "$profile" == fast ]]; then
+    export H3_ENCODER_TP_COUNT=8
+    export H3_VAE_PROCESS_WORKERS=7 H3_VAE_PROCESS_DEVICES=1,2,3,4,5,6,7
+    export H3_VAE_PROCESS_LOG_DIR="$result/workers"
+    export H3_VAE_SERIAL_WARMUP=1 H3_VAE_RGB_PROFILE=1 H3_VAE_RGB_BYTE_TRANSFER=1
+    export H3_VAE_DIRECT_RGB="$direct_rgb" H3_VAE_MEDIA_THREADS="$media_threads"
+    vae_args=(--vae-process-variants process,process,process,process)
+else
+    export H3_ENCODER_TP_COUNT=4
+    unset H3_VAE_PROCESS_WORKERS H3_VAE_PROCESS_DEVICES H3_VAE_PROCESS_LOG_DIR
+    unset H3_VAE_SERIAL_WARMUP H3_VAE_RGB_PROFILE H3_VAE_RGB_BYTE_TRANSFER
+    unset H3_VAE_DIRECT_RGB H3_VAE_MEDIA_THREADS
+fi
 
 python="$runtime/.venv/bin/python"
 torch_lib=$("$python" -c 'import importlib.util; from pathlib import Path; print(Path(importlib.util.find_spec("torch").origin).parent / "lib")')
@@ -146,7 +173,7 @@ if (( capture_vram )); then
     sampler=$!
 fi
 bash "$project/optimization/run-sequence.sh" indexed --out "$result/sequence" --model "$model" \
-    --sequence "$cases" --vae-process-variants process,process,process,process "${sample_images[@]}" \
+    --sequence "$cases" "${vae_args[@]}" "${sample_images[@]}" \
     > "$result/run.log" 2>&1
 stop_sampler
 if (( ! shape_regression )); then
