@@ -7,7 +7,7 @@
 在可联网的机器检出主分支，记录提交，并下载锁定的安装输入和发布产物。把 `work` 设置为个人可写目录。平台已备有同一批文件时可直接校验并复用。
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false clone --branch main \
+GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false clone --single-branch --branch main \
   https://github.com/lmf624953-blip/songshanbei.git
 cd songshanbei
 git rev-parse HEAD
@@ -60,12 +60,22 @@ H3_CAPTURE_VRAM=1 bash h3/optimization/run-public-a.sh --shape-regression \
 
 ## 4. 重建打包长注意力镜像
 
-生成代码和原生增量补丁保存在 `h3/optimization/source/`。九齿生成的输入汇编和原生发布产物从固定归档获取，输出写到个人工作区。
+长注意力的九齿生成入口、LLVM 变换、主机桥、固定输入汇编和原生补丁均在 `main`。下列命令使用随源码固定的输入汇编，生成输出写到个人工作区。可直接在 CPU 上检查汇编变换。
 
 ```bash
-python3.11 h3/optimization/fetch-assets.py assembly "$work/attention-input"
 python3.11 h3/optimization/source/attention/rebuild-packed.py \
-  "$work/attention-input/h3-native96-packed.amdgcn" "$work/rebuilt-assembly"
+  h3/optimization/source/attention/h3-native96-packed.amdgcn \
+  "$work/rebuilt-assembly"
 ```
 
-已准备 DTK 和个人 Python 环境时，可将同样的命令改用该环境的 Python，并加 `--assemble`，得到 gfx936 HSACO。发布版本在官方环境重建的该镜像与发布二进制逐字节一致。其它原生库与镜像通过固定产物校验清单核对。
+准备好 DTK 和个人 Python 环境后，加上 `--assemble` 可生成 gfx936 HSACO。发布版本在官方环境重建得到的镜像与发布二进制逐字节一致。打包路径针对受支持的张量布局及 4,096 至 65,536 token 使用，其他情况走原有后备路径。
+
+```bash
+PYTHONPATH="$PWD/h3${PYTHONPATH:+:$PYTHONPATH}" \
+  "$H3_RUNTIME_DIR/.venv/bin/python" \
+  h3/optimization/source/attention/rebuild-packed.py \
+  h3/optimization/source/attention/h3-native96-packed.amdgcn \
+  "$work/rebuilt-assembly" --assemble
+```
+
+`h3/optimization/adaln/build-attention-aot.py` 用九齿生成注意力设备代码，并编译对应主机桥。`source/attention/h3-build-nine-reduction.py` 增加 AMD LLVM 变换。`source/attention/h3-build-packed-value-host.py` 用原始和候选镜像目录组装使用九齿 V 打包核的主机桥。三个入口可通过 `--help` 查看参数。框架本身的构建流程见[基础安装](../README.md)，另有 `source/native/` 下的适配补丁及宽 SwiGLU 生成器。八卡性能入口依第 1 步校验发布产物，构建、环境准备、模型加载和首次预热分别记录。
