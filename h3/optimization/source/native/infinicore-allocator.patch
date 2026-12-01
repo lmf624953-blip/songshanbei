@@ -1,0 +1,20 @@
+diff --git a/src/infinicore/context/allocators/pinnable_block_allocator.cc b/src/infinicore/context/allocators/pinnable_block_allocator.cc
+--- a/src/infinicore/context/allocators/pinnable_block_allocator.cc
++++ b/src/infinicore/context/allocators/pinnable_block_allocator.cc
+@@ -31,6 +31,16 @@ PinnableBlockAllocator::PinnableBlockAllocator(Device device)
+         {128 * 1024 * 1024, {}}, // 128 MB
+         {256 * 1024 * 1024, {}}, // 256 MB
+     };
++    if (device_.getType() == Device::Type::HYGON) {
++        constexpr size_t mib = 1024 * 1024;
++        // MiniMax-H3 BF16 down-projection shards and packed QKV weights.
++        for (size_t bytes : {147 * mib / 2, 147 * mib, 441 * mib / 2}) {
++            const auto position = std::lower_bound(
++                size_classes_.begin(), size_classes_.end(), bytes,
++                [](const SizeClass &entry, size_t size) { return entry.block_size < size; });
++            size_classes_.insert(position, SizeClass{bytes, {}});
++        }
++    }
+ }
+ 
+ // ------------------- allocate -------------------
